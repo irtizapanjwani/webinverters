@@ -4,16 +4,18 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { PRIMARY_SURFACE, TRANSITION } from "./Button";
+import { sendLead } from "../lib/sendLead";
 
 /* ---------- When it shows ----------
-   Once per browser session, DELAY_MS after the visitor lands, never on the
-   Contact page (they are already there), and not again for SNOOZE_DAYS after
-   they close it. */
-const DELAY_MS = 12000;
-const SNOOZE_DAYS = 3;
-const SESSION_KEY = "wi-lead-popup-shown";
-const SNOOZE_KEY = "wi-lead-popup-snoozed-at";
-const INBOX = "info@webinventers.com";
+   FIRST_DELAY_MS after the visitor lands, then again REPEAT_DELAY_MS after each
+   time they close it (a visitor who switches tabs and comes back will usually
+   find it waiting). At most MAX_PER_SESSION times per visit, never on the
+   Contact page, and never again once they have sent the form. */
+const FIRST_DELAY_MS = 12_000;
+const REPEAT_DELAY_MS = 60_000;
+const MAX_PER_SESSION = 3;
+const COUNT_KEY = "wi-lead-popup-count";
+const DONE_KEY = "wi-lead-popup-submitted";
 
 const BUDGET_MIN = 500;
 const BUDGET_MAX = 50000;
@@ -42,28 +44,40 @@ export default function LeadPopup() {
   const panelRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [trap, setTrap] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [v, setV] = useState({ name: "", email: "", phone: "", budget: 10000, message: "", consent: false });
 
-  /* Schedule the popup. */
+  /* Schedule the popup: first show, then again after each close. */
+  const [closedAt, setClosedAt] = useState(0);
   useEffect(() => {
-    if (pathname?.startsWith("/contact")) return;
-    if (store("session")?.getItem(SESSION_KEY)) return;
-    const snoozedAt = Number(store("local")?.getItem(SNOOZE_KEY) || 0);
-    if (snoozedAt && Date.now() - snoozedAt < SNOOZE_DAYS * 86400000) return;
+    if (open || pathname?.startsWith("/contact")) return;
+    if (store("local")?.getItem(DONE_KEY)) return;
+    const count = Number(store("session")?.getItem(COUNT_KEY) || 0);
+    if (count >= MAX_PER_SESSION) return;
 
-    const t = window.setTimeout(() => {
-      // Never stack on top of another open dialog (e.g. the pricing popup).
-      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
-      store("session")?.setItem(SESSION_KEY, "1");
+    const delay = closedAt ? REPEAT_DELAY_MS : count === 0 ? FIRST_DELAY_MS : REPEAT_DELAY_MS;
+    let t = 0;
+    const tryOpen = () => {
+      // Never stack on top of another open dialog (e.g. the pricing popup);
+      // try again a little later instead.
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) {
+        t = window.setTimeout(tryOpen, 10_000);
+        return;
+      }
+      store("session")?.setItem(COUNT_KEY, String(count + 1));
+      setSent(false);
       setOpen(true);
-    }, DELAY_MS);
+    };
+    t = window.setTimeout(tryOpen, delay);
     return () => window.clearTimeout(t);
-  }, [pathname]);
+  }, [pathname, open, closedAt]);
 
   const close = useCallback(() => {
-    store("local")?.setItem(SNOOZE_KEY, String(Date.now()));
     setOpen(false);
+    setClosedAt(Date.now());
   }, []);
 
   /* Modal behaviour: scroll lock, focus in, Escape, focus trap, focus back. */
@@ -108,7 +122,7 @@ export default function LeadPopup() {
     if (k in errors) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const next: Errors = {};
     if (!v.name.trim()) next.name = "Enter your name.";
@@ -118,17 +132,24 @@ export default function LeadPopup() {
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    // No form backend yet: hand the enquiry to the visitor's email app,
-    // already addressed and filled in, so nothing typed is lost.
-    const lines: string[] = [`Name: ${v.name}`, `Email: ${v.email}`];
-    if (v.phone.trim()) lines.push(`Phone: ${v.phone}`);
-    lines.push(`Project budget: ${money(v.budget)}${v.budget >= BUDGET_MAX ? "+" : ""}`);
-    if (v.message.trim()) lines.push("", v.message.trim());
-    const body = lines.join("\n");
-    window.location.href = `mailto:${INBOX}?subject=${encodeURIComponent(
-      `New project enquiry from ${v.name}`,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    setSending(true);
+    setSendError(null);
+    const res = await sendLead({
+      form: "Website popup",
+      name: v.name.trim(),
+      email: v.email.trim(),
+      phone: v.phone.trim(),
+      projectBudget: `${money(v.budget)}${v.budget >= BUDGET_MAX ? "+" : ""}`,
+      message: v.message.trim(),
+      page: typeof window !== "undefined" ? window.location.pathname : "",
+      website: trap,
+    });
+    setSending(false);
+    if (res.ok) {
+      setSent(true);
+      store("local")?.setItem(DONE_KEY, "1");
+    }
+    else setSendError(res.error);
   }
 
   const pct = ((v.budget - BUDGET_MIN) / (BUDGET_MAX - BUDGET_MIN)) * 100;
@@ -200,16 +221,9 @@ export default function LeadPopup() {
               {sent ? (
                 <div className="flex min-h-[420px] flex-col items-start justify-center gap-4">
                   <span className="grid size-14 place-items-center rounded-full bg-accent/10 text-2xl text-accent">✓</span>
-                  <h3 className="font-display text-[24px] font-extrabold">Almost there!</h3>
+                  <h3 className="font-display text-[24px] font-extrabold">Thank you!</h3>
                   <p className="max-w-[360px] text-[15.5px] leading-[1.6] text-ink-dim">
-                    Your email app has opened with your details filled in. Just press send and our team will get back
-                    to you within one business day.
-                  </p>
-                  <p className="text-[14px] text-ink-faint">
-                    Email app didn&apos;t open? Write to{" "}
-                    <a href={`mailto:${INBOX}`} className="font-semibold text-accent underline">
-                      {INBOX}
-                    </a>
+                    We&apos;ve received your message and will get back to you within one business day.
                   </p>
                   <button
                     type="button"
@@ -321,11 +335,28 @@ export default function LeadPopup() {
                     {errors.consent && <p className="mt-2 text-[13px] text-[#dc2626]">{errors.consent}</p>}
                   </div>
 
+                  {/* Hidden from people; bots that fill it are ignored. */}
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={trap}
+                    onChange={(e) => setTrap(e.target.value)}
+                    className="hidden"
+                    aria-hidden="true"
+                  />
+                  {sendError && (
+                    <p role="alert" className="-mb-2 text-[13.5px] text-[#dc2626]">
+                      {sendError}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    className={`group flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-full text-[16px] font-bold ${PRIMARY_SURFACE} ${TRANSITION}`}
+                    disabled={sending}
+                    className={`group flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-full text-[16px] font-bold disabled:cursor-wait disabled:opacity-70 ${PRIMARY_SURFACE} ${TRANSITION}`}
                   >
-                    Get In Touch
+                    {sending ? "Sending…" : "Get In Touch"}
                     <span className="grid size-6 place-items-center rounded-full border-2 border-white transition-transform duration-300 group-hover:translate-x-1">
                       <svg viewBox="0 0 16 16" className="size-3" fill="none" aria-hidden="true">
                         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

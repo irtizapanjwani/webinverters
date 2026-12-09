@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import intlTelInput, { type Iso2 } from "intl-tel-input";
 import "intl-tel-input/styles";
 import { PRIMARY_SURFACE, TRANSITION } from "./Button";
+import { sendLead } from "../lib/sendLead";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -91,6 +92,8 @@ export default function ConsultationModal({
     message: "",
   });
   const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sendError, setSendError] = useState("");
   const isClient = useIsClient();
 
   // Closing clears stale error messages (typed values are kept), so the next
@@ -190,7 +193,7 @@ export default function ConsultationModal({
     };
   }, [open]);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const next: Errors = {};
     if (!values.name.trim()) next.name = "Enter your full name.";
@@ -202,8 +205,20 @@ export default function ConsultationModal({
     if (phone.replace(/\D/g, "").length < 7) next.phone = "Enter a valid phone number.";
     setErrors(next);
     if (Object.keys(next).length) return;
-    // No endpoint yet — send { ...values, packageName } to the provider here.
-    // Full international number: `+${values.dialCode} ${values.phone}`.
+    setStatus("sending");
+    const res = await sendLead({
+      form: "Pricing consultation",
+      package: packageName ?? "",
+      name: values.name.trim(),
+      email,
+      phone: `+${values.dialCode} ${phone}`,
+      message: values.message.trim(),
+    });
+    if (res.ok) setStatus("sent");
+    else {
+      setStatus("error");
+      setSendError(res.error);
+    }
   }
 
   /* White fields with a hairline border and a small radius, as in the
@@ -363,12 +378,23 @@ export default function ConsultationModal({
                   />
                 </div>
 
+                {status === "sent" && (
+                  <p role="status" className="text-center text-[14px] font-semibold text-[#15803d]">
+                    Thank you! We&apos;ll be in touch within one business day.
+                  </p>
+                )}
+                {status === "error" && (
+                  <p role="alert" className="text-center text-[14px] font-semibold text-[#dc2626]">
+                    {sendError}
+                  </p>
+                )}
                 <div className="mt-2 flex justify-center">
                   <button
                     type="submit"
-                    className={`inline-flex min-w-[210px] cursor-pointer items-center justify-center rounded-[8px] px-10 py-3 text-[15px] font-bold tracking-[0.06em] uppercase ${PRIMARY_SURFACE} ${TRANSITION}`}
+                    disabled={status === "sending" || status === "sent"}
+                    className={`inline-flex min-w-[210px] cursor-pointer items-center justify-center rounded-[8px] px-10 py-3 text-[15px] font-bold tracking-[0.06em] uppercase disabled:cursor-default disabled:opacity-70 ${PRIMARY_SURFACE} ${TRANSITION}`}
                   >
-                    Submit
+                    {status === "sending" ? "Sending…" : status === "sent" ? "Sent" : "Submit"}
                   </button>
                 </div>
               </form>

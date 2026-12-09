@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { sendLead } from "../lib/sendLead";
 import { PRIMARY_SURFACE, TRANSITION } from "./Button";
 import { ArrowRightIcon } from "./icons";
 import { SERVICES } from "./serviceData";
@@ -58,6 +59,8 @@ export default function ContactForm() {
   });
   const [fileName, setFileName] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sendError, setSendError] = useState("");
 
   const errId = `${id}-error`;
 
@@ -70,7 +73,7 @@ export default function ContactForm() {
 
   const selectedCountry = COUNTRIES.find((c) => c.name === values.country);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const next: FieldErrors = {};
@@ -109,7 +112,26 @@ export default function ContactForm() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    // No endpoint yet. See the note above this component.
+    setStatus("sending");
+    const res = await sendLead({
+      form: "Contact form",
+      name: `${values.firstName.trim()} ${values.lastName.trim()}`,
+      email,
+      phone: `${selectedCountry?.code ?? ""} ${phone}`.trim(),
+      country: values.country,
+      service: values.service,
+      heardAboutUs: values.source,
+      attachment: fileName ? `${fileName} (not attached, ask the client to email it)` : "",
+      message,
+    });
+    if (res.ok) {
+      setStatus("sent");
+      setValues({ firstName: "", lastName: "", email: "", country: "", phone: "", service: "", source: "", message: "" });
+      setFileName("");
+    } else {
+      setStatus("error");
+      setSendError(res.error);
+    }
   }
 
   /* Field surface from the reference: soft blue-grey fill, hairline border and
@@ -302,13 +324,20 @@ export default function ContactForm() {
       <div className="mt-8 flex flex-wrap items-center gap-4">
         <button
           type="submit"
-          className={`inline-flex items-center gap-2.5 rounded-full px-7 py-[15px] text-[15px] font-bold whitespace-nowrap ${PRIMARY_SURFACE} ${TRANSITION} active:scale-[0.97]`}
+          disabled={status === "sending"}
+          className={`inline-flex items-center gap-2.5 rounded-full px-7 py-[15px] text-[15px] font-bold whitespace-nowrap disabled:cursor-wait disabled:opacity-70 ${PRIMARY_SURFACE} ${TRANSITION} active:scale-[0.97]`}
         >
-          Send Message
+          {status === "sending" ? "Sending…" : "Send Message"}
           <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.75" />
         </button>
-        <p id={errId} className="max-w-[340px] text-[13px] leading-[1.5] text-ink-faint">
-          We&apos;ll only use your details to reply — nothing else.
+        <p id={errId} role="status" className="max-w-[340px] text-[13px] leading-[1.5] text-ink-faint">
+          {status === "sent" ? (
+            <span className="font-semibold text-[#15803d]">Thanks! Your message is on its way. We&apos;ll reply within one business day.</span>
+          ) : status === "error" ? (
+            <span className="font-semibold text-[#dc2626]">{sendError}</span>
+          ) : (
+            <>We&apos;ll only use your details to reply — nothing else.</>
+          )}
         </p>
       </div>
     </form>

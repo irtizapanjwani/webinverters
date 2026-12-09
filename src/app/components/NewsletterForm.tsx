@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { PRIMARY_SURFACE, TRANSITION } from "./Button";
+import { sendLead } from "../lib/sendLead";
 import { ArrowRightIcon } from "./icons";
 
 /**
@@ -17,11 +18,13 @@ export default function NewsletterForm() {
   const id = useId();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const emailId = `${id}-email`;
   const errorId = `${id}-error`;
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const email = value.trim();
@@ -38,7 +41,13 @@ export default function NewsletterForm() {
     }
 
     setError(null);
-    // No endpoint yet. See the note above this component.
+    setSending(true);
+    const res = await sendLead({ form: "Newsletter signup", email });
+    setSending(false);
+    if (res.ok) {
+      setDone(true);
+      setValue("");
+    } else setError(res.error);
   }
 
   return (
@@ -71,6 +80,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           aria-label="Subscribe"
+          disabled={sending}
           className={`flex shrink-0 items-center justify-center rounded-full px-4.5 py-3 ${PRIMARY_SURFACE} ${TRANSITION} active:scale-[0.97]`}
         >
           <ArrowRightIcon className="size-4" />
@@ -80,6 +90,11 @@ export default function NewsletterForm() {
       {error && (
         <p id={errorId} role="alert" className="mt-2 text-[12.5px] text-accent-2">
           {error}
+        </p>
+      )}
+      {done && !error && (
+        <p role="status" className="mt-2 text-[12.5px] font-semibold text-[#15803d]">
+          Thanks for subscribing!
         </p>
       )}
     </form>
