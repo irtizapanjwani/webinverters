@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
+import LeadPopup from "./components/LeadPopup";
 
 // Brand display face — every main heading.
 const unbounded = Unbounded({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-bg font-body text-ink">
         {children}
+        <LeadPopup />
       </body>
     </html>
   );

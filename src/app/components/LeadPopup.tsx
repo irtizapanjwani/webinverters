@@ -1,0 +1,407 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { PRIMARY_SURFACE, TRANSITION } from "./Button";
+
+/* ---------- When it shows ----------
+   Once per browser session, DELAY_MS after the visitor lands, never on the
+   Contact page (they are already there), and not again for SNOOZE_DAYS after
+   they close it. */
+const DELAY_MS = 12000;
+const SNOOZE_DAYS = 3;
+const SESSION_KEY = "wi-lead-popup-shown";
+const SNOOZE_KEY = "wi-lead-popup-snoozed-at";
+const INBOX = "info@webinventers.com";
+
+const BUDGET_MIN = 500;
+const BUDGET_MAX = 50000;
+const BUDGET_STEP = 500;
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])';
+
+type Errors = Partial<Record<"name" | "email" | "phone" | "consent", string>>;
+
+function store(kind: "session" | "local") {
+  try {
+    return kind === "session" ? window.sessionStorage : window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+export default function LeadPopup() {
+  const pathname = usePathname();
+  const reduce = useReducedMotion();
+  const id = useId();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [v, setV] = useState({ name: "", email: "", phone: "", budget: 10000, message: "", consent: false });
+
+  /* Schedule the popup. */
+  useEffect(() => {
+    if (pathname?.startsWith("/contact")) return;
+    if (store("session")?.getItem(SESSION_KEY)) return;
+    const snoozedAt = Number(store("local")?.getItem(SNOOZE_KEY) || 0);
+    if (snoozedAt && Date.now() - snoozedAt < SNOOZE_DAYS * 86400000) return;
+
+    const t = window.setTimeout(() => {
+      // Never stack on top of another open dialog (e.g. the pricing popup).
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      store("session")?.setItem(SESSION_KEY, "1");
+      setOpen(true);
+    }, DELAY_MS);
+    return () => window.clearTimeout(t);
+  }, [pathname]);
+
+  const close = useCallback(() => {
+    store("local")?.setItem(SNOOZE_KEY, String(Date.now()));
+    setOpen(false);
+  }, []);
+
+  /* Modal behaviour: scroll lock, focus in, Escape, focus trap, focus back. */
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const panel = panelRef.current;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusTimer = window.setTimeout(() => panel?.querySelector<HTMLElement>("input")?.focus(), 50);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key !== "Tab" || !panel) return;
+      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      opener?.focus?.();
+    };
+  }, [open, close]);
+
+  const set = <K extends keyof typeof v>(k: K, val: (typeof v)[K]) => {
+    setV((s) => ({ ...s, [k]: val }));
+    if (k in errors) setErrors((e) => ({ ...e, [k]: undefined }));
+  };
+
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const next: Errors = {};
+    if (!v.name.trim()) next.name = "Enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) next.email = "Enter a valid email.";
+    if (v.phone.trim() && v.phone.replace(/\D/g, "").length < 7) next.phone = "Enter a valid number.";
+    if (!v.consent) next.consent = "Please tick the box so we can contact you.";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+
+    // No form backend yet: hand the enquiry to the visitor's email app,
+    // already addressed and filled in, so nothing typed is lost.
+    const lines: string[] = [`Name: ${v.name}`, `Email: ${v.email}`];
+    if (v.phone.trim()) lines.push(`Phone: ${v.phone}`);
+    lines.push(`Project budget: ${money(v.budget)}${v.budget >= BUDGET_MAX ? "+" : ""}`);
+    if (v.message.trim()) lines.push("", v.message.trim());
+    const body = lines.join("\n");
+    window.location.href = `mailto:${INBOX}?subject=${encodeURIComponent(
+      `New project enquiry from ${v.name}`,
+    )}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
+  const pct = ((v.budget - BUDGET_MIN) / (BUDGET_MAX - BUDGET_MIN)) * 100;
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reduce ? 0 : 0.3 }}
+        >
+          <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={close} aria-hidden="true" />
+
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${id}-title`}
+            className="relative grid max-h-[calc(100dvh-2rem)] w-full max-w-[920px] overflow-y-auto rounded-[28px] border border-border bg-white text-ink shadow-[0_40px_100px_-30px_rgba(11,17,32,0.45)] md:grid-cols-[1fr_1.05fr] md:overflow-hidden"
+            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ duration: 0.5, ease: EASE }}
+          >
+            <button
+              type="button"
+              onClick={close}
+              aria-label="Close"
+              className="absolute top-4 right-4 z-20 grid size-10 cursor-pointer place-items-center rounded-xl border border-border bg-bg-alt text-ink-dim transition-colors hover:bg-surface-2 hover:text-ink"
+            >
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" aria-hidden="true">
+                <path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </button>
+
+            {/* ---- Left: brand panel ---- */}
+            <div
+              data-surface="dark"
+              className="relative hidden overflow-hidden p-10 text-white md:flex md:flex-col"
+              style={{
+                background:
+                  "repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 46px), linear-gradient(160deg, #4a78f5 0%, #1b5af0 55%, #1446c4 100%)",
+              }}
+            >
+              <div aria-hidden="true" className="absolute -bottom-24 -left-16 size-[360px] rounded-full bg-white opacity-20 blur-[90px]" />
+              <h2
+                id={`${id}-title`}
+                className="relative font-display text-[clamp(32px,3.6vw,44px)] leading-[1.02] font-extrabold tracking-[-0.03em]"
+              >
+                <span className="bg-gradient-to-b from-white/60 to-white bg-clip-text text-transparent">Shape your idea</span>{" "}
+                <span className="text-white">with us</span>
+              </h2>
+              <p className="relative mt-5 max-w-[320px] text-[17px] leading-[1.55] text-white/90">
+                We&apos;ll reach out shortly to arrange a conversation about your goals and how we can support them.
+              </p>
+              <BrandMark3D reduce={!!reduce} />
+            </div>
+
+            {/* ---- Right: form ---- */}
+            <div className="relative px-6 pt-14 pb-7 sm:px-9 md:pt-12">
+              {/* Mobile heading (the brand panel is hidden on small screens) */}
+              <p className="mb-6 font-display text-[24px] leading-[1.1] font-extrabold tracking-[-0.02em] md:hidden">
+                Shape your idea with us
+              </p>
+
+              {sent ? (
+                <div className="flex min-h-[420px] flex-col items-start justify-center gap-4">
+                  <span className="grid size-14 place-items-center rounded-full bg-accent/10 text-2xl text-accent">✓</span>
+                  <h3 className="font-display text-[24px] font-extrabold">Almost there!</h3>
+                  <p className="max-w-[360px] text-[15.5px] leading-[1.6] text-ink-dim">
+                    Your email app has opened with your details filled in. Just press send and our team will get back
+                    to you within one business day.
+                  </p>
+                  <p className="text-[14px] text-ink-faint">
+                    Email app didn&apos;t open? Write to{" "}
+                    <a href={`mailto:${INBOX}`} className="font-semibold text-accent underline">
+                      {INBOX}
+                    </a>
+                  </p>
+                  <button
+                    type="button"
+                    onClick={close}
+                    className="mt-2 cursor-pointer rounded-full border border-border-strong px-6 py-2.5 text-sm font-bold transition-colors hover:bg-bg-alt"
+                  >
+                    Close
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+                  <Field label="Full Name" error={errors.name}>
+                    <input
+                      autoComplete="name"
+                      value={v.name}
+                      onChange={(e) => set("name", e.target.value)}
+                      aria-invalid={!!errors.name}
+                      className={inputCls}
+                      placeholder="Full Name"
+                    />
+                  </Field>
+
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Field label="Email" error={errors.email}>
+                      <input
+                        type="email"
+                        autoComplete="email"
+                        value={v.email}
+                        onChange={(e) => set("email", e.target.value)}
+                        aria-invalid={!!errors.email}
+                        className={inputCls}
+                        placeholder="Email"
+                      />
+                    </Field>
+                    <Field label="Number" error={errors.phone}>
+                      <input
+                        type="tel"
+                        autoComplete="tel"
+                        value={v.phone}
+                        onChange={(e) => set("phone", e.target.value)}
+                        aria-invalid={!!errors.phone}
+                        className={inputCls}
+                        placeholder="Number"
+                      />
+                    </Field>
+                  </div>
+
+                  <div>
+                    <div className="mb-4 flex items-start justify-between gap-4">
+                      <div>
+                        <label htmlFor={`${id}-budget`} className="block text-[15px] font-semibold">
+                          Project Budget
+                        </label>
+                        <span className="text-[13px] text-ink-faint">Starting from $500 and goes to $50,000</span>
+                      </div>
+                      <output htmlFor={`${id}-budget`} className="font-display text-[19px] font-bold text-accent">
+                        {money(v.budget)}
+                        {v.budget >= BUDGET_MAX ? "+" : ""}
+                      </output>
+                    </div>
+                    <input
+                      id={`${id}-budget`}
+                      type="range"
+                      min={BUDGET_MIN}
+                      max={BUDGET_MAX}
+                      step={BUDGET_STEP}
+                      value={v.budget}
+                      onChange={(e) => set("budget", Number(e.target.value))}
+                      className="h-1.5 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[4px] [&::-moz-range-thumb]:border-accent [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[4px] [&::-webkit-slider-thumb]:border-accent [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_0_0_6px_rgba(27,90,240,0.25)]"
+                      style={{
+                        background: `linear-gradient(90deg, var(--color-accent-lift) 0%, var(--color-accent) ${pct}%, #e3e8f2 ${pct}%)`,
+                      }}
+                    />
+                    <div className="mt-3 flex justify-between text-[14px] text-ink-faint">
+                      <span>{money(BUDGET_MIN)}</span>
+                      <span>{money(BUDGET_MAX)}+</span>
+                    </div>
+                  </div>
+
+                  <Field label="Message">
+                    <textarea
+                      rows={3}
+                      value={v.message}
+                      onChange={(e) => set("message", e.target.value)}
+                      className={`${inputCls} resize-none`}
+                      placeholder="Message"
+                    />
+                  </Field>
+
+                  <div>
+                    <label className="flex cursor-pointer items-start gap-3 text-[12.5px] leading-[1.55] text-ink-dim">
+                      <input
+                        type="checkbox"
+                        checked={v.consent}
+                        onChange={(e) => set("consent", e.target.checked)}
+                        aria-invalid={!!errors.consent}
+                        className="mt-0.5 size-[18px] shrink-0 cursor-pointer rounded accent-[var(--color-accent)]"
+                      />
+                      <span>
+                        By submitting this form, you agree to be contacted by Web Inventers by email, phone or text
+                        about your enquiry. Consent is not a condition of purchase. Message and data rates may apply.
+                        See our{" "}
+                        <a href="/privacy-policy/" className="font-semibold text-ink underline underline-offset-2">
+                          Privacy Policy
+                        </a>
+                        .
+                      </span>
+                    </label>
+                    {errors.consent && <p className="mt-2 text-[13px] text-[#dc2626]">{errors.consent}</p>}
+                  </div>
+
+                  <button
+                    type="submit"
+                    className={`group flex h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-full text-[16px] font-bold ${PRIMARY_SURFACE} ${TRANSITION}`}
+                  >
+                    Get In Touch
+                    <span className="grid size-6 place-items-center rounded-full border-2 border-white transition-transform duration-300 group-hover:translate-x-1">
+                      <svg viewBox="0 0 16 16" className="size-3" fill="none" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+const inputCls =
+  "peer w-full bg-transparent pb-3 text-[16px] text-ink placeholder:text-ink-faint focus:outline-none focus-visible:outline-none";
+
+/** Underlined field whose brand-blue line grows from the left on focus. */
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="group relative block">
+        <span className="sr-only">{label}</span>
+        {children}
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-black/15" />
+        <span
+          aria-hidden="true"
+          className={`absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r transition-transform duration-500 ease-[cubic-bezier(.2,.7,.3,1)] group-focus-within:scale-x-100 ${
+            error ? "scale-x-100 from-[#dc2626] to-[#dc2626]" : "scale-x-[0.3] from-accent-lift to-accent"
+          }`}
+        />
+      </label>
+      {error && <p className="mt-2 text-[13px] text-[#dc2626]">{error}</p>}
+    </div>
+  );
+}
+
+/** The Web Inventers "W" mark, extruded into 3D with stacked layers and a
+ *  gentle float — the brand version of the reference's green 3D logo. */
+function BrandMark3D({ reduce }: { reduce: boolean }) {
+  const stroke = "M0 3 L52 8 L77 55 L45 90 Z";
+  const depth = 9;
+  return (
+    <motion.div
+      className="relative mt-auto w-[78%] max-w-[300px] pt-10"
+      animate={reduce ? undefined : { y: [0, -10, 0], rotate: [-2, 1, -2] }}
+      transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <svg viewBox="-6 -10 190 120" className="w-full drop-shadow-[0_30px_40px_rgba(8,30,100,0.45)]" aria-hidden="true">
+        <defs>
+          <linearGradient id="wi3d-face" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.5" stopColor="#e6edff" />
+            <stop offset="1" stopColor="#bcd0ff" />
+          </linearGradient>
+        </defs>
+        {Array.from({ length: depth }).map((_, i) => {
+          const o = (depth - i) * 0.9;
+          return (
+            <g key={i} transform={`translate(${o} ${o})`} fill={i < 2 ? "#0a2a80" : "#1240b8"}>
+              <path d={stroke} strokeLinejoin="round" stroke={i < 2 ? "#0a2a80" : "#1240b8"} strokeWidth="9" />
+              <path d={stroke} transform="translate(66 0)" strokeLinejoin="round" stroke={i < 2 ? "#0a2a80" : "#1240b8"} strokeWidth="9" />
+              <circle cx="164" cy="8" r="9" />
+            </g>
+          );
+        })}
+        <g fill="url(#wi3d-face)" stroke="url(#wi3d-face)" strokeWidth="9" strokeLinejoin="round">
+          <path d={stroke} />
+          <path d={stroke} transform="translate(66 0)" />
+        </g>
+        <circle cx="164" cy="8" r="9" fill="#0b1120" />
+        <path d="M4 6 L48 10" stroke="white" strokeOpacity=".9" strokeWidth="2" strokeLinecap="round" />
+        <path d="M70 6 L114 10" stroke="white" strokeOpacity=".9" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    </motion.div>
+  );
+}

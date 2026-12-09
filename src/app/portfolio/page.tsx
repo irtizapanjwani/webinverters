@@ -1,107 +1,17 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import ContactSection from "../components/ContactSection";
 import Locations from "../components/Locations";
 import PageHero from "../components/PageHero";
+import ProjectThumb from "../components/ProjectThumb";
+import { CATEGORIES, PROJECTS } from "./portfolioData";
 
-const CATEGORIES = ["ALL", "BRAND", "MARKETING", "PRODUCT"] as const;
 type Category = (typeof CATEGORIES)[number];
-
-const PROJECTS = [
-  {
-    category: "PRODUCT" as Category,
-    tag: "E-COMMERCE",
-    title: "Northwind Retail",
-    description: "A premium e-commerce platform that redefined online retail for a growing fashion brand, blending seamless UX with a bold visual identity.",
-    image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80",
-    imageAlt: "Premium retail store with curated fashion display",
-  },
-  {
-    category: "BRAND" as Category,
-    tag: "BRANDING",
-    title: "Solstice Studio",
-    description: "Complete brand identity and visual language system for a creative studio looking to stand out in a crowded market.",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80",
-    imageAlt: "Brand identity design with color systems and typography",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "SOCIAL",
-    title: "Ember Social",
-    description: "Social media strategy and campaign management that drove 3x engagement growth for an emerging lifestyle brand.",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
-    imageAlt: "Social media campaign management and analytics",
-  },
-  {
-    category: "PRODUCT" as Category,
-    tag: "SAAS",
-    title: "Lumina Platform",
-    description: "Analytics SaaS dashboard built for speed and clarity — turning complex data into actionable insights at a glance.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-    imageAlt: "SaaS analytics platform interface",
-  },
-  {
-    category: "BRAND" as Category,
-    tag: "IDENTITY",
-    title: "Verdant Studio",
-    description: "A nature-inspired brand identity system built around sustainability, trust, and quiet sophistication.",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80",
-    imageAlt: "Brand identity and visual language system",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "SEO",
-    title: "Canopy Growth",
-    description: "SEO overhaul that tripled organic traffic in six months through technical optimization and strategic content.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-    imageAlt: "SEO analytics and search performance dashboard",
-  },
-  {
-    category: "PRODUCT" as Category,
-    tag: "HEALTHCARE",
-    title: "Aster Health",
-    description: "Healthcare technology platform digitizing diagnostics for modern clinics — fast, secure, and patient-first.",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
-    imageAlt: "Healthcare technology with digital diagnostics",
-  },
-  {
-    category: "BRAND" as Category,
-    tag: "STRATEGY",
-    title: "Meridian Partners",
-    description: "Brand strategy and positioning for a consultancy firm entering new verticals across North America.",
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80",
-    imageAlt: "Brand strategy presentation in boardroom meeting",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "CONTENT",
-    title: "Pulse Media",
-    description: "Content marketing engine producing high-performing assets across blog, social, and email channels.",
-    image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80",
-    imageAlt: "Digital marketing analytics and performance metrics",
-  },
-  {
-    category: "PRODUCT" as Category,
-    tag: "MOBILE APP",
-    title: "Breeze IoT",
-    description: "Smart home IoT mobile app putting full control of connected devices in the palm of your hand.",
-    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80",
-    imageAlt: "Smart home IoT mobile app dashboard on iPhone",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "STRATEGY",
-    title: "Drift Campaign",
-    description: "Multi-channel campaign strategy that launched a DTC brand from zero to 10k customers in 90 days.",
-    image: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80",
-    imageAlt: "Marketing strategy planning with documents and tools",
-  },
-];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -130,7 +40,7 @@ export default function PortfolioPage() {
         <PageHero
           eyebrow="Selected Work"
           title="Crafted with passion"
-          description="A showcase of our recent work — each project tailored to solve real business challenges and deliver measurable results."
+          description="Websites, web apps and mobile apps we have designed and built for clients across education, healthcare, finance and more, plus a few concept projects from our studio."
         />
 
         {/* White content area */}
@@ -187,7 +97,7 @@ export default function PortfolioPage() {
                   const view = { once: true, amount: 0.3 } as const;
                   return (
                     <motion.article
-                      key={project.title}
+                      key={project.slug}
                       layout
                       exit={{ opacity: 0, y: 30 }}
                       transition={
@@ -216,13 +126,13 @@ export default function PortfolioPage() {
                             reduce ? { duration: 0 } : { duration: 1, ease: EASE }
                           }
                         >
-                          <Image
-                            src={project.image}
-                            alt={project.imageAlt}
-                            fill
-                            className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.7,.3,1)] hover:scale-[1.03]"
-                            sizes="(max-width: 1024px) 100vw, 45vw"
-                          />
+                          <Link
+                            href={`/portfolio/${project.slug}/`}
+                            aria-label={`${project.title} case study`}
+                            className="block size-full transition-transform duration-500 ease-[cubic-bezier(.2,.7,.3,1)] hover:scale-[1.03]"
+                          >
+                            <ProjectThumb project={project} />
+                          </Link>
                         </motion.div>
                       </div>
 
@@ -245,6 +155,7 @@ export default function PortfolioPage() {
                             className="mb-3 inline-block w-fit rounded-full bg-accent/[0.08] px-3.5 py-1 text-[11px] font-bold tracking-[0.1em] text-accent uppercase"
                           >
                             {project.tag}
+                            {project.concept && <span className="ml-2 text-ink-faint">· Concept</span>}
                           </motion.span>
                           <motion.h2
                             initial={reduce ? false : { opacity: 0, y: -36 }}
@@ -271,7 +182,7 @@ export default function PortfolioPage() {
                             }
                             className="mb-8 max-w-[480px] text-[15.5px] leading-[1.65] text-ink-dim lg:mb-0"
                           >
-                            {project.description}
+                            {project.summary}
                           </motion.p>
                         </div>
                         <motion.div
@@ -284,11 +195,11 @@ export default function PortfolioPage() {
                               : { duration: 0.9, ease: EASE, delay: 0.45 }
                           }
                         >
-                          <a
-                            href="#"
+                          <Link
+                            href={`/portfolio/${project.slug}/`}
                             className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-black/[0.02] px-6 py-3 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 hover:border-black/20 hover:bg-black/[0.05]"
                           >
-                            VIEW PROJECT
+                            VIEW CASE STUDY
                             <svg
                               viewBox="0 0 16 16"
                               fill="none"
@@ -302,7 +213,7 @@ export default function PortfolioPage() {
                                 strokeLinejoin="round"
                               />
                             </svg>
-                          </a>
+                          </Link>
                         </motion.div>
                       </div>
                     </motion.article>
