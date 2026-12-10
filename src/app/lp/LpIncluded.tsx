@@ -1,272 +1,178 @@
 /**
- * "Everything your website needs, included" — a bento grid in which every
- * card shows its point with a small built-in visual rather than an icon:
- * a browser wireframe, three screen sizes, a search result, a project
- * timeline, a terminal and a receipt.
- *
- * Brand guide: Deep Void / Absolute Light / Off-White cards, Agency Blue only
- * as the accent, Success Green for completed states, Geist Mono for system
- * details, Unbounded for titles, glowing hover on interactive surfaces.
- * Every fact shown comes from the package sheet (prices, ownership, source
- * files, project manager, sitemap, responsive, concepts in 48 hours).
+ * "What every package includes": the five value-added services that come with
+ * every website package (VALUE_ADDED in pricingData), shown as illustrated
+ * pillars, then a strip of standard features found in every website package.
+ * Every point comes from the package sheet.
  */
 
-const card =
-  "group relative overflow-hidden rounded-[22px] border transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1";
-const lightCard = `${card} border-border-strong bg-white hover:border-accent/50 hover:shadow-[0_24px_50px_-30px_rgba(25,92,241,0.55)]`;
-const darkCard = `${card} border-white/10 bg-[#0D111C] text-white hover:border-accent/70 hover:shadow-[0_0_0_1px_rgba(25,92,241,0.35),0_24px_50px_-24px_rgba(25,92,241,0.7)]`;
+const A = "#195CF1"; // brand blue
+const L = "#e3ebff"; // light blue tint
 
-function Label({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
-  return (
-    <p className={`mb-3 font-mono text-[11.5px] tracking-[0.1em] uppercase ${dark ? "text-accent-lift" : "text-accent"}`}>
-      // {children}
-    </p>
-  );
+/** Five-point star centred on (cx, cy). */
+function star(cx: number, cy: number, r: number) {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 === 0 ? r : r * 0.45;
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    pts.push(`${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`);
+  }
+  return pts.join(" ");
 }
 
-function Title({ children }: { children: React.ReactNode }) {
-  return <h3 className="font-display text-[clamp(18px,1.6vw,22px)] leading-[1.2] font-bold tracking-[-0.01em]">{children}</h3>;
-}
+const PILLARS = [
+  {
+    title: "Dedicated Project Manager",
+    body: "One person runs your project and keeps you updated, from the first call until your site is live.",
+    art: (
+      <>
+        <path d="M9 57c0-10 7.6-16.5 17-16.5S43 47 43 57z" fill={A} />
+        <circle cx="26" cy="23" r="9" fill={L} stroke={A} strokeWidth="2.5" />
+        <path d="M14 24a12 12 0 0 1 24 0" fill="none" stroke={A} strokeWidth="3" strokeLinecap="round" />
+        <rect x="11" y="22" width="5" height="8" rx="2" fill={A} />
+        <rect x="36" y="22" width="5" height="8" rx="2" fill={A} />
+        <path d="M38.5 30c0 4.5-3.5 6.5-8.5 6.5" fill="none" stroke={A} strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="42" y="5" width="19" height="13" rx="4" fill={A} />
+        <path d="M46 18l-1.5 5 6-5z" fill={A} />
+        <circle cx="47.5" cy="11.5" r="1.5" fill="#fff" />
+        <circle cx="51.5" cy="11.5" r="1.5" fill="#fff" />
+        <circle cx="55.5" cy="11.5" r="1.5" fill="#fff" />
+      </>
+    ),
+  },
+  {
+    title: "100% Ownership Rights",
+    body: "When your website goes live, it belongs to you, not to us.",
+    art: (
+      <>
+        <rect x="11" y="5" width="32" height="44" rx="4" fill={L} stroke={A} strokeWidth="2.5" />
+        <path d="M18 15h18M18 22h18M18 29h11" stroke={A} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M38 50l-3 10 6-3 4 5 2-11zM50 50l3 10-6-3-4 5-2-11z" fill={A} />
+        <circle cx="44" cy="44" r="12" fill={A} stroke="#fff" strokeWidth="2.5" />
+        <path d="M38.5 44l3.8 3.8 7.2-7.6" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  {
+    title: "Complete Source Files",
+    body: "You get every design and code file, so you can change or move your site whenever you like.",
+    art: (
+      <>
+        <path d="M5 15a4 4 0 0 1 4-4h14l5 5h27a4 4 0 0 1 4 4v8H5z" fill={A} />
+        <rect x="5" y="22" width="54" height="34" rx="4" fill={L} stroke={A} strokeWidth="2.5" />
+        <path d="M24 32l-6 7 6 7M40 32l6 7-6 7M35 30l-6 18" fill="none" stroke={A} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
+  {
+    title: "100% Satisfaction Guarantee",
+    body: "We stand behind our work and want you to be happy with the website we deliver.",
+    art: (
+      <>
+        <rect x="7" y="32" width="10" height="25" rx="2.5" fill={A} />
+        <path
+          d="M17 34l8.5-13c1.6-2.4 5.5-1.6 5.5 1.5V31h12.5a4.5 4.5 0 0 1 4.4 5.3l-2.6 14.4A5 5 0 0 1 40.4 55H17z"
+          fill={L}
+          stroke={A}
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <polygon points={star(20, 9, 6)} fill={A} />
+        <polygon points={star(35, 7, 7)} fill={A} />
+        <polygon points={star(50, 11, 6)} fill={A} />
+      </>
+    ),
+  },
+  {
+    title: "100% Money Back Guarantee",
+    body: "Every website package is covered by our money back guarantee.",
+    art: (
+      <>
+        <path d="M32 4l22 8v15c0 14-9.5 24.5-22 31C19.5 51.5 10 41 10 27V12z" fill={L} stroke={A} strokeWidth="2.5" strokeLinejoin="round" />
+        <circle cx="32" cy="29" r="12" fill={A} />
+        <path
+          d="M36 23.5h-5.5a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6H28M32 20.5v3M32 35.5v3"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </>
+    ),
+  },
+];
 
-function Body({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
-  return <p className={`mt-2 max-w-[440px] text-[14.5px] leading-[1.6] ${dark ? "text-white/70" : "text-ink-dim"}`}>{children}</p>;
-}
-
-/* ── Visuals ─────────────────────────────────────────────────────────── */
-
-function BrowserWireframe() {
-  return (
-    <div aria-hidden="true" className="rounded-[14px] border border-white/10 bg-white/[0.04] p-2.5">
-      <div className="mb-2.5 flex items-center gap-1.5 px-1">
-        <span className="size-2 rounded-full bg-[#ff5f57]" />
-        <span className="size-2 rounded-full bg-[#febc2e]" />
-        <span className="size-2 rounded-full bg-[#28c840]" />
-        <span className="ml-2 h-4 flex-1 rounded-md bg-white/[0.07] px-2 font-mono text-[9.5px] leading-4 text-white/45">yourbusiness.com</span>
-      </div>
-      <div className="rounded-[10px] bg-white/[0.03] p-3">
-        <div className="mb-3 flex items-center justify-between">
-          <span className="h-2 w-12 rounded-full bg-accent" />
-          <span className="flex gap-1.5">
-            <span className="h-1.5 w-6 rounded-full bg-white/20" />
-            <span className="h-1.5 w-6 rounded-full bg-white/20" />
-            <span className="h-1.5 w-6 rounded-full bg-white/20" />
-          </span>
-        </div>
-        <div className="grid grid-cols-[1.3fr_1fr] gap-3">
-          <div className="flex flex-col justify-center gap-1.5">
-            <span className="h-3 w-[90%] rounded bg-white/85" />
-            <span className="h-3 w-[65%] rounded bg-white/85" />
-            <span className="mt-1 h-1.5 w-[80%] rounded-full bg-white/25" />
-            <span className="h-1.5 w-[60%] rounded-full bg-white/25" />
-            <span className="mt-2 h-4 w-16 rounded-md bg-accent transition-colors duration-300 group-hover:bg-accent-lift" />
-          </div>
-          <div className="aspect-[4/3] rounded-lg bg-gradient-to-br from-accent/70 to-accent/20 ring-1 ring-white/10" />
-        </div>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className="h-8 rounded-md border border-white/10 bg-white/[0.04]" />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ScreenSizes() {
-  const screens = [
-    { w: "w-[22%]", h: "h-16", label: "375" },
-    { w: "w-[30%]", h: "h-20", label: "768" },
-    { w: "w-[48%]", h: "h-24", label: "1440" },
-  ];
-  return (
-    <div aria-hidden="true" className="flex items-end justify-center gap-2.5">
-      {screens.map((s) => (
-        <div key={s.label} className={`${s.w} flex flex-col items-center gap-1.5`}>
-          <div className={`${s.h} w-full rounded-lg border-2 border-ink/80 bg-bg-alt p-1.5 transition-colors duration-300 group-hover:border-accent`}>
-            <span className="block h-1.5 w-1/2 rounded-full bg-accent" />
-            <span className="mt-1 block h-1 w-3/4 rounded-full bg-ink/15" />
-            <span className="mt-1 block h-1 w-2/3 rounded-full bg-ink/15" />
-          </div>
-          <span className="font-mono text-[10px] text-ink-faint">{s.label}px</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function SearchResult() {
-  return (
-    <div aria-hidden="true" className="rounded-[14px] border border-border bg-bg-alt p-4">
-      <div className="mb-3 flex items-center gap-2 rounded-full border border-border-strong bg-white px-3 py-1.5">
-        <svg viewBox="0 0 24 24" className="size-3.5 text-ink-faint" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
-        <span className="font-mono text-[11px] text-ink-dim">web design near me</span>
-      </div>
-      <p className="font-mono text-[10.5px] text-ink-faint">yourbusiness.com › services</p>
-      <p className="mt-0.5 text-[14px] font-semibold text-[#1a0dab] underline-offset-2 group-hover:underline">Your Business — Services &amp; Contact</p>
-      <span className="mt-1.5 block h-1.5 w-[92%] rounded-full bg-ink/10" />
-      <span className="mt-1 block h-1.5 w-[70%] rounded-full bg-ink/10" />
-    </div>
-  );
-}
-
-function Timeline() {
-  const steps = [
-    { label: "Brief", done: true },
-    { label: "Concepts", done: true, note: "48 hrs" },
-    { label: "Build", active: true },
-    { label: "Launch" },
-  ];
-  return (
-    <div aria-hidden="true">
-      <div className="mb-5 flex items-start gap-3 rounded-[14px] border border-border bg-bg-alt p-3.5">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent font-mono text-[12px] font-semibold text-white">PM</span>
-        <div>
-          <p className="font-mono text-[10.5px] tracking-[0.06em] text-ink-faint uppercase">Your project manager</p>
-          <p className="mt-0.5 text-[14px] text-ink">Your homepage concepts are ready for review.</p>
-        </div>
-      </div>
-      <ol className="grid grid-cols-4 gap-2">
-        {steps.map((s) => (
-          <li key={s.label} className="flex flex-col gap-2">
-            <span
-              className={`h-1.5 rounded-full ${s.done ? "bg-[#10B981]" : s.active ? "bg-accent" : "bg-ink/10"} ${s.active ? "animate-pulse" : ""}`}
-            />
-            <span className="font-mono text-[11px] text-ink-dim">
-              {s.done ? "✓ " : ""}
-              {s.label}
-            </span>
-            {s.note && <span className="-mt-1.5 font-mono text-[10px] text-[#0f9b6e]">{s.note}</span>}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function Terminal() {
-  return (
-    <div aria-hidden="true" className="rounded-[14px] border border-white/10 bg-black/40 font-mono text-[12.5px] leading-[1.9]">
-      <div className="flex items-center gap-1.5 border-b border-white/10 px-3.5 py-2.5">
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="size-2 rounded-full bg-white/20" />
-        <span className="ml-2 text-[10.5px] text-white/40">handover.sh</span>
-      </div>
-      <div className="px-4 py-3">
-        <p className="text-white/85"><span className="text-accent-lift">$</span> handover --project your-website</p>
-        <p className="text-[#10B981]">✓ complete source files transferred</p>
-        <p className="text-[#10B981]">✓ website designed &amp; deployed</p>
-        <p className="text-[#10B981]">✓ ownership rights: 100% yours</p>
-        <p className="text-white/85">
-          <span className="text-accent-lift">$</span> <span className="inline-block h-[1.05em] w-2 translate-y-[3px] bg-white/80 animate-pulse" />
-        </p>
-      </div>
-    </div>
-  );
-}
-
-function Receipt() {
-  const rows = [
-    ["Basic website package", "$99"],
-    ["Monthly fees", "$0"],
-    ["Hidden charges", "$0"],
-  ];
-  return (
-    <div aria-hidden="true" className="mx-auto w-full max-w-[300px] rotate-[-1.5deg] rounded-[10px] border-b-2 border-dashed border-ink/20 bg-white px-5 pt-5 pb-5 font-mono text-[12px] text-ink shadow-[0_18px_40px_-20px_rgba(11,17,32,0.45)] ring-1 ring-black/5 transition-transform duration-300 group-hover:rotate-0">
-      <p className="mb-3 text-center text-[10.5px] tracking-[0.14em] text-ink-faint uppercase">Web Inventers — Invoice</p>
-      {rows.map(([k, v]) => (
-        <p key={k} className="flex justify-between border-b border-dashed border-ink/15 py-1.5">
-          <span className="text-ink-dim">{k}</span>
-          <span>{v}</span>
-        </p>
-      ))}
-      <p className="mt-2 flex justify-between font-semibold">
-        <span>Total, one-time</span>
-        <span className="text-accent">$99</span>
-      </p>
-    </div>
-  );
-}
-
-/* ── Section ─────────────────────────────────────────────────────────── */
+/** Standard features that appear in every website package. */
+const STANDARD = [
+  {
+    title: "Custom layout",
+    body: "Designed around your business, not a template.",
+    icon: "M4 5h16v11H4zM8 20h8M12 16v4",
+  },
+  {
+    title: "Banner designs",
+    body: "Every package comes with banner designs for your pages.",
+    icon: "M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6M15.5 9.5h.01",
+  },
+  {
+    title: "W3C certified HTML",
+    body: "Clean, standards-compliant code on every page.",
+    icon: "M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16",
+  },
+  {
+    title: "No monthly fees",
+    body: "A one-time price with no hidden fees, from $99.",
+    icon: "M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
+  },
+];
 
 export default function LpIncluded() {
   return (
-    <section className="bg-bg-alt pt-12 pb-8 lg:pt-16 lg:pb-10">
+    <section className="bg-bg-alt pt-16 pb-10 lg:pt-20 lg:pb-12">
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8">
-        <div className="mb-12 grid gap-6 lg:mb-14 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <div>
-            <p className="mb-4 font-mono text-[12.5px] tracking-[0.1em] text-accent uppercase">// What&apos;s included</p>
-            <h2 className="font-display text-[clamp(28px,3.8vw,48px)] leading-[1.05] font-extrabold tracking-[-0.02em] text-ink">
-              Everything your website needs, <span className="text-accent">included</span>
-            </h2>
-          </div>
-          <p className="text-[16.5px] leading-[1.7] text-ink-dim lg:pb-1">
-            Your website is often the first impression customers get. We make sure it&apos;s a great one — and that it brings you enquiries.
+        <div className="mx-auto max-w-[760px] text-center">
+          <h2 className="font-display text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-extrabold tracking-[-0.02em] text-ink">
+            What every package <span className="text-accent">includes</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-[640px] text-[16.5px] leading-[1.7] text-ink-dim">
+            Your website is often the first thing a new customer sees. Whichever website package you pick, from the $99 Basic up, these come as standard.
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {/* 1 — Design (wide, dark) */}
-          <article className={`${darkCard} grid gap-6 p-6 sm:p-7 md:col-span-2 md:grid-cols-[0.9fr_1.1fr] md:items-center`}>
-            <div>
-              <Label dark>Design</Label>
-              <Title>Custom, on-brand design</Title>
-              <Body dark>A layout designed around your business and customers — not a template — with banners and a favicon included.</Body>
-            </div>
-            <BrowserWireframe />
-          </article>
+        <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:mt-14 lg:grid-cols-5 lg:gap-x-6">
+          {PILLARS.map((p) => (
+            <li key={p.title} className="group flex flex-col items-center text-center">
+              <span className="grid size-[104px] place-items-center rounded-full bg-white shadow-[0_10px_30px_-14px_rgba(11,17,32,0.25)] ring-1 ring-border transition-transform duration-300 group-hover:-translate-y-1">
+                <svg viewBox="0 0 64 64" className="size-[60px]" aria-hidden="true">
+                  {p.art}
+                </svg>
+              </span>
+              <h3 className="mt-5 max-w-[220px] text-[17.5px] leading-[1.3] font-bold text-ink">{p.title}</h3>
+              <p className="mt-2 max-w-[240px] text-[15px] leading-[1.6] text-ink-dim">{p.body}</p>
+            </li>
+          ))}
+        </ul>
 
-          {/* 2 — Responsive */}
-          <article className={`${lightCard} flex flex-col justify-between gap-6 p-6 sm:p-7`}>
-            <div>
-              <Label>Responsive</Label>
-              <Title>Mobile-first &amp; fast</Title>
-              <Body>Pages that look right and load quickly on every screen, tested across browsers.</Body>
-            </div>
-            <ScreenSizes />
-          </article>
-
-          {/* 3 — SEO */}
-          <article className={`${lightCard} flex flex-col justify-between gap-6 p-6 sm:p-7`}>
-            <div>
-              <Label>SEO ready</Label>
-              <Title>Built to be found</Title>
-              <Body>Clean, standards-compliant code and a Google-friendly sitemap give your site a strong start in search.</Body>
-            </div>
-            <SearchResult />
-          </article>
-
-          {/* 4 — Project manager (wide) */}
-          <article className={`${lightCard} grid gap-6 p-6 sm:p-7 md:col-span-2 md:grid-cols-[0.9fr_1.1fr] md:items-center`}>
-            <div>
-              <Label>Support</Label>
-              <Title>A dedicated project manager</Title>
-              <Body>One person who knows your project and keeps you updated — from the brief to launch day.</Body>
-            </div>
-            <Timeline />
-          </article>
-
-          {/* 5 — Ownership (wide, dark) */}
-          <article className={`${darkCard} grid gap-6 p-6 sm:p-7 md:col-span-2 md:grid-cols-[0.9fr_1.1fr] md:items-center`}>
-            <div>
-              <Label dark>Ownership</Label>
-              <Title>100% yours, source files and all</Title>
-              <Body dark>When we launch, everything is handed over. Full ownership rights and complete source files — no lock-in.</Body>
-            </div>
-            <Terminal />
-          </article>
-
-          {/* 6 — Pricing */}
-          <article className={`${lightCard} flex flex-col justify-between gap-6 p-6 sm:p-7`}>
-            <div>
-              <Label>Pricing</Label>
-              <Title>No hidden fees</Title>
-              <Body>One clear price for your website. No monthly charges and nothing added later.</Body>
-            </div>
-            <Receipt />
-          </article>
-        </div>
+        <ul className="mt-14 grid overflow-hidden rounded-[20px] border border-border-strong bg-white sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          {STANDARD.map((it, i) => (
+            <li
+              key={it.title}
+              className={`flex gap-4 p-6 ${i > 0 ? "border-t border-border" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${
+                i % 2 === 1 ? "sm:border-l" : ""
+              } ${i >= 2 ? "lg:border-t-0 lg:border-l" : ""}`}
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent/10 text-accent">
+                <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={it.icon} />
+                </svg>
+              </span>
+              <div>
+                <h3 className="text-[16px] font-bold text-ink">{it.title}</h3>
+                <p className="mt-1 text-[14.5px] leading-[1.55] text-ink-dim">{it.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

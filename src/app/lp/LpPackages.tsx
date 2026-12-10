@@ -15,6 +15,7 @@ const TABS = [
   "Digital Marketing",
 ].map((label) => ({ label, items: PACKAGES_BY_CATEGORY[label] ?? [] }));
 
+
 /** "Select Your Ideal Package" — every Web Inventers package (all
  *  departments, from pricingData) with the site's package cards and
  *  consultation popup. */
@@ -62,12 +63,11 @@ export default function LpPackages() {
     <section id="packages" className="bg-bg-alt pt-12 pb-16 lg:pt-16 lg:pb-20">
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="mx-auto mb-10 max-w-[720px] text-center">
-          <p className="mb-4 font-mono text-[12.5px] tracking-[0.1em] text-accent uppercase">// Affordable packages</p>
           <h2 className="mb-4 font-display text-[clamp(26px,3.6vw,44px)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink">
             Select Your <span className="text-accent">Ideal Package</span>
           </h2>
           <p className="text-[16.5px] leading-[1.7] text-ink-dim">
-            Websites, e-commerce, mobile apps, SEO, branding and digital marketing — clear, upfront prices with no hidden fees. Not sure which fits? Request a free consultation and we&apos;ll recommend one.
+            Prices for websites, online stores, mobile apps, SEO, branding and digital marketing. Not sure which one fits? Ask for a free consultation and we&apos;ll suggest one.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function LpPackages() {
               role="tab"
               aria-selected={tab === i}
               onClick={() => setTab(i)}
-              className={`shrink-0 cursor-pointer rounded-[10px] whitespace-nowrap px-4 py-2.5 font-mono text-[12.5px] font-semibold tracking-[0.06em] uppercase transition-colors sm:px-5 ${
+              className={`shrink-0 cursor-pointer rounded-[10px] whitespace-nowrap px-4 py-2.5 text-[14.5px] font-semibold transition-colors sm:px-5 ${
                 tab === i ? "bg-accent text-white" : "text-ink-dim hover:text-ink"
               }`}
             >
@@ -98,7 +98,7 @@ export default function LpPackages() {
               <div
                 key={pkg.name}
                 data-card
-                className="w-[84%] shrink-0 snap-start sm:w-[calc((100%-24px-90px)/2)] lg:w-[calc((100%-48px-120px)/3)] xl:w-[calc((100%-72px-150px)/4)]"
+                className={`w-[84%] shrink-0 snap-start sm:w-[calc((100%-24px-90px)/2)] lg:w-[calc((100%-48px-120px)/3)] xl:w-[calc((100%-72px-150px)/4)]`}
               >
                 <PackageCard landing pkg={pkg} onStartProject={() => setConsultFor(pkg.name)} />
               </div>
@@ -130,8 +130,8 @@ export default function LpPackages() {
                   </button>
                 );
               })}
-              <p className="mt-1 text-center font-mono text-[12px] tracking-[0.08em] text-ink-faint uppercase">
-                {TABS[tab].items.length} packages — {edges.end ? "you've seen them all" : "slide for more →"}
+              <p className="mt-1 text-center text-[14px] text-ink-faint">
+                {edges.end ? `That's all ${TABS[tab].items.length} packages.` : `Use the arrow to see all ${TABS[tab].items.length} packages.`}
               </p>
               <style>{`@keyframes wi-nudge{0%,100%{translate:0 0}50%{translate:6px 0}}`}</style>
             </>

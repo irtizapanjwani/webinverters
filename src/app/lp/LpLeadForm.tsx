@@ -72,7 +72,7 @@ function useLeadForm(placement: string) {
 export default function LpLeadForm({
   placement,
   title = "Get a FREE Consultation",
-  subtitle = "Submit your details & our specialist will call you back.",
+  subtitle = "Leave your details and we'll call you back about your project.",
 }: {
   /** Which form on the page, shown in the email ("Hero", "Bottom"). */
   placement: string;
@@ -112,8 +112,7 @@ export default function LpLeadForm({
       className="rounded-[20px] bg-white p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] ring-1 ring-black/5 sm:p-6"
     >
       <div className="mb-4 border-b border-border pb-4">
-        <p className="mb-2 font-mono text-[11px] font-medium tracking-[0.08em] text-accent uppercase">// Free consultation</p>
-        <h3 className="font-display text-[clamp(18px,1.45vw,20px)] leading-[1.15] font-extrabold tracking-[-0.01em] text-ink uppercase">{title}</h3>
+        <h3 className="font-display text-[clamp(19px,1.5vw,22px)] leading-[1.2] font-bold tracking-[-0.01em] text-ink">{title}</h3>
         <p className="mt-1.5 text-[13px] text-ink-dim">{subtitle}</p>
       </div>
 
@@ -164,9 +163,9 @@ export default function LpLeadForm({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-4 w-full cursor-pointer rounded-[12px] bg-accent py-3.5 font-mono text-[13px] font-semibold tracking-[0.06em] text-white uppercase transition-[background-color,box-shadow] duration-300 hover:bg-accent-lift hover:shadow-[0_0_0_4px_rgba(25,92,241,0.2)] disabled:cursor-wait disabled:opacity-70"
+        className="mt-4 w-full cursor-pointer rounded-[12px] bg-accent py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-accent-lift disabled:cursor-wait disabled:opacity-70"
       >
-        {status === "sending" ? "Sending…" : "Get my free quote"}
+        {status === "sending" ? "Sending…" : "Get My Free Quote"}
       </button>
 
       {status === "error" && (
@@ -174,20 +173,19 @@ export default function LpLeadForm({
       )}
 
       <p className="mt-3 text-center text-[11px] leading-[1.5] text-ink-faint">
-        By submitting, you agree to be contacted by Web Inventers about your project. We never share your details.
+        By submitting, you agree that Web Inventers may contact you about your project. We don't share your details.
       </p>
     </form>
   );
 }
 
-const darkInput =
-  "w-full rounded-[10px] border border-white/15 bg-white/[0.03] px-4 py-3.5 text-[15px] text-white placeholder:text-white/45 outline-none transition-[border-color,box-shadow,background-color] focus:border-accent-lift focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(25,92,241,0.25)]";
+const consultInput =
+  "w-full rounded-[12px] border border-border-strong bg-bg-alt/60 px-4 py-3 text-[15px] text-ink placeholder:text-ink-faint/80 outline-none transition-[border-color,box-shadow,background-color] focus:border-accent focus:bg-white focus:shadow-[0_0_0_4px_rgba(27,90,240,0.12)]";
 
 /**
  * "Get Free Consultancy" — the wide form at the bottom of the landing page:
  * name, email and phone in one row, the project description below, and a
- * centred submit. Dark, to the brand guide: Deep Void canvas, hairline
- * fields, Geist Mono labels, square Agency Blue button.
+ * centred pill submit. A white card on the brand blue section.
  */
 export function LpConsultForm({ placement }: { placement: string }) {
   const id = useId();
@@ -195,18 +193,17 @@ export function LpConsultForm({ placement }: { placement: string }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="mx-auto max-w-[560px] border border-white/15 px-8 py-12 text-center">
-        <p className="mb-3 font-mono text-[12px] tracking-[0.08em] text-[#10B981] uppercase">// Request received</p>
-        <h3 className="font-display text-[24px] font-extrabold text-white uppercase">Thank you</h3>
-        <p className="mt-3 text-[15.5px] leading-[1.6] text-white/70">A Web Inventers specialist will contact you shortly.</p>
+      <div role="status" className="mx-auto max-w-[560px] rounded-[22px] bg-white px-8 py-12 text-center shadow-[0_30px_60px_-30px_rgba(11,17,32,0.45)]">
+        <h3 className="font-display text-[24px] font-extrabold text-ink">Thank you!</h3>
+        <p className="mt-3 text-[15.5px] leading-[1.6] text-ink-dim">A Web Inventers specialist will contact you shortly.</p>
       </div>
     );
   }
 
   const field = (k: "name" | "email" | "phone", label: string, type: string, auto: string) => (
     <div>
-      <label htmlFor={`${id}-${k}`} className="mb-2 block font-mono text-[11.5px] tracking-[0.08em] text-white/55 uppercase">
-        {label} <span className="text-accent-lift">*</span>
+      <label htmlFor={`${id}-${k}`} className="mb-2 block text-[14px] font-semibold text-ink">
+        {label} <span className="text-accent">*</span>
       </label>
       <input
         id={`${id}-${k}`}
@@ -214,18 +211,18 @@ export function LpConsultForm({ placement }: { placement: string }) {
         autoComplete={auto}
         value={v[k]}
         onChange={set(k)}
-        className={darkInput}
+        className={consultInput}
         aria-invalid={!!errors[k]}
         aria-describedby={errors[k] ? `${id}-${k}-err` : undefined}
       />
       {errors[k] && (
-        <p id={`${id}-${k}-err`} className="mt-1.5 text-[12.5px] font-medium text-[#ff8a8a]">{errors[k]}</p>
+        <p id={`${id}-${k}-err`} className="mt-1.5 text-[12.5px] font-medium text-[#d92d20]">{errors[k]}</p>
       )}
     </div>
   );
 
   return (
-    <form noValidate onSubmit={onSubmit} className="mx-auto w-full max-w-[1040px]">
+    <form noValidate onSubmit={onSubmit} className="mx-auto w-full max-w-[860px] rounded-[22px] bg-white p-5 shadow-[0_30px_70px_-30px_rgba(11,17,32,0.5)] sm:p-7">
       <input type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} className="absolute -left-[9999px] size-px opacity-0" aria-hidden="true" />
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -235,30 +232,30 @@ export function LpConsultForm({ placement }: { placement: string }) {
       </div>
 
       <div className="mt-4">
-        <label htmlFor={`${id}-msg`} className="mb-2 block font-mono text-[11.5px] tracking-[0.08em] text-white/55 uppercase">
+        <label htmlFor={`${id}-msg`} className="mb-2 block text-[14px] font-semibold text-ink">
           Project brief
         </label>
         <textarea
           id={`${id}-msg`}
-          rows={5}
+          rows={3}
           value={v.message}
           onChange={set("message")}
-          placeholder="To help us understand your needs, give us a brief description of your project."
-          className={`${darkInput} resize-y`}
+          placeholder="What kind of website do you need? Anything you already have, like a logo or an old site?"
+          className={`${consultInput} resize-y`}
         />
       </div>
 
-      <div className="mt-8 flex flex-col items-center gap-3">
+      <div className="mt-6 flex flex-col items-center gap-3">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="w-full max-w-[340px] cursor-pointer rounded-[12px] bg-accent py-4 font-mono text-[14px] font-semibold tracking-[0.12em] text-white uppercase transition-[background-color,box-shadow] duration-300 hover:bg-accent-lift hover:shadow-[0_0_0_4px_rgba(25,92,241,0.3)] disabled:cursor-wait disabled:opacity-70"
+          className="w-full max-w-[300px] cursor-pointer rounded-full bg-accent py-3.5 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-accent-lift disabled:cursor-wait disabled:opacity-70"
         >
           {status === "sending" ? "Sending…" : "Submit"}
         </button>
-        {status === "error" && <p role="alert" className="text-[13px] font-medium text-[#ff8a8a]">{sendError}</p>}
-        <p className="text-center text-[12.5px] text-white/45">
-          By submitting, you agree to be contacted by Web Inventers about your project. We never share your details.
+        {status === "error" && <p role="alert" className="text-[13px] font-medium text-[#d92d20]">{sendError}</p>}
+        <p className="text-center text-[12.5px] text-ink-faint">
+          By submitting, you agree that Web Inventers may contact you about your project. We don't share your details.
         </p>
       </div>
     </form>

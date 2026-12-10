@@ -46,7 +46,7 @@ export default function PackageCard({
   onStartProject?: () => void;
 }) {
   const buttonClass = landing
-    ? "inline-flex cursor-pointer items-center rounded-[10px] bg-accent px-6 py-3 font-mono text-[12.5px] font-semibold tracking-[0.06em] whitespace-nowrap text-white uppercase shadow-[0_12px_24px_-10px_rgba(25,92,241,0.6)] transition-[background-color,box-shadow] duration-300 hover:bg-accent-lift hover:shadow-[0_0_0_4px_rgba(25,92,241,0.2)]"
+    ? "inline-flex cursor-pointer items-center rounded-[10px] bg-accent px-6 py-3 text-[14.5px] font-semibold whitespace-nowrap text-white shadow-[0_10px_20px_-10px_rgba(25,92,241,0.6)] transition-colors duration-200 hover:bg-accent-lift"
     : `inline-flex cursor-pointer items-center rounded-full px-7 py-3 text-[14px] font-bold whitespace-nowrap ${PRIMARY_SURFACE} ${TRANSITION}`;
 
   return (

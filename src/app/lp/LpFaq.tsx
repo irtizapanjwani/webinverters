@@ -12,24 +12,24 @@ const FAQS = [
   },
   {
     q: "How soon will I see my design?",
-    a: "Initial design concepts are delivered within 48 hours of starting your project. You review them, we refine, and then we build and launch.",
+    a: "Within 48 hours of the project starting, you get the first design concepts to review.",
   },
   {
     q: "Will my website work on mobile phones?",
-    a: "Yes. Every website we build is responsive, so it looks and works properly on phones, tablets and desktops, and is tested across browsers.",
+    a: "Yes. Every site we build is responsive and is checked on phones, tablets and desktop browsers before launch.",
   },
   {
     q: "Who owns the website when it's finished?",
-    a: "You do. You get 100% ownership rights and the complete source files, along with a dedicated project manager throughout the project.",
+    a: "You do. After launch you get full ownership rights and the complete source files.",
   },
   {
     q: "What if I'm not happy with the result?",
-    a: "Your satisfaction comes first, and our packages include a money back guarantee. The details are set out in our refund policy.",
+    a: "Our packages include a money back guarantee. The refund policy explains when it applies and how to claim it.",
     link: { href: "/refund-policy/", label: "Read the refund policy" },
   },
   {
     q: "Do I need to have my content ready?",
-    a: "It helps, but it isn't required. Send us what you have — text, logo, images — and packages include stock photos to fill the gaps. Your project manager will guide you on the rest.",
+    a: "No. Send us whatever you have, such as text, a logo or photos, and we can fill gaps with the stock photos included in each package. Your project manager will tell you what else is needed.",
   },
 ];
 
@@ -43,19 +43,18 @@ export default function LpFaq() {
     <section className="bg-bg-alt py-20 lg:py-28">
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-10 lg:self-start">
-          <p className="mb-4 font-mono text-[12.5px] tracking-[0.1em] text-accent uppercase">// FAQ</p>
           <h2 className="mb-4 font-display text-[clamp(26px,3.4vw,42px)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink">
             Questions, <span className="text-accent">answered</span>
           </h2>
           <p className="text-[16px] leading-[1.7] text-ink-dim">
-            Still wondering about something? Call us or send your details — a specialist will get back to you.
+            Can't find your question here? Send us your details and we'll call you back.
           </p>
           <button
             type="button"
             onClick={openLeadPopup}
-            className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-accent px-5 py-3 font-mono text-[12.5px] font-semibold tracking-[0.06em] text-white uppercase transition-[background-color,box-shadow] duration-300 hover:bg-accent-lift hover:shadow-[0_0_0_4px_rgba(25,92,241,0.2)]"
+            className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-[10px] bg-accent px-5 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-accent-lift"
           >
-            Ask us directly →
+            Ask Us Directly
           </button>
         </div>
 
@@ -78,9 +77,6 @@ export default function LpFaq() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full cursor-pointer items-center gap-4 px-6 py-5 text-left text-[16.5px] font-bold text-ink"
                   >
-                    <span className={`font-mono text-[12px] font-medium transition-colors ${isOpen ? "text-accent" : "text-ink-faint"}`}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span className="flex-1">{f.q}</span>
                     <span
                       aria-hidden="true"
@@ -99,7 +95,7 @@ export default function LpFaq() {
                   className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(.22,1,.36,1)] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-5 pl-[60px] text-[15px] leading-[1.7] text-ink-dim">
+                    <p className="px-6 pb-5 text-[15px] leading-[1.7] text-ink-dim">
                       {f.a}{" "}
                       {f.link && <a href={f.link.href} className="font-semibold text-accent hover:underline">{f.link.label}</a>}
                     </p>

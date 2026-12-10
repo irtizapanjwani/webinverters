@@ -415,12 +415,12 @@ function Field({ label, error, children }: { label: string; error?: string; chil
 
 /** The Web Inventers "W" mark, extruded into 3D with stacked layers and a
  *  gentle float — the brand version of the reference's green 3D logo. */
-function BrandMark3D({ reduce }: { reduce: boolean }) {
+export function BrandMark3D({ reduce, className = "relative mt-auto w-[78%] max-w-[300px] pt-10", dot = "#0b1120" }: { reduce: boolean; className?: string; dot?: string }) {
   const stroke = "M0 3 L52 8 L77 55 L45 90 Z";
   const depth = 9;
   return (
     <motion.div
-      className="relative mt-auto w-[78%] max-w-[300px] pt-10"
+      className={className}
       animate={reduce ? undefined : { y: [0, -10, 0], rotate: [-2, 1, -2] }}
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
     >
@@ -446,7 +446,7 @@ function BrandMark3D({ reduce }: { reduce: boolean }) {
           <path d={stroke} />
           <path d={stroke} transform="translate(66 0)" />
         </g>
-        <circle cx="164" cy="8" r="9" fill="#0b1120" />
+        <circle cx="164" cy="8" r="9" fill={dot} />
         <path d="M4 6 L48 10" stroke="white" strokeOpacity=".9" strokeWidth="2" strokeLinecap="round" />
         <path d="M70 6 L114 10" stroke="white" strokeOpacity=".9" strokeWidth="2" strokeLinecap="round" />
       </svg>
