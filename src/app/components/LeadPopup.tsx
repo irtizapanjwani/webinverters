@@ -35,6 +35,12 @@ function store(kind: "session" | "local") {
   }
 }
 
+/** Opens the popup from anywhere, e.g. a "Get a free quote" button. */
+const OPEN_EVENT = "wi:open-lead-popup";
+export function openLeadPopup() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
 const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default function LeadPopup() {
@@ -53,7 +59,7 @@ export default function LeadPopup() {
   /* Schedule the popup: first show, then again after each close. */
   const [closedAt, setClosedAt] = useState(0);
   useEffect(() => {
-    if (open || pathname?.startsWith("/contact")) return;
+    if (open || pathname?.startsWith("/contact") || pathname?.startsWith("/lp") || pathname?.toLowerCase().startsWith("/web-design-and-development")) return;
     if (store("local")?.getItem(DONE_KEY)) return;
     const count = Number(store("session")?.getItem(COUNT_KEY) || 0);
     if (count >= MAX_PER_SESSION) return;
@@ -78,6 +84,17 @@ export default function LeadPopup() {
   const close = useCallback(() => {
     setOpen(false);
     setClosedAt(Date.now());
+  }, []);
+
+  /* Opened on demand by openLeadPopup() — the landing page's quote buttons.
+     This works on every page, including where the timed popup is off. */
+  useEffect(() => {
+    const onOpen = () => {
+      setSent(false);
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
   }, []);
 
   /* Modal behaviour: scroll lock, focus in, Escape, focus trap, focus back. */

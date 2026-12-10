@@ -35,16 +35,22 @@ function Bullet({ children }: { children: React.ReactNode }) {
 export default function PackageCard({
   pkg,
   onStartProject,
+  landing = false,
 }: {
   pkg: Package;
+  /** Ad landing page style: slightly rounded mono buttons, as on the rest of
+   *  that page, and shorter contact labels that fit narrower cards. */
+  landing?: boolean;
   /** Opens the consultation popup for this package. Without it, the button
    *  falls back to a plain link to the Contact page. */
   onStartProject?: () => void;
 }) {
-  const buttonClass = `inline-flex cursor-pointer items-center rounded-full px-7 py-3 text-[14px] font-bold whitespace-nowrap ${PRIMARY_SURFACE} ${TRANSITION}`;
+  const buttonClass = landing
+    ? "inline-flex cursor-pointer items-center rounded-[10px] bg-accent px-6 py-3 font-mono text-[12.5px] font-semibold tracking-[0.06em] whitespace-nowrap text-white uppercase shadow-[0_12px_24px_-10px_rgba(25,92,241,0.6)] transition-[background-color,box-shadow] duration-300 hover:bg-accent-lift hover:shadow-[0_0_0_4px_rgba(25,92,241,0.2)]"
+    : `inline-flex cursor-pointer items-center rounded-full px-7 py-3 text-[14px] font-bold whitespace-nowrap ${PRIMARY_SURFACE} ${TRANSITION}`;
 
   return (
-    <article className="relative flex h-full flex-col rounded-[18px] border border-border-strong bg-surface px-5 pt-6 pb-10 transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-[0_24px_50px_-30px_rgba(27,90,240,0.45)] sm:px-6">
+    <article className="@container relative flex h-full flex-col rounded-[18px] border border-border-strong bg-surface px-5 pt-6 pb-10 transition-[border-color,box-shadow] duration-300 hover:border-accent hover:shadow-[0_24px_50px_-30px_rgba(27,90,240,0.45)] sm:px-6">
       {/* The ribbon is clipped to the card's corner by its own wrapper, so the
           card itself can stay unclipped for the button hanging off its edge. */}
       {pkg.bestSeller && (
@@ -64,16 +70,16 @@ export default function PackageCard({
           through beside it above "Only" (or the billing period) — as in the
           reference. Unpriced packages show "Custom Quote" at the same height,
           so their cards line up with the priced ones. */}
-      <div className="mt-4 mb-5 flex min-h-[46px] items-center gap-2.5">
+      <div className="mt-4 mb-5 flex min-h-[46px] flex-wrap items-center gap-x-2.5 gap-y-1">
         {pkg.price !== undefined ? (
           <>
             <div className="flex items-start text-ink">
               <span className="mt-1 mr-0.5 font-display text-[18px] font-bold">$</span>
-              <span className="font-display text-[clamp(36px,3.1vw,46px)] leading-none font-extrabold tracking-[-0.03em]">
+              <span className="font-display text-[clamp(28px,15cqi,46px)] leading-none font-extrabold tracking-[-0.03em]">
                 {pkg.price.toLocaleString("en-US")}
               </span>
             </div>
-            <div className="flex flex-col leading-tight">
+            <div className="flex shrink-0 flex-col leading-tight">
               {pkg.was !== undefined && (
                 <span className="font-display text-[15px] font-bold text-ink-faint line-through">
                   <span className="sr-only">was </span>${pkg.was.toLocaleString("en-US")}
@@ -134,7 +140,7 @@ export default function PackageCard({
           (the site has none). */}
       <div className="mt-5 grid grid-cols-2 border-t border-border pt-4">
         <div className="pr-3">
-          <p className="text-[13px] font-bold text-ink">Speak with us</p>
+          <p className="text-[13px] font-bold text-ink">{landing ? "Call us" : "Speak with us"}</p>
           <a
             href="tel:+18324021715"
             className="mt-0.5 inline-block text-[13.5px] font-semibold text-ink-dim transition-colors hover:text-accent"
@@ -143,12 +149,12 @@ export default function PackageCard({
           </a>
         </div>
         <div className="border-l border-border pl-3">
-          <p className="text-[13px] font-bold text-ink">Want to discuss?</p>
+          <p className="text-[13px] font-bold text-ink">{landing ? "Email us" : "Want to discuss?"}</p>
           <a
             href="mailto:info@webinventers.com"
             className="mt-0.5 inline-block text-[13.5px] font-semibold text-ink-dim transition-colors hover:text-accent"
           >
-            Email Us
+            {landing ? "Send email" : "Email Us"}
           </a>
         </div>
       </div>

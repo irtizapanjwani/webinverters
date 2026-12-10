@@ -258,6 +258,94 @@ function AwardsMarquee() {
   );
 }
 
+/**
+ * The three trust cards (Google & Trustpilot reviews, BBB, Clutch) with the
+ * scrolling award badges under them. Part of "Why Web Inventers", and also
+ * used on its own on the ad landing page.
+ */
+export function TrustBadges() {
+  const [active, setActive] = useState<number | null>(null);
+  const contentStyle = (i: number, dim = true) => {
+    const isActive = active === i;
+    return {
+      transform: isActive ? "scale(1) translateY(0)" : "scale(0.97) translateY(3px)",
+      opacity: isActive || !dim ? 1 : 0.75,
+    };
+  };
+
+  return (
+    <>
+    {/* trust badges */}
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      <div
+        data-surface="dark"
+        className={`${DARK_CARD_CLASS} ${DARK_SHADES[0]}`}
+        onMouseEnter={() => setActive(2)}
+        onMouseLeave={() => setActive(null)}
+      >
+        <div
+          className="relative z-10 flex h-full flex-col justify-center gap-4 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+          style={contentStyle(2, false)}
+        >
+          <div className="flex items-center justify-between gap-4">
+            <GoogleWordmark />
+            <div className="flex flex-col items-end gap-1 text-right">
+              <span className="text-[15px] font-semibold text-white">87 Reviews</span>
+              <FiveStars />
+            </div>
+          </div>
+          <div className="h-px bg-white/20" />
+          <div className="flex items-center justify-between gap-4">
+            <TrustpilotWordmark />
+            <div className="flex flex-col items-end gap-1 text-right">
+              <span className="text-[15px] font-semibold text-white">97+ verified reviews</span>
+              <FiveStars />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        data-surface="dark"
+        className={`${DARK_CARD_CLASS} ${DARK_SHADES[1]}`}
+        onMouseEnter={() => setActive(3)}
+        onMouseLeave={() => setActive(null)}
+      >
+        <div
+          className="relative z-10 flex h-full flex-col items-center justify-center gap-5 text-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+          style={contentStyle(3, false)}
+        >
+          <BbbSeal />
+          <p className="text-[15px] leading-[1.45] font-semibold text-white">
+            Performance and accessibility checks before launch
+          </p>
+        </div>
+      </div>
+
+      <div
+        data-surface="dark"
+        className={`${DARK_CARD_CLASS} ${DARK_SHADES[2]}`}
+        onMouseEnter={() => setActive(4)}
+        onMouseLeave={() => setActive(null)}
+      >
+        <div
+          className="relative z-10 flex h-full flex-col items-center justify-center gap-4 text-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
+          style={contentStyle(4, false)}
+        >
+          <ClutchBadges />
+          <h3 className="font-display text-[19px] leading-[1.3] font-bold text-white">
+            Clutch Top Web Design Agency
+          </h3>
+          <p className="font-mono text-[13px] text-white/60">2023, 2024, 2025, 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <AwardsMarquee />
+    </>
+  );
+}
+
 type WhyUsProps = {
   /** One clip per testimonial card, in order. Defaults to the shared clips. */
   testimonialVideos?: TestimonialVideo[];
@@ -330,73 +418,7 @@ export default function WhyUs({ testimonialVideos = DEFAULT_VIDEOS }: WhyUsProps
           })}
         </div>
 
-        {/* trust badges */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          <div
-            data-surface="dark"
-            className={`${DARK_CARD_CLASS} ${DARK_SHADES[0]}`}
-            onMouseEnter={() => setActive(2)}
-            onMouseLeave={() => setActive(null)}
-          >
-            <div
-              className="relative z-10 flex h-full flex-col justify-center gap-4 transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-              style={contentStyle(2, false)}
-            >
-              <div className="flex items-center justify-between gap-4">
-                <GoogleWordmark />
-                <div className="flex flex-col items-end gap-1 text-right">
-                  <span className="text-[15px] font-semibold text-white">87 Reviews</span>
-                  <FiveStars />
-                </div>
-              </div>
-              <div className="h-px bg-white/20" />
-              <div className="flex items-center justify-between gap-4">
-                <TrustpilotWordmark />
-                <div className="flex flex-col items-end gap-1 text-right">
-                  <span className="text-[15px] font-semibold text-white">97+ verified reviews</span>
-                  <FiveStars />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            data-surface="dark"
-            className={`${DARK_CARD_CLASS} ${DARK_SHADES[1]}`}
-            onMouseEnter={() => setActive(3)}
-            onMouseLeave={() => setActive(null)}
-          >
-            <div
-              className="relative z-10 flex h-full flex-col items-center justify-center gap-5 text-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-              style={contentStyle(3, false)}
-            >
-              <BbbSeal />
-              <p className="text-[15px] leading-[1.45] font-semibold text-white">
-                Performance and accessibility checks before launch
-              </p>
-            </div>
-          </div>
-
-          <div
-            data-surface="dark"
-            className={`${DARK_CARD_CLASS} ${DARK_SHADES[2]}`}
-            onMouseEnter={() => setActive(4)}
-            onMouseLeave={() => setActive(null)}
-          >
-            <div
-              className="relative z-10 flex h-full flex-col items-center justify-center gap-4 text-center transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)]"
-              style={contentStyle(4, false)}
-            >
-              <ClutchBadges />
-              <h3 className="font-display text-[19px] leading-[1.3] font-bold text-white">
-                Clutch Top Web Design Agency
-              </h3>
-              <p className="font-mono text-[13px] text-white/60">2023, 2024, 2025, 2026</p>
-            </div>
-          </div>
-        </div>
-
-        <AwardsMarquee />
+        <TrustBadges />
       </div>
     </section>
   );

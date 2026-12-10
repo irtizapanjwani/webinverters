@@ -3,6 +3,16 @@
 // falls back to the WASM compiler, which cannot load a TypeScript config.
 const nextConfig = {
   trailingSlash: true,
+  // The ad landing page. The ads link to /Web-Design-And-Development/, and
+  // any other mix of capitals or small letters opens the same page.
+  async rewrites() {
+    return [
+      {
+        source: "/web-design-and-development/",
+        destination: "/web-design-and-development/",
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
