@@ -1,0 +1,8 @@
+/* Real client covers, built like the concept posters: the site's own pieces
+   rebuilt and laid straight onto the brand ground, the phone beside them.
+   Photos and logos are cut from the client screenshots in public/portfolio. */
+.site{position:absolute;left:540px;top:430px;width:1160px;z-index:3}
+.phone.client{left:92px;top:470px;transform:rotate(-3deg);z-index:5}
+.phone.client .screen{font-family:'Inter',sans-serif}
+.phone.client .status{position:relative;z-index:4}
+.lift{box-shadow:0 40px 60px -34px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05)}

@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="client.css">
+<style>
+.poster{--field:#0F6B4A;--ink:#FFFFFF;--meta:#BFE6D3;--g:#0E7A52;--dk:#0B4F37}
+.title h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:210px;letter-spacing:-.05em;line-height:.85}
+.title h1 svg{width:.5em;height:.5em;vertical-align:.08em;margin-left:22px}
+.site{top:420px}
+.photo{position:absolute;left:650px;top:0;width:560px;height:560px;border-radius:22px;background:url(img/jr-photo.jpg) 0% center/cover}
+.chip{position:absolute;display:flex;gap:12px;align-items:center;background:#fff;color:#11221A;border-radius:14px;padding:14px 18px;z-index:4}
+.chip i{width:38px;height:38px;border-radius:10px;background:#E4F5EC;display:grid;place-items:center;color:var(--g)}
+.chip b{display:block;font:600 16px Inter}
+.chip small{font:400 13px Inter;color:#5C6B63}
+.need{position:absolute;left:0;top:70px;width:620px;background:#fff;color:#11221A;border-radius:22px;padding:30px;z-index:5}
+.need h3{font:800 38px/1.08 Outfit;letter-spacing:-.02em;margin-bottom:6px}
+.need p{font:400 15.5px/1.5 Inter;color:#5C6B63;margin-bottom:20px}
+.need small{font:700 12px Inter;letter-spacing:.14em;color:#5C6B63}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.acts span{display:inline-flex;gap:8px;align-items:center;font:600 15px Inter;padding:12px 16px;border-radius:999px;background:#F1F4F2}
+.acts span.on{background:var(--g);color:#fff}
+.search{display:flex;gap:10px}
+.search div{flex:1;border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:15px 16px;font:400 15px Inter;color:#8A968F;display:flex;gap:10px;align-items:center}
+.search span{background:var(--g);color:#fff;font:700 15px Inter;padding:15px 20px;border-radius:12px;display:flex;gap:8px;align-items:center}
+/* phone */
+.m{background:#F4FAF7;color:#11221A;height:100%}
+.m .status{background:#fff}
+.m .nav{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 20px 12px;border-bottom:1px solid rgba(0,0,0,.07)}
+.m .nav img{height:44px}
+.m .nav span{background:var(--g);color:#fff;font:700 13px Inter;padding:10px 14px;border-radius:999px}
+.m .bd{padding:22px 22px}
+.m .p{display:inline-flex;gap:6px;align-items:center;border:1px solid #BFE3D0;color:var(--g);font:600 12px Inter;padding:7px 12px;border-radius:999px;background:#fff}
+.m h2{font:800 36px/1.05 Outfit;letter-spacing:-.025em;margin:16px 0 10px}
+.m p{font:400 14.5px/1.55 Inter;color:#5C6B63}
+.m .sv{background:#fff;border-radius:16px;padding:6px 16px;margin-top:18px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.m .sv div{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid rgba(0,0,0,.06);font:600 15px Inter}
+.m .sv div:first-child{border-top:0}
+.m .sv i{width:34px;height:34px;border-radius:10px;background:#E4F5EC;color:var(--g);display:grid;place-items:center}
+.m .sv em{margin-left:auto;font-style:normal;color:var(--g);font:600 13px Inter}
+.m .b1{display:block;text-align:center;background:var(--g);color:#fff;font:700 15px Inter;padding:15px;border-radius:999px;margin-top:16px}
+</style></head><body>
+<div class="poster">
+  <div class="meta"><span class="tag">Client work · Online pharmacy</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Jrapha<svg viewBox="0 0 10 10"><path d="M3.5 0h3v3.5H10v3H6.5V10h-3V6.5H0v-3h3.5z" fill="#7FE3B5"/></svg></h1><p>A UK online pharmacy where booking, prescriptions and shopping live together.</p></div>
+
+  <div class="site">
+    <div class="photo lift"></div>
+    <div class="chip lift" style="left:640px;top:-36px"><i><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></i><div><b>GP video consult</b><small>Same-day slots</small></div></div>
+    <div class="chip lift" style="left:660px;top:500px"><i><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i><div><b>Repeat prescription</b><small>Ready in 2 taps</small></div></div>
+    <div class="need lift">
+      <h3>Friendly, expert care for your whole family</h3>
+      <p>Book appointments, order prescriptions and shop trusted health products in one place.</p>
+      <small>WHAT DO YOU NEED TODAY?</small>
+      <div class="acts"><span class="on">Book a service</span><span>Order a prescription</span><span>Shop products</span><span>Ask a pharmacist</span></div>
+      <div class="search"><div><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Flu jab, travel, blood test</div><span>Find a slot <svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </div>
+
+  <div class="phone client"><div class="screen m"><div class="island"></div>
+    <div class="status"><span>9:41</span><b>5G <span></span></b></div>
+    <div class="nav"><img src="img/jr-logo.png" alt=""><span>Book appointment</span></div>
+    <div class="bd">
+      <span class="p">Your family pharmacy, now fully online</span>
+      <h2>Friendly, expert care for your whole family</h2>
+      <p>Real pharmacists, real care, wherever you are.</p>
+      <div class="sv">
+        <div><i><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Book a service<em>Today</em></div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></i>Repeat prescription<em>2 taps</em></div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></i>GP video consult<em>Same day</em></div>
+      </div>
+      <span class="b1">Find a slot</span>
+    </div>
+  </div></div>
+</div>
+</body></html>

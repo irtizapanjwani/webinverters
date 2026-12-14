@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#E1382B;--ink:#140B0A;--meta:#4A1A15;--red:#E1382B}
+.title h1{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;font-size:300px;line-height:.82}
+.title p{color:#3A120E}
+/* a huge outlined second line of the wordmark, running under the phones */
+.echo{position:absolute;left:40px;bottom:-90px;font:400 520px/1 'Anton';text-transform:uppercase;color:transparent;-webkit-text-stroke:2px rgba(20,11,10,.22);z-index:0;letter-spacing:-.01em}
+.p1{left:640px;top:470px}
+.p2{left:1130px;top:200px}
+.scr{background:#0E0E10;color:#F4F2EF;font-family:Inter}
+.pad{padding:6px 24px}
+.wk{display:flex;justify-content:space-between;margin:10px 0 22px}
+.wk span{width:40px;text-align:center;font:600 12px Inter;color:#77777E;padding:8px 0;border-radius:14px}
+.wk span b{display:block;font:700 17px Inter;color:#F4F2EF;margin-top:4px}
+.wk span.on{background:var(--red)}.wk span.on, .wk span.on b{color:#fff}
+.hd{font:400 38px/1 'Anton';text-transform:uppercase;letter-spacing:.01em;margin-bottom:16px}
+.cls{display:flex;gap:14px;align-items:center;padding:15px 0;border-top:1px solid #222226}
+.cls time{font:700 16px Inter;width:56px}
+.cls div{flex:1}
+.cls b{display:block;font:700 16.5px Inter}
+.cls small{font:500 13px Inter;color:#8A8A92}
+.cls em{font-style:normal;font:700 12.5px Inter;padding:7px 12px;border-radius:999px;background:#1E1E22;color:#D9D7D3}
+.cls em.full{color:#77777E}
+.cls em.go{background:var(--red);color:#fff}
+.live{padding:4px 24px}
+.tag2{display:inline-flex;gap:8px;align-items:center;font:700 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:10px 0 8px}
+.tag2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ex{font:400 44px/1 'Anton';text-transform:uppercase;letter-spacing:.01em}
+.set{font:500 15px Inter;color:#8A8A92;margin-top:6px}
+.timer{margin:24px 0 20px;font:400 100px/1 'Anton';letter-spacing:.01em}
+.timer span{color:#55555C}
+.bars{display:flex;gap:6px;align-items:flex-end;height:70px;margin-bottom:8px}
+.bars i{flex:1;background:#2A2A2F;border-radius:4px}
+.bars i.d{background:#F4F2EF}.bars i.n{background:var(--red)}
+.cap{display:flex;justify-content:space-between;font:500 12.5px Inter;color:#77777E;margin-bottom:22px}
+.st{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid #222226;padding-top:16px}
+.st b{display:block;font:400 30px/1 'Anton';letter-spacing:.01em}
+.st small{font:500 12px Inter;color:#8A8A92}
+.up{margin-top:22px;font:600 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:#77777E}
+.ul{margin-top:8px}.ul div{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #222226;font:600 15px Inter}.ul small{font:500 13px Inter;color:#8A8A92}
+.next{margin-top:22px;display:flex;justify-content:space-between;align-items:center;background:#F4F2EF;color:#0E0E10;border-radius:999px;padding:16px 22px;font:700 16px Inter}
+</style></head><body>
+<div class="poster">
+  <div class="echo">Tempo</div>
+  <div class="meta"><span class="tag">Concept · Fitness app</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Tempo</h1><p>Book gym classes, follow the session live and see your week at a glance.</p></div>
+
+  <div class="phone p1"><div class="screen scr"><div class="island"></div>
+    <div class="status"><span>6:52</span><b>5G <span></span></b></div>
+    <div class="pad">
+      <div class="wk"><span>MON<b>14</b></span><span class="on">TUE<b>15</b></span><span>WED<b>16</b></span><span>THU<b>17</b></span><span>FRI<b>18</b></span><span>SAT<b>19</b></span><span>SUN<b>20</b></span></div>
+      <div class="hd">Today's classes</div>
+      <div class="cls"><time>7:00</time><div><b>Strength 45</b><small>Jess · Studio A · 4 spots</small></div><em class="go">Booked</em></div>
+      <div class="cls"><time>8:15</time><div><b>Spin Intervals</b><small>Tyler · Bike room</small></div><em class="full">Full</em></div>
+      <div class="cls"><time>12:30</time><div><b>Mobility 30</b><small>Elena · Studio B · 9 spots</small></div><em>Book</em></div>
+      <div class="cls"><time>6:00</time><div><b>HIIT Engine</b><small>Marcus · Studio A · 2 spots</small></div><em>Book</em></div>
+      <div class="cls"><time>7:30</time><div><b>Boxing Basics</b><small>Dana · Ring · 6 spots</small></div><em>Book</em></div>
+    </div>
+  </div></div>
+
+  <div class="phone p2"><div class="screen scr"><div class="island"></div>
+    <div class="status"><span>7:18</span><b>5G <span></span></b></div>
+    <div class="live">
+      <div class="tag2">Live · Strength 45</div>
+      <div class="ex">Back squat</div>
+      <div class="set">Set 3 of 5 · 8 reps · 135 lb</div>
+      <div class="timer">0:48<span>/90</span></div>
+      <div class="bars"><i class="d" style="height:40%"></i><i class="d" style="height:62%"></i><i class="d" style="height:55%"></i><i class="d" style="height:80%"></i><i class="n" style="height:100%"></i><i style="height:30%"></i><i style="height:30%"></i></div>
+      <div class="cap"><span>This week</span><span>4 of 5 sessions</span></div>
+      <div class="st"><div><b>3:12</b><small>Hours</small></div><div><b>14</b><small>Classes</small></div><div><b>+10lb</b><small>Squat PR</small></div></div>
+      <div class="next"><span>Next: Romanian deadlift</span><span><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="up">Still to come</div><div class="ul"><div>Walking lunges<small>3 × 12</small></div><div>Plank hold<small>3 × 45s</small></div></div>
+    </div>
+  </div></div>
+</div>
+</body></html>

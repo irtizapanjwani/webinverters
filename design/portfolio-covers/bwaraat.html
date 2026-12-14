@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="client.css">
+<style>
+.poster{--field:#EFE9D6;--ink:#33401A;--meta:#6B6A4E;--ol:#4B5A28;--gold:#C9A24A}
+.title h1{font-family:'Lora',serif;font-weight:600;font-size:170px;letter-spacing:-.035em;line-height:.88}
+.title h1 em{font-weight:500;color:#B58A22}
+.fund{display:inline-flex;gap:10px;align-items:center;background:#14403F;color:#E9F0EC;font:500 14px Inter;padding:11px 18px;border-radius:999px;margin-bottom:22px}
+.fund b{color:#F0CB62;font-weight:700}
+.fund u{color:#F0CB62}
+.row1{display:flex;gap:22px;align-items:stretch}
+.photo{width:600px;height:452px;border-radius:18px;background:url(img/bw-photo.jpg) center/cover;position:relative}
+.photo span{position:absolute;left:16px;bottom:16px;background:rgba(20,24,10,.78);color:#fff;font:600 13px Inter;padding:8px 13px;border-radius:999px}
+.ladder{width:420px;background:var(--ol);color:#F3EFE0;border-radius:18px;padding:30px 30px;display:flex;flex-direction:column;justify-content:space-between}
+.ladder small{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ladder h3{font:600 36px/1.12 Lora;letter-spacing:-.01em;margin:14px 0}
+.ladder p{font:400 15.5px/1.55 Inter;color:#D6D9C2}
+.ladder .btn{align-self:flex-start;background:var(--gold);color:#22290F;font:700 15px Inter;padding:13px 22px;border-radius:10px;margin-top:20px}
+.cards{display:flex;gap:18px;margin-top:22px}
+.card{width:340px;background:#FBF9F2;border-radius:16px;padding:22px 24px 40px;border-top:4px solid var(--c)}
+.card small{font:700 11.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.card b{display:block;font:600 23px/1.2 Lora;color:#22290F;margin:9px 0 8px}
+.card p{font:400 14px/1.5 Inter;color:#5E604B}
+/* phone */
+.m{background:#4B5A28;color:#F3EFE0;height:100%}
+.m .status{color:#22290F;background:#FBF9F2}
+.m .nav{display:flex;justify-content:space-between;align-items:center;background:#FBF9F2;color:#22290F;padding:10px 20px 14px;border-bottom:1px solid rgba(0,0,0,.08)}
+.m .nav div{display:flex;gap:10px;align-items:center;font:600 18px Lora}
+.m .nav img{width:36px;height:36px;border-radius:8px}
+.m .nav span{background:var(--gold);font:700 13px Inter;padding:9px 13px;border-radius:9px}
+.m .bd{padding:24px 22px}
+.m .pill{display:inline-block;border:1px solid rgba(240,203,98,.5);color:#F0CB62;font:700 11px Inter;letter-spacing:.12em;padding:6px 11px;border-radius:999px}
+.m h2{font:600 34px/1.12 Lora;letter-spacing:-.01em;margin:16px 0 12px}
+.m p{font:400 14.5px/1.55 Inter;color:#D6D9C2}
+.m .ph{height:190px;border-radius:14px;background:url(img/bw-photo.jpg) center/cover;margin-top:18px}
+.m .btn{display:block;text-align:center;background:var(--gold);color:#22290F;font:700 15px Inter;padding:14px;border-radius:10px;margin-top:16px}
+</style></head><body>
+<div class="poster">
+  <div class="meta"><span class="tag">Client work · Healthcare LMS</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Bwaraat <em>Academy</em></h1><p>A learning platform taking UK healthcare careers from entry level to clinical leadership.</p></div>
+
+  <div class="site">
+    <div class="fund"><b>Funding</b>Care employers can reclaim eligible course fees. <u>Check eligibility</u></div>
+    <div class="row1">
+      <div class="photo lift"><span>Designed, delivered &amp; assessed in the UK</span></div>
+      <div class="ladder lift"><div><small>Learn · Lead · Heal · Impact</small><h3>Eight academies, one career ladder.</h3><p>Every page answers two questions: where are you now, and what is the next rung.</p></div><span class="btn">Get started</span></div>
+    </div>
+    <div class="cards">
+      <div class="card lift" style="--c:#1F6F5C"><small>Individual learner</small><b>I am building my career</b><p>See the ladder for your role and enrol in minutes.</p></div>
+      <div class="card lift" style="--c:#4B5A28"><small>Employer</small><b>I am training my team</b><p>Compliance dashboard, training matrix and funding routes.</p></div>
+      <div class="card lift" style="--c:#7A3F8F"><small>Trainer / Assessor</small><b>I train and assess others</b><p>Schedules, registers, marking and digital sign-off.</p></div>
+    </div>
+  </div>
+
+  <div class="phone client"><div class="screen m"><div class="island"></div>
+    <div class="status"><span>9:41</span><b>5G <span></span></b></div>
+    <div class="nav"><div><img src="img/bw-logo.png" alt="">Bwaraat Academy</div><span>Get started</span></div>
+    <div class="bd">
+      <span class="pill">LEARN · LEAD · HEAL · IMPACT</span>
+      <h2>Building healthcare careers from entry level to clinical leadership</h2>
+      <p>Eight academies, one career ladder, with the certificate and sign-off that go with it.</p>
+      <div class="ph"></div>
+      <span class="btn">Find my course</span>
+    </div>
+  </div></div>
+</div>
+</body></html>

@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#ECE6DA;--ink:#17140F;--meta:#6B6255;--red:#D9442A}
+.title h1{font-family:'Fraunces',serif;font-weight:600;font-variation-settings:"opsz" 144;letter-spacing:-.045em}
+.title h1 em{font-style:normal;color:var(--red)}
+.poster::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(180deg,transparent 0 47px,rgba(23,20,15,.055) 47px 48px)}
+/* The dashboard's pieces laid straight onto the ledger paper, no window */
+.board{position:absolute;left:600px;top:150px;width:1080px;z-index:3;color:#17140F}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:620px;margin-bottom:16px}
+.k{border-radius:16px;padding:20px 22px;background:#fff;box-shadow:0 30px 50px -30px rgba(40,30,15,.35),0 0 0 1px rgba(23,20,15,.06)}
+.k small{font:500 14px Inter;color:#7A7163}
+.k b{display:block;font:600 40px/1.1 'Inter';letter-spacing:-.03em;margin:8px 0 6px}
+.k em{font:600 13px Inter;font-style:normal;color:#2F7D4F}
+.k.alert{background:#17140F;color:#fff}.k.alert small{color:#B8AF9F}.k.alert em{color:#FF8A6E}
+.card{position:absolute;background:#fff;border-radius:16px;padding:22px 24px;box-shadow:0 40px 60px -34px rgba(40,30,15,.4),0 0 0 1px rgba(23,20,15,.06)}
+.card h3{font:600 16px Inter;display:flex;justify-content:space-between;margin-bottom:10px}
+.card h3 span{font-weight:500;color:#7A7163}
+.chart{left:0;top:330px;width:700px}
+.inv-card{left:730px;top:190px;width:400px}
+.inv{display:flex;justify-content:space-between;align-items:center;font:500 15px Inter;padding:12px 0;border-top:1px solid rgba(0,0,0,.07)}
+.inv small{display:block;font:400 13px Inter;color:#8A8173;margin-top:2px}
+.pill{font:600 12px Inter;padding:5px 11px;border-radius:999px}
+.paid{background:#E5F1E8;color:#2F6B45}.due{background:#F6EDD8;color:#8A6212}.over{background:#FBE3DC;color:#B13A20}
+.legend{display:flex;gap:18px;font:500 13px Inter;color:#7A7163;margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.note{position:absolute;left:96px;top:760px;width:340px;z-index:5;background:#17140F;color:#fff;border-radius:16px;padding:24px 26px;
+  box-shadow:0 40px 60px -30px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.note small{font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#FF8A6E}
+.note b{display:block;font:600 44px/1.05 'Fraunces';letter-spacing:-.03em;margin:10px 0 8px}
+.note p{font:400 15px/1.45 Inter;color:#CFC7B8}
+.hello{position:absolute;left:600px;top:470px;font:600 34px/1 'Fraunces';letter-spacing:-.02em;z-index:3}
+</style></head><body>
+<div class="poster">
+  <div class="meta"><span class="tag">Concept · Fintech web app</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Ledgerly<em>.</em></h1><p>Invoices, expenses and bank feeds in one calm view of a small business's money.</p></div>
+
+  <div class="note"><small>Monday digest</small><b>+$4,120</b><p>Net cash this week. Two invoices need a nudge.</p></div>
+
+  <div class="board" style="top:520px">
+    <div class="kpis" style="position:absolute;left:0;top:0">
+      <div class="k"><small>Cash in · December</small><b>$48,200</b><em>↑ 12% vs November</em></div>
+      <div class="k alert"><small>Overdue</small><b>$3,180</b><em>2 invoices</em></div>
+    </div>
+    <div class="card chart" style="top:180px">
+      <h3>Cash flow <span>Last 6 months</span></h3>
+      <svg viewBox="0 0 560 200" width="100%" height="230">
+        <g stroke="rgba(0,0,0,.07)"><line x1="0" y1="40" x2="560" y2="40"/><line x1="0" y1="100" x2="560" y2="100"/><line x1="0" y1="160" x2="560" y2="160"/></g>
+        <path d="M0 150 C60 140 90 128 140 112 S230 70 280 86 S370 100 420 70 S510 30 560 22 L560 185 L0 185Z" fill="rgba(217,68,42,.09)"/>
+        <path d="M0 150 C60 140 90 128 140 112 S230 70 280 86 S370 100 420 70 S510 30 560 22" fill="none" stroke="#D9442A" stroke-width="3"/>
+        <path d="M0 170 C80 160 140 150 200 154 S320 140 380 146 S500 128 560 124" fill="none" stroke="#17140F" stroke-width="2" stroke-dasharray="6 6" opacity=".55"/>
+        <circle cx="420" cy="70" r="6" fill="#fff" stroke="#D9442A" stroke-width="3"/>
+        <g font-family="Inter" font-size="12" fill="#8A8173"><text x="0" y="198">Jul</text><text x="105" y="198">Aug</text><text x="215" y="198">Sep</text><text x="325" y="198">Oct</text><text x="425" y="198">Nov</text><text x="528" y="198">Dec</text></g>
+      </svg>
+      <div class="legend"><span><i style="background:#D9442A"></i>Money in</span><span><i style="background:#17140F;opacity:.5"></i>Money out</span></div>
+    </div>
+    <div class="card inv-card" style="top:-40px">
+      <h3>Invoices <span>View all</span></h3>
+      <div class="inv"><div>Northline Studio<small>INV-1042 · $2,400</small></div><span class="pill paid">Paid</span></div>
+      <div class="inv"><div>Hartwell &amp; Co<small>INV-1043 · $1,150</small></div><span class="pill due">Due 18 Dec</span></div>
+      <div class="inv"><div>Bluefin Retail<small>INV-1038 · $2,030</small></div><span class="pill over">Overdue</span></div>
+      <div class="inv"><div>Oakridge Labs<small>INV-1044 · $3,600</small></div><span class="pill paid">Paid</span></div>
+      <div class="inv"><div>Maple Dental<small>INV-1036 · $1,150</small></div><span class="pill over">Overdue</span></div>
+      <div class="inv"><div>Fernway Cafe<small>INV-1045 · $780</small></div><span class="pill due">Due 22 Dec</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

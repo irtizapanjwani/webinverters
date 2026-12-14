@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#16181B;--ink:#F3F1EC;--meta:#9A9890;--hv:#FF6A1A}
+.title h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:212px;line-height:.8}
+.title h1 span{color:var(--hv)}
+.stripe{position:absolute;left:0;right:0;bottom:0;height:22px;z-index:6;
+  background:repeating-linear-gradient(-45deg,var(--hv) 0 22px,#16181B 22px 44px)}
+/* the live map IS the poster's ground, fading out under the wordmark */
+.map{position:absolute;inset:0;z-index:0;
+  -webkit-mask-image:linear-gradient(200deg,#000 30%,rgba(0,0,0,.55) 55%,transparent 80%)}
+.sh{position:absolute;width:380px;background:#fff;color:#16181B;border-radius:16px;padding:18px 20px;z-index:4;
+  box-shadow:0 40px 60px -30px rgba(0,0,0,.7)}
+.sh.on{box-shadow:0 40px 60px -30px rgba(0,0,0,.7),inset 0 0 0 2px var(--hv)}
+.sh .top{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:#77756F}
+.sh .rt{font:600 18px Inter;margin:7px 0 11px;letter-spacing:-.01em}
+.bar2{height:6px;border-radius:3px;background:#ECEAE5;overflow:hidden}
+.bar2 i{display:block;height:100%;background:#16181B;border-radius:3px}
+.sh.on .bar2 i{background:var(--hv)}
+.st{display:flex;justify-content:space-between;margin-top:9px;font:500 13.5px Inter;color:#77756F}
+.late{color:#C2311A;font-weight:600}
+.card{position:absolute;left:1090px;top:520px;width:320px;background:var(--hv);color:#16181B;border-radius:16px;padding:18px 20px;z-index:4;box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.card small{font:500 12px 'JetBrains Mono';opacity:.75}
+.card b{display:block;font:700 20px Inter;margin:6px 0 12px}
+.card .eta{display:flex;justify-content:space-between;font:600 14px Inter;border-top:1px solid rgba(0,0,0,.18);padding-top:12px}
+.legend{position:absolute;left:72px;top:560px;z-index:5;width:250px;color:#C9C7C0}
+.legend div{display:flex;justify-content:space-between;font:500 17px Inter;padding:15px 0;border-top:1px solid rgba(255,255,255,.12)}
+.legend div b{font:800 34px/1 'Barlow Condensed';color:#fff;letter-spacing:.01em}
+.legend div:first-child b{color:var(--hv)}
+</style></head><body>
+<div class="poster">
+  <svg class="map" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+    <path d="M300 1000 C500 940 640 1060 880 990 S1300 820 1700 880" stroke="#1F2A31" stroke-width="70" fill="none"/>
+    <g fill="#1F2226"><rect x="420" y="330" width="220" height="150" rx="8"/><rect x="700" y="300" width="160" height="190" rx="8"/><rect x="940" y="330" width="250" height="140" rx="8"/><rect x="1260" y="300" width="260" height="170" rx="8"/><rect x="440" y="560" width="170" height="210" rx="8"/><rect x="1030" y="580" width="190" height="160" rx="8"/><rect x="1290" y="560" width="200" height="220" rx="8"/><rect x="460" y="860" width="260" height="140" rx="8"/><rect x="960" y="1060" width="230" height="140" rx="8"/><rect x="1290" y="940" width="220" height="200" rx="8"/></g>
+    <rect x="690" y="560" width="250" height="190" rx="12" fill="#1C2A22"/>
+    <g stroke="#2B2F34" stroke-width="22" fill="none" stroke-linecap="round"><path d="M0 520 H1700"/><path d="M0 820 H1700"/><path d="M670 0 V1300"/><path d="M970 0 V1300"/><path d="M1240 0 V1300"/><path d="M0 1040 L1700 1000"/></g>
+    <g stroke="#25292E" stroke-width="10" fill="none"><path d="M870 260 V820"/><path d="M380 690 H670"/><path d="M1110 520 V820"/><path d="M1400 820 V1300"/></g>
+    <path d="M520 520 H670 V820 H970 V1020 L1240 1012 V820 H1400" stroke="#6B6E73" stroke-width="7" fill="none" stroke-linejoin="round" stroke-dasharray="2 14" stroke-linecap="round"/>
+    <path d="M520 520 H670 V820 H860" stroke="#FF6A1A" stroke-width="9" fill="none" stroke-linejoin="round"/>
+    <g fill="#16181B" stroke="#F3F1EC" stroke-width="4"><circle cx="670" cy="680" r="9"/><circle cx="970" cy="920" r="9"/><circle cx="1240" cy="910" r="9"/></g>
+    <circle cx="860" cy="820" r="40" fill="#FF6A1A" opacity=".22"/>
+    <circle cx="860" cy="820" r="17" fill="#FF6A1A" stroke="#16181B" stroke-width="5"/>
+    <g fill="#F3F1EC" opacity=".85"><circle cx="1180" cy="420" r="10"/><circle cx="540" cy="900" r="10"/><circle cx="1350" cy="700" r="10"/></g>
+  </svg>
+  <div class="meta"><span class="tag">Concept · Logistics web app</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Waybill<span>/</span></h1><p>Live fleet and shipment tracking for regional delivery operators.</p></div>
+
+  <div class="legend">
+    <div><span>In transit</span><b>148</b></div>
+    <div><span>Delivered today</span><b>1,204</b></div>
+    <div><span>Running late</span><b>6</b></div>
+  </div>
+
+  <div class="sh on" style="left:400px;top:880px;transform:rotate(-1.5deg)"><div class="top"><span>WB-20418</span><span>Van 07</span></div><div class="rt">Dallas DC → Uptown</div><div class="bar2"><i style="width:68%"></i></div><div class="st"><span>14 of 21 stops</span><span>ETA 4:40 PM</span></div></div>
+  <div class="sh" style="left:1180px;top:820px;transform:rotate(1.5deg)"><div class="top"><span>WB-20431</span><span>Van 12</span></div><div class="rt">Fort Worth Hub → Sundance Sq</div><div class="bar2"><i style="width:82%"></i></div><div class="st"><span>18 of 22 stops</span><span class="late">22 min late</span></div></div>
+  <div class="card"><small>WB-20418 · VAN 07</small><b>Next: 2418 McKinney Ave</b><div class="eta"><span>Driver: Marcus R.</span><span>4 min</span></div></div>
+  <div class="stripe"></div>
+</div>
+</body></html>

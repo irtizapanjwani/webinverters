@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#E8E3DA;--ink:#141311;--meta:#6C665D}
+.title h1{font-family:'Bodoni Moda',serif;font-weight:400;font-variation-settings:"opsz" 96;font-size:232px;letter-spacing:-.04em;line-height:.82}
+.title h1 em{font-style:italic}
+/* the collection page laid straight onto the bone ground */
+.store{position:absolute;left:540px;top:440px;width:1160px;z-index:3;color:#141311}
+.crumb{display:flex;align-items:end;gap:26px;padding-bottom:18px}
+.crumb h2{font:400 48px/1 'Bodoni Moda';letter-spacing:-.02em}
+.crumb h2 em{font-style:italic}
+.crumb span{font:500 14px Inter;color:#6C665D;padding-bottom:6px}
+.filters{display:flex;gap:8px;padding-bottom:22px}
+.filters span{font:500 14px Inter;border:1px solid rgba(0,0,0,.18);border-radius:999px;padding:9px 16px}
+.filters span.on{background:#141311;color:#fff;border-color:#141311}
+.grid{display:grid;grid-template-columns:330px 330px 330px;gap:18px}
+.p .ph{aspect-ratio:4/5;background-size:cover;background-position:center;border-radius:6px;position:relative}
+.p .ph span{position:absolute;left:12px;top:12px;font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;background:#F7F5F1;padding:5px 9px;border-radius:999px}
+.p b{display:flex;justify-content:space-between;font:500 15px Inter;margin-top:12px}
+.sw{display:flex;gap:6px;margin-top:8px}.sw i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.edit{aspect-ratio:4/5;background:#141311;color:#F1ECE3;border-radius:6px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.edit h3{font:italic 400 48px/1 'Bodoni Moda';letter-spacing:-.02em}
+.edit p{font:400 14.5px/1.5 Inter;color:#B7B0A5}
+.edit u{font:600 13px Inter;text-decoration:none;border-bottom:1px solid #F1ECE3;padding-bottom:3px;align-self:flex-start}
+.phone{left:92px;top:470px;transform:rotate(-3deg);z-index:5}
+.pdp{background:#F7F5F1;color:#141311;height:100%}
+.pdp .status{position:absolute;top:0;left:0;right:0;z-index:4}
+.pdp .img{height:430px;background:url(img/fa1.jpg) center 30%/cover}
+.pdp .bd{padding:20px 24px}
+.pdp .nm{display:flex;justify-content:space-between;align-items:baseline}
+.pdp .nm b{font:400 27px 'Bodoni Moda';letter-spacing:-.01em}
+.pdp .nm span{font:600 16px Inter}
+.pdp small{font:400 13.5px Inter;color:#6C665D}
+.sizes{display:flex;gap:8px;margin:16px 0}
+.sizes span{flex:1;text-align:center;font:500 14px Inter;border:1px solid rgba(0,0,0,.16);border-radius:8px;padding:11px 0}
+.sizes span.on{border-color:#141311;box-shadow:inset 0 0 0 1px #141311}
+.sizes span.x{color:#B3ADA4;text-decoration:line-through}
+.add{background:#141311;color:#fff;text-align:center;font:600 15px Inter;border-radius:999px;padding:16px}
+</style></head><body>
+<div class="poster">
+  <div class="meta"><span class="tag">Concept · Fashion e-commerce</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Mar<em>en</em></h1><p>An online store for a small clothing label, built to sell the collection, not just show it.</p></div>
+
+  <div class="store">
+    <div class="crumb"><h2>Winter <em>outerwear</em></h2><span>24 pieces</span></div>
+    <div class="filters"><span class="on">All</span><span>Coats</span><span>Knitwear</span><span>Wool</span><span>Size</span><span>Colour</span></div>
+    <div class="grid">
+      <div class="p"><div class="ph" style="background-image:url(img/fa1.jpg)"><span>New</span></div><b>Long wool coat<span>$340</span></b><div class="sw"><i style="background:#B88A5E"></i><i style="background:#2A2826"></i><i style="background:#8E8A80"></i></div></div>
+      <div class="p"><div class="ph" style="background-image:url(img/fa2.jpg)"></div><b>Chunky rib sweater<span>$145</span></b><div class="sw"><i style="background:#ECE6D9"></i><i style="background:#5B5348"></i></div></div>
+      <div class="edit"><h3>The Winter Edit</h3><div><p>Twelve pieces in wool, cashmere and heavy cotton, made to be worn for years.</p><br><u>Shop the edit</u></div></div>
+    </div>
+  </div>
+
+  <div class="phone"><div class="screen pdp"><div class="island"></div>
+    <div class="status"><span>9:41</span><b>5G <span></span></b></div>
+    <div class="img"></div>
+    <div class="bd">
+      <div class="nm"><b>Long wool coat</b><span>$340</span></div>
+      <small>Camel · 80% wool, 20% cashmere</small>
+      <div class="sizes"><span>XS</span><span class="on">S</span><span>M</span><span class="x">L</span><span>XL</span></div>
+      <div class="add">Add to bag</div>
+    </div>
+  </div></div>
+</div>
+</body></html>

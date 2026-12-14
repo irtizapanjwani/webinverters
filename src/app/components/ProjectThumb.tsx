@@ -23,7 +23,7 @@ export default function ProjectThumb({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.cover}
-          alt={`${project.title} website shown on a laptop and phone`}
+          alt={project.coverAlt ?? `${project.title} website shown on a laptop and phone`}
           loading="lazy"
           decoding="async"
           className="block size-full object-cover"
@@ -80,7 +80,11 @@ export default function ProjectThumb({
         </span>
       )}
 
-      {project.shots ? <Shots shots={project.shots} title={project.title} /> : <Mock kind={project.mock} />}
+      {project.shots ? (
+        <Shots shots={project.shots} title={project.title} />
+      ) : project.mock ? (
+        <Mock kind={project.mock} />
+      ) : null}
     </div>
   );
 }
@@ -144,7 +148,7 @@ function Dot() {
 
 /* ---------- One mock per product type ---------- */
 
-function Mock({ kind }: { kind: Project["mock"] }) {
+function Mock({ kind }: { kind: NonNullable<Project["mock"]> }) {
   switch (kind) {
     case "lms":
       return (

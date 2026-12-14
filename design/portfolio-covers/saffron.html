@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#EAA43A;--ink:#3A0D09;--meta:#6E2A12}
+.title h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:200px;letter-spacing:-.03em;line-height:.85}
+.title h1 em{font-style:italic}
+/* the dish is the hero, sitting right on the saffron ground */
+.plate{position:absolute;left:820px;top:330px;width:960px;height:960px;border-radius:50%;background:url(img/steak.jpg) center/cover;z-index:2;
+  box-shadow:0 70px 100px -40px rgba(58,13,9,.55)}
+/* the site's menu, set as type on the page */
+.menu{position:absolute;left:72px;top:470px;width:600px;z-index:3;color:#3A0D09}
+.menu h2{font:italic 400 44px/1 'Instrument Serif';margin-bottom:18px}
+.row{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-top:1px solid rgba(58,13,9,.22)}
+.row b{font:400 30px/1 'Instrument Serif'}
+.row small{display:block;font:400 14px/1.4 Inter;color:#6E2A12;margin-top:6px}
+.row i{flex:1;border-bottom:1.5px dotted rgba(58,13,9,.4);transform:translateY(-6px)}
+.row span{font:600 17px Inter}
+.btns{display:flex;gap:12px;margin-top:26px}
+.btns span{font:600 16px Inter;padding:16px 26px;border-radius:999px;border:1.5px solid #3A0D09}
+.btns span:first-child{background:#3A0D09;color:#F7E9D2}
+.order{position:absolute;left:760px;top:900px;width:330px;z-index:6;background:#FFF8EC;color:#3A0D09;border-radius:18px;padding:22px;
+  box-shadow:0 40px 60px -30px rgba(58,13,9,.6);transform:rotate(-2deg)}
+.order .t{display:flex;justify-content:space-between;align-items:center;font:600 13px Inter;letter-spacing:.1em;text-transform:uppercase;color:#9A4A1E;margin-bottom:12px}
+.order .t span{letter-spacing:0;text-transform:none;background:#E7F2E3;color:#2E6A34;padding:5px 10px;border-radius:999px}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(58,13,9,.08);font:500 15px Inter}
+.it img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.it div{flex:1}.it small{display:block;font:400 13px Inter;color:#8B5A44}
+.tot{display:flex;justify-content:space-between;font:700 17px Inter;padding-top:12px;border-top:1px solid rgba(58,13,9,.12);margin-top:4px}
+</style></head><body>
+<div class="poster">
+  <div class="meta"><span class="tag">Concept · Restaurant website</span><span>Web Inventers</span></div>
+  <div class="title"><h1>Saffron <em>Table</em></h1><p>A restaurant site that takes orders and bookings directly, with no marketplace fees.</p></div>
+
+  <div class="plate"></div>
+
+  <div class="menu">
+    <h2>Tonight's menu</h2>
+    <div class="row"><div><b>Grilled Ribeye</b><small>Smashed potatoes, broccolini, chimichurri</small></div><i></i><span>$38</span></div>
+    <div class="row"><div><b>Double Smash Burger</b><small>American cheese, pickles, shoestring fries</small></div><i></i><span>$19</span></div>
+    <div class="row"><div><b>Saffron Butter Cornbread</b><small>Baked to order, honey drizzle</small></div><i></i><span>$9</span></div>
+    <div class="btns"><span>Order for pickup</span><span>Book a table</span></div>
+  </div>
+
+  <div class="order">
+    <div class="t">Pickup order<span>Ready 7:40 PM</span></div>
+    <div class="it"><img src="img/steak.jpg" alt=""><div>Grilled Ribeye<small>Medium rare · x1</small></div>$38</div>
+    <div class="it"><img src="img/burger.jpg" alt=""><div>Smash Burger<small>With fries · x2</small></div>$38</div>
+    <div class="tot"><span>Total</span><span>$76.00</span></div>
+  </div>
+</div>
+</body></html>

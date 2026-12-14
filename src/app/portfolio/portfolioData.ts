@@ -22,13 +22,16 @@ export type Project = {
   tagline: string;
   summary: string;
   concept?: boolean;
-  mock: MockKind;
+  /** Drawn fallback thumbnail, used only when there is no `cover`. */
+  mock?: MockKind;
   /** Real screenshots in /public/portfolio. When set, the thumbnail shows them
    *  in device frames instead of the drawn mock-up. */
   shots?: { desktop: string; mobile?: string };
   /** Finished scene image (laptop + phone with the real screenshots), used as
    *  the whole thumbnail when present. */
   cover?: string;
+  /** Describes what the cover image shows, for screen readers. */
+  coverAlt?: string;
   theme: { from: string; to: string; accent: string; glow: string };
   client: { about: string; industry: string; location: string; url?: string };
   services: string[];
@@ -49,6 +52,7 @@ export const PROJECTS: Project[] = [
       "A learning platform and website for a UK healthcare training academy, with separate journeys for individual learners, employers and trainers, and a learning system behind it that we carried from partly built to launch.",
     shots: { desktop: "/portfolio/bwaraat-desktop.webp", mobile: "/portfolio/bwaraat-mobile.webp" },
     cover: "/portfolio/bwaraat-cover.webp",
+    coverAlt: "Bwaraat Academy poster: the healthcare training site rebuilt as a class photo, a career ladder panel and three learner journey cards, with the mobile homepage on a phone, on a cream background",
     mock: "lms",
     theme: { from: "#1f2a12", to: "#4d5d2a", accent: "#e0b84f", glow: "#8a9a4a" },
     client: {
@@ -97,6 +101,7 @@ export const PROJECTS: Project[] = [
       "A corporate website for an Abuja-based group spanning trade, real estate, healthcare, agriculture, telecoms and consultancy, with a member registration flow for its Home Bridge Cooperative.",
     shots: { desktop: "/portfolio/vekat-desktop.webp", mobile: "/portfolio/vekat-mobile.webp" },
     cover: "/portfolio/vekat-cover.webp",
+    coverAlt: "VEKAT Group poster: the corporate site rebuilt as a \"What we do\" panel and registration stats, with the mobile homepage on a phone, on a gold background",
     mock: "corporate",
     theme: { from: "#0b2a1c", to: "#1d5a3a", accent: "#e3a93a", glow: "#2f7a50" },
     client: {
@@ -145,6 +150,7 @@ export const PROJECTS: Project[] = [
       "A member platform for a diaspora–local development cooperative, making membership, cohorts and contributions simple to follow from anywhere in the world.",
     shots: { desktop: "/portfolio/homebridge-desktop.webp", mobile: "/portfolio/homebridge-mobile.webp" },
     cover: "/portfolio/homebridge-cover.webp",
+    coverAlt: "Home Bridge poster: the cooperative site rebuilt as a three-step joining card with fees, with the mobile homepage on a phone, on a deep green background",
     mock: "coop",
     theme: { from: "#2a2410", to: "#7a6a2e", accent: "#f3e3b0", glow: "#c9a94a" },
     client: {
@@ -193,6 +199,7 @@ export const PROJECTS: Project[] = [
       "A healthcare platform for a GPhC-registered UK pharmacy: online consultations, real-time appointment booking, repeat prescriptions and a pharmacy shop with secure payments, moved onto the client's own hosting.",
     shots: { desktop: "/portfolio/jrapha-desktop.webp" },
     cover: "/portfolio/jrapha-cover.webp",
+    coverAlt: "Jrapha Care poster: the pharmacy site rebuilt as a booking card and pharmacist photo, with the mobile homepage on a phone, on a pharmacy-green background",
     mock: "pharmacy",
     theme: { from: "#0a3a2b", to: "#178a5f", accent: "#7fe3b5", glow: "#22b07a" },
     client: {
@@ -232,17 +239,117 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "maren-fashion-store",
+    title: "Maren",
+    category: "WEBSITE",
+    tag: "Fashion · E-Commerce",
+    tagline: "An online store that sells the collection, not just shows it.",
+    summary:
+      "A concept online store for a small clothing label: editorial collection pages, fast filtering by size and colour, and a product page and checkout built for the phone, where most fashion orders are placed.",
+    concept: true,
+    cover: "/portfolio/maren-cover.webp",
+    coverAlt: "Maren poster: a fashion store collection page in a browser and a coat product page on a phone, on a bone-white background",
+    theme: { from: "#141311", to: "#3a352d", accent: "#e8e3da", glow: "#b88a5e" },
+    client: {
+      about:
+        "An in-house concept for an independent clothing label that has outgrown selling through Instagram DMs and needs a store with the feel of its lookbook.",
+      industry: "Fashion & Retail",
+      location: "Concept",
+    },
+    services: ["Brand direction", "E-commerce design", "Store development"],
+    stack: ["Next.js", "Shopify Storefront API", "Tailwind CSS", "Stripe"],
+    challenges: [
+      { title: "Clothes sell on feel", body: "Product pages are built around large photography, fabric details and honest fit notes." },
+      { title: "Sizes run out", body: "Sold-out sizes stay visible but crossed out, so shoppers know to check back instead of leaving." },
+      { title: "Most orders start on a phone", body: "Filtering, the size picker and checkout are designed for one thumb first." },
+    ],
+    features: [
+      { title: "Editorial collections", body: "Seasonal edits that mix product grids with lookbook stories." },
+      { title: "Size and colour filters", body: "Narrow a collection to what is actually in stock in your size." },
+      { title: "Product page", body: "Fabric, fit and care details next to the size picker and add-to-bag." },
+      { title: "Fast checkout", body: "Guest checkout with cards and wallets, in as few steps as possible." },
+    ],
+    delivered: ["Brand direction", "Store design", "Checkout flow prototype"],
+  },
+  {
+    slug: "waybill-logistics",
+    title: "Waybill",
+    category: "WEB APP",
+    tag: "Logistics · SaaS",
+    tagline: "Every van, every parcel, one live map.",
+    summary:
+      "A concept operations dashboard for a regional delivery company: a live map of the fleet, shipment progress stop by stop, and late deliveries flagged before the customer calls to ask.",
+    concept: true,
+    cover: "/portfolio/waybill-cover.webp",
+    coverAlt: "Waybill poster: a logistics dashboard with a shipment list and a live route map in a browser, on a dark asphalt background with an orange hazard stripe",
+    theme: { from: "#16181b", to: "#2a2d31", accent: "#ff8a47", glow: "#ff6a1a" },
+    client: {
+      about:
+        "An in-house concept for delivery operators who track their fleet across group texts, phone calls and a spreadsheet, and want one screen that shows what is happening right now.",
+      industry: "Logistics & Delivery",
+      location: "Concept",
+    },
+    services: ["Product design", "Web app development", "Map integration"],
+    stack: ["Next.js", "Node.js", "PostgreSQL", "Mapbox"],
+    challenges: [
+      { title: "The picture changes every minute", body: "Vehicle positions and stop progress update live, without anyone refreshing the page." },
+      { title: "Problems hide in long lists", body: "Late shipments rise to the top and are marked in red, so dispatchers act on them first." },
+      { title: "Drivers are not office staff", body: "The driver side is a simple phone view: next stop, address, and a button to mark it done." },
+    ],
+    features: [
+      { title: "Live fleet map", body: "Every vehicle and its route on one map, with the next stop and ETA." },
+      { title: "Shipment tracking", body: "Progress for each shipment, stop by stop, from depot to door." },
+      { title: "Exception alerts", body: "Late or failed deliveries are flagged the moment they slip." },
+      { title: "Daily totals", body: "In transit, delivered and running late, at a glance." },
+    ],
+    delivered: ["Product concept", "Dashboard UI design", "Interactive prototype"],
+  },
+  {
+    slug: "tempo-fitness-app",
+    title: "Tempo",
+    category: "MOBILE APP",
+    tag: "Fitness · Booking",
+    tagline: "Book the class, follow the session, see the progress.",
+    summary:
+      "A concept gym app that does three jobs well: booking a spot in a class, guiding members through the workout live, and showing their week of training without a wall of charts.",
+    concept: true,
+    cover: "/portfolio/tempo-cover.webp",
+    coverAlt: "Tempo poster: two phone screens showing today's gym classes and a live squat set timer, on a red background",
+    theme: { from: "#140b0a", to: "#5a1510", accent: "#ff7a6b", glow: "#e1382b" },
+    client: {
+      about:
+        "An in-house concept for a boutique gym whose classes fill up through a messy mix of phone calls and group chats, and whose members want to see their progress.",
+      industry: "Health & Fitness",
+      location: "Concept",
+    },
+    services: ["Product design", "iOS & Android app", "Booking system"],
+    stack: ["React Native", "Node.js", "PostgreSQL", "Stripe"],
+    challenges: [
+      { title: "Popular classes fill in minutes", body: "Live spot counts and a waitlist mean members never turn up to a full class." },
+      { title: "Phones in sweaty hands", body: "The live workout screen uses huge type and big targets, readable from a squat rack." },
+      { title: "Progress, not pressure", body: "The weekly view celebrates what was done instead of shaming what was missed." },
+    ],
+    features: [
+      { title: "Class timetable", body: "The week's classes with coach, room and spots left." },
+      { title: "One-tap booking", body: "Book or join the waitlist, with reminders before the class." },
+      { title: "Live session", body: "The current exercise, set and rest timer, with what comes next." },
+      { title: "Weekly summary", body: "Sessions, hours and personal bests, in one glance." },
+    ],
+    delivered: ["Product concept", "Mobile UI design", "Booking flow prototype"],
+  },
+  {
     slug: "courtside-booking",
     title: "Courtside",
     category: "MOBILE APP",
     tag: "Sports · Booking",
-    tagline: "Book a padel or futsal court in under a minute.",
+    tagline: "Book a pickleball or padel court in under a minute.",
     summary:
-      "A concept booking app for sports courts: live availability, instant booking and WhatsApp reminders, designed for busy city players who hate phone calls.",
+      "A concept booking app for sports courts: live availability, instant booking and text reminders, designed for busy city players who hate phone calls.",
     concept: true,
     cover: "/portfolio/courtside-cover.webp",
+    coverAlt: "Courtside poster: two phone screens showing a court time picker and a pickleball club page, on a court-green background",
     mock: "booking",
-    theme: { from: "#0b1120", to: "#1e293b", accent: "#a3e635", glow: "#84cc16" },
+    theme: { from: "#0f1512", to: "#1f5e47", accent: "#d8f24a", glow: "#1f5e47" },
     client: {
       about:
         "An in-house concept exploring how court owners could fill empty slots and players could stop calling around to find a free court.",
@@ -250,7 +357,7 @@ export const PROJECTS: Project[] = [
       location: "Concept",
     },
     services: ["Product design", "Mobile app", "Booking engine"],
-    stack: ["React Native", "Node.js", "PostgreSQL", "WhatsApp API"],
+    stack: ["React Native", "Node.js", "PostgreSQL", "Twilio SMS"],
     challenges: [
       { title: "Availability changes by the minute", body: "Slots must update live so two players can never book the same court." },
       { title: "Booking with one thumb", body: "The whole flow is designed to be finished on a phone in a few taps." },
@@ -259,7 +366,7 @@ export const PROJECTS: Project[] = [
     features: [
       { title: "Live slot grid", body: "See every free slot across nearby courts at once." },
       { title: "Instant confirmation", body: "Book, pay and get a confirmation without a call." },
-      { title: "WhatsApp reminders", body: "Reminders where players already are." },
+      { title: "Text reminders", body: "An SMS before every game, so nobody forgets." },
       { title: "Owner dashboard", body: "Court owners see bookings and empty slots for the week." },
     ],
     delivered: ["Product concept", "Mobile UI design", "Booking flow prototype"],
@@ -274,8 +381,9 @@ export const PROJECTS: Project[] = [
       "A concept finance dashboard that turns invoices, expenses and bank feeds into one clear picture of where a small business's money is going.",
     concept: true,
     cover: "/portfolio/ledgerly-cover.webp",
+    coverAlt: "Ledgerly poster: a finance dashboard with cash flow chart and invoice list in a browser, on a cream ledger-paper background",
     mock: "fintech",
-    theme: { from: "#1e0b3d", to: "#6d28d9", accent: "#c4b5fd", glow: "#8b5cf6" },
+    theme: { from: "#17140f", to: "#3a2f24", accent: "#ff8a6e", glow: "#d9442a" },
     client: {
       about:
         "An in-house concept for owners who run their business from spreadsheets and want a calm, visual view of their finances.",
@@ -306,8 +414,10 @@ export const PROJECTS: Project[] = [
     summary:
       "A concept website and ordering flow for a modern restaurant: an appetising menu, table reservations and direct online ordering without marketplace fees.",
     concept: true,
+    cover: "/portfolio/saffron-cover.webp",
+    coverAlt: "Saffron Table poster: a restaurant menu and a grilled ribeye plate with a pickup order card, on a saffron-yellow background",
     mock: "restaurant",
-    theme: { from: "#3f0d0d", to: "#b45309", accent: "#fcd34d", glow: "#f59e0b" },
+    theme: { from: "#3a0d09", to: "#7a2a12", accent: "#f2b755", glow: "#eaa43a" },
     client: {
       about:
         "An in-house concept showing how a restaurant can win back direct orders from delivery apps with its own fast, beautiful website.",

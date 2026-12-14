@@ -1,0 +1,38 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1200px;overflow:hidden;background:#000}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1}
+.poster{position:relative;width:1600px;height:1200px;overflow:hidden;background:var(--field);color:var(--ink);isolation:isolate}
+
+/* Frame: two quiet corner marks, then the name, then the work */
+.meta{position:absolute;top:54px;left:72px;right:72px;display:flex;justify-content:space-between;align-items:center;font:600 15px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;color:var(--meta);z-index:6}
+.meta .tag{display:flex;align-items:center;gap:14px}
+.meta .tag::before{content:"";width:28px;height:2px;background:currentColor}
+.title{position:absolute;left:68px;top:104px;z-index:6}
+.title h1{font-size:var(--h1,184px);line-height:.88;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.title p{margin-top:26px;margin-left:4px;font:500 23px/1.35 'Inter';color:var(--meta);max-width:520px}
+
+/* Devices */
+.browser{position:absolute;border-radius:16px;overflow:hidden;background:#fff;
+  box-shadow:0 60px 90px -40px rgba(0,0,0,.45),0 22px 40px -18px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.07);z-index:3}
+.browser .bar{height:46px;display:flex;align-items:center;padding:0 20px;background:#F4F2EE;border-bottom:1px solid rgba(0,0,0,.07)}
+.browser .bar i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.13);margin-right:8px}
+.browser .bar .url{margin:0 auto;width:440px;height:28px;border-radius:8px;background:rgba(0,0,0,.045);font:500 13px/28px 'Inter';color:rgba(0,0,0,.5);text-align:center;letter-spacing:.01em}
+.browser.dark .bar{background:#1c1e22;border-color:rgba(255,255,255,.06)}
+.browser.dark .bar i{background:rgba(255,255,255,.16)}
+.browser.dark .bar .url{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5)}
+
+.phone{position:absolute;width:392px;height:846px;border-radius:62px;background:#111214;padding:11px;z-index:3;
+  box-shadow:0 70px 90px -40px rgba(0,0,0,.55),0 24px 40px -20px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.08)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:52px;overflow:hidden}
+.phone .island{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:120px;height:35px;border-radius:20px;background:#000;z-index:9}
+.status{height:58px;display:flex;justify-content:space-between;align-items:center;padding:8px 34px 0 38px;font:600 16px/1 'Inter';letter-spacing:-.01em}
+.status b{display:flex;gap:6px;align-items:center}
+.status b span{display:inline-block;width:24px;height:11px;border-radius:3px;border:1.5px solid currentColor;position:relative;opacity:.9}
+.status b span::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.12em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* No browser chrome: the site sits on the poster as a plain card */
+.browser .bar{display:none}
+
+/* No category kicker on the posters: the name carries the cover */
+.meta{display:none}
