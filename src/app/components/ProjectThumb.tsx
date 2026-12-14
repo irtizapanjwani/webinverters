@@ -74,11 +74,6 @@ export default function ProjectThumb({
           {project.title}
         </span>
       </div>
-      {project.concept && (
-        <span className="absolute top-[6%] right-[5%] z-20 rounded-full border border-white/25 bg-white/10 px-[1.8cqw] py-[0.6cqw] text-[1.6cqw] font-semibold tracking-[0.12em] text-white/90 uppercase backdrop-blur">
-          Concept
-        </span>
-      )}
 
       {project.shots ? (
         <Shots shots={project.shots} title={project.title} />

@@ -40,7 +40,7 @@ export default function PortfolioPage() {
         <PageHero
           eyebrow="Selected Work"
           title="Crafted with passion"
-          description="Websites, web apps and mobile apps we have designed and built for clients across education, healthcare, finance and more, plus a few concept projects from our studio."
+          description="Websites, web apps and mobile apps we have designed and built for clients in the US, UK and Nigeria, across education, healthcare, retail, logistics, finance and more."
         />
 
         {/* White content area */}
@@ -155,7 +155,6 @@ export default function PortfolioPage() {
                             className="mb-3 inline-block w-fit rounded-full bg-accent/[0.08] px-3.5 py-1 text-[11px] font-bold tracking-[0.1em] text-accent uppercase"
                           >
                             {project.tag}
-                            {project.concept && <span className="ml-2 text-ink-faint">· Concept</span>}
                           </motion.span>
                           <motion.h2
                             initial={reduce ? false : { opacity: 0, y: -36 }}

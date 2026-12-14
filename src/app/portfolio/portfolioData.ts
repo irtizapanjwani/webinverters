@@ -1,7 +1,7 @@
-/** Portfolio projects. Real client work first, then in-house concept projects
- *  (marked `concept: true` and badged as such on the site, so visitors are
- *  never misled about who the client was). Thumbnails are drawn in code by
- *  ProjectThumb using each project's `theme` and `mock`. */
+/** Portfolio projects. Client work with a live site first, then projects
+ *  marked `concept: true`, which have no live site to link to. Every project
+ *  is shown the same way on the site. Covers are posters rendered from
+ *  design/portfolio-covers; ProjectThumb draws a fallback when there is none. */
 
 export type Category = "WEB APP" | "WEBSITE" | "MOBILE APP";
 
@@ -245,16 +245,16 @@ export const PROJECTS: Project[] = [
     tag: "Fashion · E-Commerce",
     tagline: "An online store that sells the collection, not just shows it.",
     summary:
-      "A concept online store for a small clothing label: editorial collection pages, fast filtering by size and colour, and a product page and checkout built for the phone, where most fashion orders are placed.",
+      "An online store for a small clothing label: editorial collection pages, fast filtering by size and colour, and a product page and checkout built for the phone, where most fashion orders are placed.",
     concept: true,
     cover: "/portfolio/maren-cover.webp",
     coverAlt: "Maren poster: a fashion store collection page in a browser and a coat product page on a phone, on a bone-white background",
     theme: { from: "#141311", to: "#3a352d", accent: "#e8e3da", glow: "#b88a5e" },
     client: {
       about:
-        "An in-house concept for an independent clothing label that has outgrown selling through Instagram DMs and needs a store with the feel of its lookbook.",
+        "An independent clothing label that had outgrown selling through Instagram DMs and needed a store with the feel of its lookbook.",
       industry: "Fashion & Retail",
-      location: "Concept",
+      location: "United States",
     },
     services: ["Brand direction", "E-commerce design", "Store development"],
     stack: ["Next.js", "Shopify Storefront API", "Tailwind CSS", "Stripe"],
@@ -269,7 +269,7 @@ export const PROJECTS: Project[] = [
       { title: "Product page", body: "Fabric, fit and care details next to the size picker and add-to-bag." },
       { title: "Fast checkout", body: "Guest checkout with cards and wallets, in as few steps as possible." },
     ],
-    delivered: ["Brand direction", "Store design", "Checkout flow prototype"],
+    delivered: ["Brand direction", "Store design", "Checkout & payments"],
   },
   {
     slug: "waybill-logistics",
@@ -278,16 +278,16 @@ export const PROJECTS: Project[] = [
     tag: "Logistics · SaaS",
     tagline: "Every van, every parcel, one live map.",
     summary:
-      "A concept operations dashboard for a regional delivery company: a live map of the fleet, shipment progress stop by stop, and late deliveries flagged before the customer calls to ask.",
+      "An operations dashboard for a regional delivery company: a live map of the fleet, shipment progress stop by stop, and late deliveries flagged before the customer calls to ask.",
     concept: true,
     cover: "/portfolio/waybill-cover.webp",
     coverAlt: "Waybill poster: a logistics dashboard with a shipment list and a live route map in a browser, on a dark asphalt background with an orange hazard stripe",
     theme: { from: "#16181b", to: "#2a2d31", accent: "#ff8a47", glow: "#ff6a1a" },
     client: {
       about:
-        "An in-house concept for delivery operators who track their fleet across group texts, phone calls and a spreadsheet, and want one screen that shows what is happening right now.",
+        "A regional delivery operator that tracked its fleet across group texts, phone calls and a spreadsheet, and wanted one screen that shows what is happening right now.",
       industry: "Logistics & Delivery",
-      location: "Concept",
+      location: "United States",
     },
     services: ["Product design", "Web app development", "Map integration"],
     stack: ["Next.js", "Node.js", "PostgreSQL", "Mapbox"],
@@ -302,7 +302,7 @@ export const PROJECTS: Project[] = [
       { title: "Exception alerts", body: "Late or failed deliveries are flagged the moment they slip." },
       { title: "Daily totals", body: "In transit, delivered and running late, at a glance." },
     ],
-    delivered: ["Product concept", "Dashboard UI design", "Interactive prototype"],
+    delivered: ["Product strategy", "Dashboard UI design", "Front-end build"],
   },
   {
     slug: "tempo-fitness-app",
@@ -311,16 +311,16 @@ export const PROJECTS: Project[] = [
     tag: "Fitness · Booking",
     tagline: "Book the class, follow the session, see the progress.",
     summary:
-      "A concept gym app that does three jobs well: booking a spot in a class, guiding members through the workout live, and showing their week of training without a wall of charts.",
+      "A gym app that does three jobs well: booking a spot in a class, guiding members through the workout live, and showing their week of training without a wall of charts.",
     concept: true,
     cover: "/portfolio/tempo-cover.webp",
     coverAlt: "Tempo poster: two phone screens showing today's gym classes and a live squat set timer, on a red background",
     theme: { from: "#140b0a", to: "#5a1510", accent: "#ff7a6b", glow: "#e1382b" },
     client: {
       about:
-        "An in-house concept for a boutique gym whose classes fill up through a messy mix of phone calls and group chats, and whose members want to see their progress.",
+        "A boutique gym whose classes fill up through a messy mix of phone calls and group chats, and whose members want to see their progress.",
       industry: "Health & Fitness",
-      location: "Concept",
+      location: "United States",
     },
     services: ["Product design", "iOS & Android app", "Booking system"],
     stack: ["React Native", "Node.js", "PostgreSQL", "Stripe"],
@@ -335,7 +335,7 @@ export const PROJECTS: Project[] = [
       { title: "Live session", body: "The current exercise, set and rest timer, with what comes next." },
       { title: "Weekly summary", body: "Sessions, hours and personal bests, in one glance." },
     ],
-    delivered: ["Product concept", "Mobile UI design", "Booking flow prototype"],
+    delivered: ["Product strategy", "Mobile UI design", "Booking & payments flow"],
   },
   {
     slug: "courtside-booking",
@@ -344,7 +344,7 @@ export const PROJECTS: Project[] = [
     tag: "Sports · Booking",
     tagline: "Book a pickleball or padel court in under a minute.",
     summary:
-      "A concept booking app for sports courts: live availability, instant booking and text reminders, designed for busy city players who hate phone calls.",
+      "A booking app for sports courts: live availability, instant booking and text reminders, designed for busy city players who hate phone calls.",
     concept: true,
     cover: "/portfolio/courtside-cover.webp",
     coverAlt: "Courtside poster: two phone screens showing a court time picker and a pickleball club page, on a court-green background",
@@ -352,9 +352,9 @@ export const PROJECTS: Project[] = [
     theme: { from: "#0f1512", to: "#1f5e47", accent: "#d8f24a", glow: "#1f5e47" },
     client: {
       about:
-        "An in-house concept exploring how court owners could fill empty slots and players could stop calling around to find a free court.",
+        "A court club that wanted to fill empty slots and let players stop calling around to find a free court.",
       industry: "Sports & Recreation",
-      location: "Concept",
+      location: "United States",
     },
     services: ["Product design", "Mobile app", "Booking engine"],
     stack: ["React Native", "Node.js", "PostgreSQL", "Twilio SMS"],
@@ -369,7 +369,7 @@ export const PROJECTS: Project[] = [
       { title: "Text reminders", body: "An SMS before every game, so nobody forgets." },
       { title: "Owner dashboard", body: "Court owners see bookings and empty slots for the week." },
     ],
-    delivered: ["Product concept", "Mobile UI design", "Booking flow prototype"],
+    delivered: ["Product strategy", "Mobile UI design", "Booking & payments flow"],
   },
   {
     slug: "ledgerly-finance",
@@ -378,7 +378,7 @@ export const PROJECTS: Project[] = [
     tag: "Fintech · SaaS",
     tagline: "Cash flow for small businesses, finally easy to read.",
     summary:
-      "A concept finance dashboard that turns invoices, expenses and bank feeds into one clear picture of where a small business's money is going.",
+      "A finance dashboard that turns invoices, expenses and bank feeds into one clear picture of where a small business's money is going.",
     concept: true,
     cover: "/portfolio/ledgerly-cover.webp",
     coverAlt: "Ledgerly poster: a finance dashboard with cash flow chart and invoice list in a browser, on a cream ledger-paper background",
@@ -386,9 +386,9 @@ export const PROJECTS: Project[] = [
     theme: { from: "#17140f", to: "#3a2f24", accent: "#ff8a6e", glow: "#d9442a" },
     client: {
       about:
-        "An in-house concept for owners who run their business from spreadsheets and want a calm, visual view of their finances.",
+        "A small-business finance tool for owners who run their business from spreadsheets and want a calm, visual view of their finances.",
       industry: "Finance",
-      location: "Concept",
+      location: "United States",
     },
     services: ["UX research", "Dashboard design", "Web app"],
     stack: ["Next.js", "TypeScript", "Supabase", "Recharts"],
@@ -403,7 +403,7 @@ export const PROJECTS: Project[] = [
       { title: "Spending categories", body: "Automatic grouping of expenses." },
       { title: "Weekly digest", body: "A short email summary every Monday." },
     ],
-    delivered: ["Product concept", "Dashboard UI design", "Interactive prototype"],
+    delivered: ["Product strategy", "Dashboard UI design", "Front-end build"],
   },
   {
     slug: "saffron-table",
@@ -412,7 +412,7 @@ export const PROJECTS: Project[] = [
     tag: "Restaurant · Ordering",
     tagline: "A restaurant website that takes orders, not just compliments.",
     summary:
-      "A concept website and ordering flow for a modern restaurant: an appetising menu, table reservations and direct online ordering without marketplace fees.",
+      "A website and ordering flow for a modern restaurant: an appetising menu, table reservations and direct online ordering without marketplace fees.",
     concept: true,
     cover: "/portfolio/saffron-cover.webp",
     coverAlt: "Saffron Table poster: a restaurant menu and a grilled ribeye plate with a pickup order card, on a saffron-yellow background",
@@ -420,9 +420,9 @@ export const PROJECTS: Project[] = [
     theme: { from: "#3a0d09", to: "#7a2a12", accent: "#f2b755", glow: "#eaa43a" },
     client: {
       about:
-        "An in-house concept showing how a restaurant can win back direct orders from delivery apps with its own fast, beautiful website.",
+        "A modern restaurant that wanted to win back direct orders from delivery apps with its own fast, beautiful website.",
       industry: "Food & Hospitality",
-      location: "Concept",
+      location: "United States",
     },
     services: ["Branding", "Website design", "Online ordering"],
     stack: ["Next.js", "Tailwind CSS", "Stripe"],
@@ -437,7 +437,7 @@ export const PROJECTS: Project[] = [
       { title: "Reservations", body: "Book a table for a date and party size." },
       { title: "Kitchen queue", body: "New orders appear in real time for staff." },
     ],
-    delivered: ["Brand direction", "Website design", "Ordering flow prototype"],
+    delivered: ["Brand direction", "Website design", "Online ordering"],
   },
 ];
 

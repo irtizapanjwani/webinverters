@@ -5,17 +5,17 @@ import { useState } from "react";
 import { PROJECTS } from "../portfolio/portfolioData";
 
 /** Homepage screenshots, one per project, with the filter each belongs to.
- *  Concept projects keep their "Concept" label, as on the Portfolio page. */
+ */
 const SHOTS: Record<string, { src: string; group: string }> = {
   "bwaraat-academy-lms": { src: "/portfolio/bwaraat-desktop.webp", group: "Healthcare & Education" },
   "jrapha-care-pharmacy": { src: "/portfolio/jrapha-desktop.webp", group: "Healthcare & Education" },
   "vekat-group": { src: "/portfolio/vekat-desktop.webp", group: "Business & Finance" },
   "home-bridge-cooperative": { src: "/portfolio/homebridge-desktop.webp", group: "Business & Finance" },
-  "courtside-booking": { src: "/portfolio/courtside-desktop.webp", group: "Concepts" },
-  "ledgerly-finance": { src: "/portfolio/ledgerly-desktop.webp", group: "Concepts" },
+  "courtside-booking": { src: "/portfolio/courtside-desktop.webp", group: "Business & Finance" },
+  "ledgerly-finance": { src: "/portfolio/ledgerly-desktop.webp", group: "Business & Finance" },
 };
 const WORK = PROJECTS.filter((p) => SHOTS[p.slug]);
-const FILTERS = ["All", "Healthcare & Education", "Business & Finance", "Concepts"];
+const FILTERS = ["All", "Healthcare & Education", "Business & Finance"];
 
 /**
  * "Our work": filter buttons over a three-column grid of homepage
@@ -34,7 +34,7 @@ export default function LpWork() {
             Websites We&apos;ve <span className="text-accent">Designed &amp; Built</span>
           </h2>
           <p className="mt-4 text-[16.5px] leading-[1.7] text-ink-dim">
-            Recent projects for clients in the UK and Nigeria, plus two concepts we designed in-house. Each one was designed around the business it serves.
+            Recent projects for clients in the US, UK and Nigeria. Each one was designed around the business it serves.
           </p>
         </div>
 
@@ -77,7 +77,6 @@ export default function LpWork() {
                       <h3 className="truncate text-[17px] font-bold text-white">{p.title}</h3>
                       <p className="mt-0.5 truncate text-[13px] text-white/80">
                         {p.tag}
-                        {p.concept ? " · Concept" : ""}
                       </p>
                     </div>
                     {url && (

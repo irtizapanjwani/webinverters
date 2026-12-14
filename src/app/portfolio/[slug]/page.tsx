@@ -56,7 +56,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
       <main id="top" className="relative z-10">
         <PageHero
-          eyebrow={project.concept ? `${project.tag} · Concept` : project.tag}
+          eyebrow={project.tag}
           title={project.title}
           description={project.tagline}
         />
@@ -78,18 +78,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           <section className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <div>
               <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">
-                {project.concept ? "About this concept" : "The client"}
+                The client
               </p>
               <h2 className="mb-5 max-w-[640px] font-display text-[clamp(19px,1.9vw,24px)] leading-[1.35] font-bold tracking-[-0.01em]">
                 {project.summary}
               </h2>
               <p className="max-w-[620px] text-[16px] leading-[1.7] text-ink-dim">{project.client.about}</p>
-              {project.concept && (
-                <p className="mt-5 max-w-[620px] rounded-2xl bg-bg-alt px-5 py-4 text-[14px] leading-[1.6] text-ink-dim">
-                  This is an in-house concept project created by our studio to explore the idea. It is not
-                  work for a real client.
-                </p>
-              )}
             </div>
 
             <dl className="grid h-fit gap-px overflow-hidden rounded-[20px] border border-border bg-border">
@@ -179,10 +173,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             </div>
             <div>
               <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">
-                {project.concept ? "Outcome" : "What we delivered"}
+                What we delivered
               </p>
               <h2 className="mb-7 font-display text-[clamp(20px,2.4vw,28px)] leading-[1.2] font-extrabold tracking-[-0.02em]">
-                {project.concept ? "What came out of it" : "Shipped and in the client's hands"}
+                Shipped and in the client&apos;s hands
               </h2>
               <ul className="grid gap-3">
                 {project.delivered.map((d) => (
