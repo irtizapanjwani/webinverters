@@ -379,3 +379,12 @@
 .iti--fullscreen-popup.iti--detached-country-selector {
   background-color: color-mix(in oklab, var(--color-ink) 60%, transparent);
 }
+
+/* Concept sites shown inside the landing page's preview frames
+   (app/showcase, lp/LpWork.tsx): no scrollbar inside the frame. */
+html.is-embedded {
+  scrollbar-width: none;
+}
+html.is-embedded::-webkit-scrollbar {
+  display: none;
+}
