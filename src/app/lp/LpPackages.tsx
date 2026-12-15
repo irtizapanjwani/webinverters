@@ -5,19 +5,16 @@ import ConsultationModal from "../components/ConsultationModal";
 import PackageCard from "../components/PackageCard";
 import { PACKAGES_BY_CATEGORY } from "../components/pricingData";
 
-/** Every department, in the same order as the Pricing page. */
+/** The ad landing page sells websites, so it shows only the website and
+ *  ecommerce packages. The full set lives on the Pricing page. */
 const TABS = [
   "Web Development",
   "Ecommerce",
-  "Mobile Apps",
-  "SEO",
-  "Branding",
-  "Digital Marketing",
 ].map((label) => ({ label, items: PACKAGES_BY_CATEGORY[label] ?? [] }));
 
 
-/** "Select Your Ideal Package" — every Web Inventers package (all
- *  departments, from pricingData) with the site's package cards and
+/** "Select Your Ideal Package" — the website and ecommerce packages (from
+ *  pricingData) with the site's package cards and
  *  consultation popup. */
 export default function LpPackages() {
   const [tab, setTab] = useState(0);
@@ -32,7 +29,7 @@ export default function LpPackages() {
             Select Your <span className="text-accent">Ideal Package</span>
           </h2>
           <p className="text-[16.5px] leading-[1.7] text-ink-dim">
-            Prices for websites, online stores, mobile apps, SEO, branding and digital marketing. Not sure which one fits? Ask for a free consultation and we&apos;ll suggest one.
+            Prices for websites and online stores. Not sure which one fits? Ask for a free consultation and we&apos;ll suggest one.
           </p>
         </div>
 
