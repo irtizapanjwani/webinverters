@@ -7,11 +7,11 @@ import { useEffect, useRef, useState } from "react";
 const VIDEO_TESTIMONIALS = [
   {
     quote: "The entire team genuinely cares about their customer service.",
-    body: "Brand Vision has delivered a complete brand and website for Olexa Education, and internal stakeholders are thrilled with the results. The team is flexible and accommodating, and they deliver work on time. Brand Vision is passionate about their work, and they strive to deliver a perfect end product.",
+    body: "Web Inventers has delivered a complete brand and website for Olexa Education, and internal stakeholders are thrilled with the results. The team is flexible and accommodating, and they deliver work on time. Web Inventers is passionate about their work, and they strive to deliver a perfect end product.",
   },
   {
     quote: "They understood the bigger picture, not just the website design.",
-    body: "Brand Vision revamped Roncelli's branding, website structure, UX, and storytelling. The team met deadlines, communicated effectively, and explored new designs that aligned with the client's vision. Moreover, they understood the bigger picture and were collaborative and easy to work with.",
+    body: "Web Inventers revamped Roncelli's branding, website structure, UX, and storytelling. The team met deadlines, communicated effectively, and explored new designs that aligned with the client's vision. Moreover, they understood the bigger picture and were collaborative and easy to work with.",
   },
 ];
 

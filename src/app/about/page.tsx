@@ -36,7 +36,7 @@ export default function AboutPage() {
 
         {/* The landing page's "Why Web Inventers" section, with a clip in each
             testimonial card (the landing page keeps the plain cards).
-            ⚠ DEMO: video-2 and video-3 are Brand Vision's client testimonials,
+            ⚠ DEMO: video-2 and video-3 testimonials,
             used only to preview the layout — replace before launch. */}
         <WhyUs
           testimonialVideos={[
