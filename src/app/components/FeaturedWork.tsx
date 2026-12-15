@@ -4,101 +4,14 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-m
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { CATEGORIES, PROJECTS } from "../portfolio/portfolioData";
 
-const CATEGORIES = ["ALL", "BRAND", "MARKETING", "PRODUCT"] as const;
+/* Featured Work shows the same projects, covers and filters as the
+ * Portfolio page, so a visitor who clicks through finds what they just saw. */
 type Category = (typeof CATEGORIES)[number];
 
-const PROJECTS = [
-  /* ── PRODUCT (4) ── */
-  {
-    category: "PRODUCT" as Category,
-    tag: "E-COMMERCE",
-    title: "Northwind Retail",
-    image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=800&q=80",
-    imageAlt: "Premium retail store with curated fashion display",
-  },
-  {
-    category: "PRODUCT" as Category,
-    tag: "HEALTHCARE",
-    title: "Aster Health",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
-    imageAlt: "Healthcare technology with digital diagnostics",
-  },
-  {
-    category: "PRODUCT" as Category,
-    tag: "SAAS",
-    title: "Lumina Platform",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-    imageAlt: "SaaS analytics platform interface",
-  },
-  {
-    category: "PRODUCT" as Category,
-    tag: "MOBILE APP",
-    title: "Breeze IoT",
-    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80",
-    imageAlt: "Smart home IoT mobile app dashboard on iPhone",
-  },
-
-  /* ── BRAND (4) ── */
-  {
-    category: "BRAND" as Category,
-    tag: "FINTECH",
-    title: "Vantage Finance",
-    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80",
-    imageAlt: "Financial data visualization and trading analytics",
-  },
-  {
-    category: "BRAND" as Category,
-    tag: "BRANDING",
-    title: "Solstice Studio",
-    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80",
-    imageAlt: "Brand identity design with color systems and typography",
-  },
-  {
-    category: "BRAND" as Category,
-    tag: "IDENTITY",
-    title: "Verdant Studio",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80",
-    imageAlt: "Brand identity and visual language system",
-  },
-  {
-    category: "BRAND" as Category,
-    tag: "STRATEGY",
-    title: "Meridian Partners",
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80",
-    imageAlt: "Brand strategy presentation in boardroom meeting",
-  },
-
-  /* ── MARKETING (4) ── */
-  {
-    category: "MARKETING" as Category,
-    tag: "SOCIAL",
-    title: "Ember Social",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
-    imageAlt: "Social media campaign management and analytics",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "SEO",
-    title: "Canopy Growth",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-    imageAlt: "SEO analytics and search performance dashboard",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "CONTENT",
-    title: "Pulse Media",
-    image: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&q=80",
-    imageAlt: "Digital marketing analytics and performance metrics",
-  },
-  {
-    category: "MARKETING" as Category,
-    tag: "STRATEGY",
-    title: "Drift Campaign",
-    image: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&q=80",
-    imageAlt: "Marketing strategy planning with documents and tools",
-  },
-];
+/** One row of four on the homepage, whichever filter is on. */
+const ROW = 4;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -114,8 +27,8 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
 
   const filtered =
     activeCategory === "ALL"
-      ? PROJECTS.slice(0, 4)
-      : PROJECTS.filter((p) => p.category === activeCategory);
+      ? PROJECTS.slice(0, ROW)
+      : PROJECTS.filter((p) => p.category === activeCategory).slice(0, ROW);
 
   return (
     <section className={compact ? "py-12 lg:py-14" : "py-18 lg:py-[140px]"} id="work">
@@ -130,8 +43,8 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                 Projects that moved the <span className="text-accent">needle</span>
               </h2>
               <p className="text-[17px] leading-[1.6] text-ink-dim">
-                A look at recent engagements — full case studies available on
-                request.
+                A look at recent projects. Open any one to read the full case
+                study.
               </p>
             </div>
             <Link
@@ -203,13 +116,13 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
         {/* ---------- project grid ---------- */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-4">
           <AnimatePresence mode="popLayout">
-            {filtered.map((project, i) => {
+            {filtered.map((project) => {
               const globalIndex = PROJECTS.indexOf(project);
               const isHovered = hovered === globalIndex;
               const isAnyHovered = hovered !== null;
               return (
                 <motion.article
-                  key={project.title}
+                  key={project.slug}
                   layout
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -219,33 +132,37 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                       ? { duration: 0 }
                       : { duration: 0.4, ease: EASE, layout: { duration: 0.4, ease: EASE } }
                   }
-                  className="group block cursor-pointer"
+                  className="group block"
                   onMouseEnter={() => setHovered(globalIndex)}
                   onMouseLeave={() => setHovered(null)}
                 >
-                  <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-[16px]">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      className={`object-cover transition-all duration-400 ease-[cubic-bezier(.2,.7,.3,1)] ${
-                        isAnyHovered && !isHovered
-                          ? "brightness-[0.65] saturate-[0.4]"
-                          : isHovered
-                            ? "scale-[1.04]"
-                            : "scale-100"
-                      }`}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    />
-                  </div>
-                  <div className="px-0.5">
-                    <h3 className="mb-0.5 font-display text-[17px] font-bold tracking-[-0.01em]">
-                      {project.title}
-                    </h3>
-                    <span className="text-[12px] font-medium tracking-[0.08em] text-ink-faint uppercase">
-                      # {project.tag}
-                    </span>
-                  </div>
+                  <Link href={`/portfolio/${project.slug}/`} className="block">
+                    <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-[16px] bg-bg-alt">
+                      {project.cover && (
+                        <Image
+                          src={project.cover}
+                          alt={project.coverAlt ?? project.title}
+                          fill
+                          className={`object-cover transition-all duration-400 ease-[cubic-bezier(.2,.7,.3,1)] ${
+                            isAnyHovered && !isHovered
+                              ? "brightness-[0.65] saturate-[0.4]"
+                              : isHovered
+                                ? "scale-[1.04]"
+                                : "scale-100"
+                          }`}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        />
+                      )}
+                    </div>
+                    <div className="px-0.5">
+                      <h3 className="mb-0.5 font-display text-[17px] font-bold tracking-[-0.01em]">
+                        {project.title}
+                      </h3>
+                      <span className="text-[12px] font-medium tracking-[0.08em] text-ink-faint uppercase">
+                        # {project.tag}
+                      </span>
+                    </div>
+                  </Link>
                 </motion.article>
               );
             })}
