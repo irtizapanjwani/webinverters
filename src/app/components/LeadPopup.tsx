@@ -17,9 +17,15 @@ const MAX_PER_SESSION = 3;
 const COUNT_KEY = "wi-lead-popup-count";
 const DONE_KEY = "wi-lead-popup-submitted";
 
-const BUDGET_MIN = 500;
-const BUDGET_MAX = 50000;
-const BUDGET_STEP = 500;
+/** Budget stops, from the cheapest package ($99) up to $50,000+. The small
+ *  end follows the package prices so each one can be picked exactly; a plain
+ *  even step would make $99–$1,000 a sliver of the track. */
+const BUDGET_STEPS = [
+  99, 299, 499, 699, 999, 1399, 2000, 2500, 3000, 4000, 5000, 7500,
+  10000, 15000, 20000, 25000, 30000, 40000, 50000,
+];
+const BUDGET_MIN = BUDGET_STEPS[0];
+const BUDGET_MAX = BUDGET_STEPS[BUDGET_STEPS.length - 1];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const FOCUSABLE =
@@ -54,7 +60,7 @@ export default function LeadPopup() {
   const [sendError, setSendError] = useState<string | null>(null);
   const [trap, setTrap] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [v, setV] = useState({ name: "", email: "", phone: "", budget: 10000, message: "", consent: false });
+  const [v, setV] = useState({ name: "", email: "", phone: "", budget: BUDGET_MIN, message: "", consent: false });
 
   /* Schedule the popup: first show, then again after each close. */
   const [closedAt, setClosedAt] = useState(0);
@@ -169,7 +175,8 @@ export default function LeadPopup() {
     else setSendError(res.error);
   }
 
-  const pct = ((v.budget - BUDGET_MIN) / (BUDGET_MAX - BUDGET_MIN)) * 100;
+  const budgetIndex = Math.max(0, BUDGET_STEPS.indexOf(v.budget));
+  const pct = (budgetIndex / (BUDGET_STEPS.length - 1)) * 100;
 
   return (
     <AnimatePresence>
@@ -294,7 +301,7 @@ export default function LeadPopup() {
                         <label htmlFor={`${id}-budget`} className="block text-[15px] font-semibold">
                           Project Budget
                         </label>
-                        <span className="text-[13px] text-ink-faint">Starting from $500 and goes to $50,000</span>
+                        <span className="text-[13px] text-ink-faint">Starting from $99 and goes to $50,000</span>
                       </div>
                       <output htmlFor={`${id}-budget`} className="font-display text-[19px] font-bold text-accent">
                         {money(v.budget)}
@@ -304,11 +311,12 @@ export default function LeadPopup() {
                     <input
                       id={`${id}-budget`}
                       type="range"
-                      min={BUDGET_MIN}
-                      max={BUDGET_MAX}
-                      step={BUDGET_STEP}
-                      value={v.budget}
-                      onChange={(e) => set("budget", Number(e.target.value))}
+                      min={0}
+                      max={BUDGET_STEPS.length - 1}
+                      step={1}
+                      value={budgetIndex}
+                      aria-valuetext={`${money(v.budget)}${v.budget >= BUDGET_MAX ? "+" : ""}`}
+                      onChange={(e) => set("budget", BUDGET_STEPS[Number(e.target.value)])}
                       className="h-1.5 w-full cursor-pointer appearance-none rounded-full [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[4px] [&::-moz-range-thumb]:border-accent [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[4px] [&::-webkit-slider-thumb]:border-accent [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-[0_0_0_6px_rgba(27,90,240,0.25)]"
                       style={{
                         background: `linear-gradient(90deg, var(--color-accent-lift) 0%, var(--color-accent) ${pct}%, #e3e8f2 ${pct}%)`,
