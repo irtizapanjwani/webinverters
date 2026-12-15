@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 
 /** Maren — concept online store for a small clothing label. */
@@ -9,7 +9,15 @@ export const metadata: Metadata = {
   description: "Coats, knitwear and everyday pieces in natural fibres, made in small batches.",
 };
 
-const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], style: ["normal", "italic"], weight: ["400", "500"] });
+const bodoni = localFont({
+  variable: "--font-bodoni",
+  display: "swap",
+  src: [
+    { path: "../../../fonts/BodoniModa-latin.woff2", weight: "400 500", style: "normal" },
+    { path: "../../../fonts/BodoniModa-latin-italic.woff2", weight: "400 500", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
+});
 
 const serif = "font-[family-name:var(--font-bodoni)]";
 

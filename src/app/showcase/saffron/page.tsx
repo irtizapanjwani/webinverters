@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 
 /** Saffron Table — concept restaurant website with direct ordering. */
@@ -9,7 +9,15 @@ export const metadata: Metadata = {
   description: "A modern grill kitchen. Order for pickup or delivery, or book a table, with no marketplace fees.",
 };
 
-const serifFont = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const serifFont = localFont({
+  variable: "--font-instrument",
+  src: [
+    { path: "../../../fonts/InstrumentSerif-latin.woff2", weight: "400", style: "normal" },
+    { path: "../../../fonts/InstrumentSerif-latin-italic.woff2", weight: "400", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
 const serif = "font-[family-name:var(--font-instrument)]";
 
 const IMG = "/showcase/saffron";

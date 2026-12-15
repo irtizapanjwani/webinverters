@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 /** Waybill — concept product site for a fleet and shipment tracking app. */
 
@@ -8,8 +8,16 @@ export const metadata: Metadata = {
   description: "Live fleet and shipment tracking for regional delivery operators.",
 };
 
-const barlow = Barlow_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: ["600", "700", "800"] });
-const mono = JetBrains_Mono({ variable: "--font-jbm", subsets: ["latin"], weight: ["500"] });
+const barlow = localFont({
+  variable: "--font-barlow",
+  src: [
+    { path: "../../../fonts/BarlowCondensed-600-latin.woff2", weight: "600" },
+    { path: "../../../fonts/BarlowCondensed-700-latin.woff2", weight: "700" },
+    { path: "../../../fonts/BarlowCondensed-800-latin.woff2", weight: "800" },
+  ],
+  display: "swap",
+});
+const mono = localFont({ variable: "--font-jbm", src: "../../../fonts/JetBrainsMono-500-latin.woff2", weight: "500", display: "swap" });
 
 const display = "font-[family-name:var(--font-barlow)] uppercase";
 const monoCls = "font-[family-name:var(--font-jbm)]";
