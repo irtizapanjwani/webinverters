@@ -194,7 +194,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[serv
         <Locations />
       </main>
 
-      {/* Carries the "Let's build, something awesome!" scroller beneath it */}
+      {/* Carries the "Let's build something awesome!" scroller beneath it */}
       <Footer />
     </div>
   );

@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="animate-marquee flex whitespace-nowrap">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className="mx-6 font-display text-[28px] font-extrabold tracking-[-0.02em] text-accent/[0.2]">
-              LET&rsquo;S BUILD, SOMETHING AWESOME!
+              LET&rsquo;S BUILD SOMETHING AWESOME!
             </span>
           ))}
         </div>
