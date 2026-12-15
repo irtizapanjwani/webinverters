@@ -65,7 +65,7 @@ export default function LeadPopup() {
   /* Schedule the popup: first show, then again after each close. */
   const [closedAt, setClosedAt] = useState(0);
   useEffect(() => {
-    if (open || pathname?.startsWith("/contact") || pathname?.startsWith("/lp") || pathname?.toLowerCase().startsWith("/web-design-and-development")) return;
+    if (open || pathname?.startsWith("/contact") || pathname?.startsWith("/lp") || pathname?.startsWith("/showcase") || pathname?.toLowerCase().startsWith("/web-design-and-development")) return;
     if (store("local")?.getItem(DONE_KEY)) return;
     const count = Number(store("session")?.getItem(COUNT_KEY) || 0);
     if (count >= MAX_PER_SESSION) return;
