@@ -6,7 +6,6 @@ import LpIncluded from "../lp/LpIncluded";
 import LpWork from "../lp/LpWork";
 import LpProcess from "../lp/LpProcess";
 import { HandFont } from "../lp/Hand";
-import RotatingWord from "../components/RotatingWord";
 import { PRIMARY_SURFACE, TRANSITION } from "../components/Button";
 import { ArrowRightIcon } from "../components/icons";
 import HeroMark from "../lp/HeroMark";
@@ -53,15 +52,13 @@ export default function WebsiteDesignLanding() {
           <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8">
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-[60px]">
               <div>
-                <h1 className="mb-4 font-display text-[clamp(28px,4.2vw,54px)] leading-[1.05] font-extrabold tracking-[-0.02em] text-ink">
-                  Websites That Move Your Business{" "}
-<RotatingWord />
+                <h1 className="mb-5 font-display text-[clamp(28px,4.2vw,54px)] leading-[1.05] font-extrabold tracking-[-0.02em] text-ink">
+                  Custom website design from{" "}
+                  <span className="whitespace-nowrap">
+                    <span className="text-accent">$99</span>{" "}
+                    <s className="text-ink-faint decoration-[0.12em] decoration-ink">$189</s>
+                  </span>
                 </h1>
-
-                <p className="mb-5 inline-flex items-baseline gap-x-2 rounded-full bg-accent/[0.07] px-4 py-2 text-[14px] font-semibold whitespace-nowrap text-ink ring-1 ring-accent/20 sm:gap-x-2.5 sm:text-[16px]">
-                  Custom website design from <span className="font-display text-[18px] font-extrabold text-accent sm:text-[20px]">$99</span>
-                  <s className="text-ink-faint decoration-2">$189</s>
-                </p>
 
                 <p className="mb-6 max-w-[540px] text-[clamp(16px,1.5vw,18px)] leading-[1.65] text-ink-dim">
                   We design and build websites for small and growing businesses, with a custom layout, pages that work on phones and full ownership once the site is live.
