@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 
 /** Courtside — concept booking site and app for pickleball and padel courts. */
 
@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   description: "Live court availability, instant booking and text reminders. No phone calls.",
 };
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+const archivo = localFont({
+  variable: "--font-archivo",
+  src: "../../../fonts/Archivo-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
 
 const wide = "font-[family-name:var(--font-archivo)] font-black uppercase";
 const WIDE = { fontStretch: "125%" } as const;

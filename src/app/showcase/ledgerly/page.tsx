@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 
 /** Ledgerly — concept product site for a small-business cash flow app. */
 
@@ -8,7 +8,15 @@ export const metadata: Metadata = {
   description: "Invoices, expenses and bank feeds in one calm view of where your money is going.",
 };
 
-const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["400", "600"], style: ["normal", "italic"] });
+const fraunces = localFont({
+  variable: "--font-fraunces",
+  src: [
+    { path: "../../../fonts/Fraunces-latin.woff2", weight: "400 600", style: "normal" },
+    { path: "../../../fonts/Fraunces-latin-italic.woff2", weight: "400 600", style: "italic" },
+  ],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
 const serif = "font-[family-name:var(--font-fraunces)]";
 
 const INK = "#17140F";

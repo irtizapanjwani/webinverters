@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton } from "next/font/google";
+import localFont from "next/font/local";
 
 /** Tempo — concept website and app for a boutique gym. */
 
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "A boutique gym with an app for booking classes, following workouts live and seeing your week.",
 };
 
-const anton = Anton({ variable: "--font-anton", subsets: ["latin"], weight: "400" });
+const anton = localFont({ variable: "--font-anton", src: "../../../fonts/Anton-latin.woff2", weight: "400", display: "swap" });
 const display = "font-[family-name:var(--font-anton)] uppercase";
 
 const RED = "#E1382B";
