@@ -44,7 +44,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
   const meta = [
     { label: "Industry", value: project.client.industry },
-    { label: "Location", value: project.client.location },
     { label: "Type", value: project.category.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) },
     { label: "Services", value: project.services.join(", ") },
   ];
