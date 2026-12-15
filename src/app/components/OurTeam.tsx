@@ -30,18 +30,18 @@ const unsplash = (id: string) =>
  *  Keep at least seven or so: the row has to be wider than the screen for the
  *  sideways travel to have anywhere to go. */
 const TEAM: Member[] = [
-  { name: "Daniel Reyes", role: "Creative Director", photo: unsplash("1507003211169-0a1dd7228f2d") },
-  { name: "Sofia Martinez", role: "Project Lead", photo: unsplash("1494790108377-be9c29b29330") },
-  { name: "Lucas Meyer", role: "Lead Developer", photo: unsplash("1500648767791-00dcc994a43e") },
-  { name: "Emily Carter", role: "UX/UI Designer", photo: unsplash("1438761681033-6461ffad8d80") },
-  { name: "Richard Hayes", role: "Operations Director", photo: unsplash("1472099645785-5658abf4ff4e") },
-  { name: "Anna Petrova", role: "Brand Strategist", photo: unsplash("1544005313-94ddf0286df2") },
-  { name: "Omar Haddad", role: "Full-Stack Developer", photo: unsplash("1506794778202-cad84cf45f1d") },
-  { name: "Mei Tanaka", role: "Motion Designer", photo: unsplash("1534528741775-53994a69daeb") },
-  { name: "James Walker", role: "Account Director", photo: unsplash("1519085360753-af0119f7cbe7") },
-  { name: "Hannah Brooks", role: "SEO Specialist", photo: unsplash("1573496359142-b8d87734a5a2") },
-  { name: "Aisha Rahman", role: "Digital Marketing Specialist", photo: unsplash("1580489944761-15a19d654956") },
-  { name: "Thomas Becker", role: "Technical Lead", photo: unsplash("1560250097-0b93528c311a") },
+  { name: "Ethan Brooks", role: "Creative Director", photo: unsplash("1568602471122-7832951cc4c5") },
+  { name: "Sofia Martinez", role: "Project Lead", photo: unsplash("1573497019940-1c28c88b4f3e") },
+  { name: "Megan Walsh", role: "Lead Developer", photo: unsplash("1615885596624-83fc55f98934") },
+  { name: "Grace Kim", role: "UX/UI Designer", photo: unsplash("1758691737605-69a0e78bd193") },
+  { name: "Richard Hayes", role: "Operations Director", photo: unsplash("1560250097-0b93528c311a") },
+  { name: "Emily Carter", role: "Brand Strategist", photo: unsplash("1589729132389-8f0e0b55b91e") },
+  { name: "Jordan Ellis", role: "Full-Stack Developer", photo: unsplash("1566753323558-f4e0952af115") },
+  { name: "Natalie Rivera", role: "Motion Designer", photo: unsplash("1609436132311-e4b0c9370469") },
+  { name: "Chris Walker", role: "Account Director", photo: unsplash("1757744705465-ea08b0ddc38a") },
+  { name: "Ryan Cooper", role: "SEO Specialist", photo: unsplash("1734830268394-6c4a1f165af1") },
+  { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: unsplash("1733348137468-90b917d2ebf1") },
+  { name: "Raj Patel", role: "Technical Lead", photo: unsplash("1629425733761-caae3b5f2e50") },
 ];
 
 /** Card backgrounds, cycled. All drawn from the site palette — Signal Blue,
