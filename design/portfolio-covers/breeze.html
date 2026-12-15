@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#CFE3EC;--ink:#0D2733;--meta:#3E5E6C;--a:#FF8A3D}
+.title h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:200px;letter-spacing:-.055em}
+.title h1 span{color:#fff;-webkit-text-stroke:0}
+.ring{position:absolute;right:-220px;bottom:-260px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,#E8F2F6 0 38%,transparent 38.2%),radial-gradient(circle,#DCEBF1 0 56%,transparent 56.2%),radial-gradient(circle,#D5E7EF 0 74%,transparent 74.2%);z-index:0}
+.p1{left:740px;top:300px;transform:rotate(-5deg)}
+.p2{left:1170px;top:380px;transform:rotate(4deg)}
+.s{background:#F6F9FA;color:#0D2733;font-family:Inter;height:100%}
+.pad{padding:6px 24px}
+.hi{font:500 15px Inter;color:#6B8590}
+.h{font:800 30px/1.1 Manrope;letter-spacing:-.03em;margin:4px 0 18px}
+.dial{background:#0D2733;color:#fff;border-radius:28px;padding:22px;text-align:center}
+.dial svg{width:230px;height:230px;display:block;margin:0 auto}
+.dial small{font:600 14px Inter;color:#9FB6C0}
+.ctl{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.ctl span{width:52px;height:52px;border-radius:50%;background:#1E3B48;display:grid;place-items:center;font:600 24px Inter}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.t{background:#fff;border-radius:20px;padding:16px;box-shadow:0 0 0 1px rgba(13,39,51,.06)}
+.t i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#EAF2F5;color:#0D2733;margin-bottom:10px}
+.t b{display:block;font:700 16px Inter}
+.t small{font:500 13px Inter;color:#6B8590}
+.t.on{background:#0D2733;color:#fff}
+.t.on i{background:var(--a);color:#fff}
+.t.on small{color:#9FB6C0}
+.room{height:250px;border-radius:26px;margin:2px 14px 0;background:linear-gradient(160deg,#F7D9B8,#E9A877);position:relative;overflow:hidden}
+.room svg{position:absolute;inset:0}
+.rn{font:800 28px Manrope;letter-spacing:-.03em;margin:18px 0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid rgba(13,39,51,.08);font:600 16px Inter}
+.sw{width:50px;height:30px;border-radius:15px;background:#C9D6DB;position:relative}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.sw.on{background:var(--a)}
+.sw.on::after{left:23px}
+.eco{position:absolute;left:96px;top:760px;z-index:6;background:#0D2733;color:#fff;border-radius:22px;padding:22px 26px;width:420px;box-shadow:0 40px 60px -30px rgba(13,39,51,.6)}
+.eco small{font:600 14px Inter;color:#9FB6C0}
+.eco b{display:block;font:800 44px/1.1 Manrope;letter-spacing:-.03em;margin:6px 0 10px;color:#fff}
+.eco b em{font-style:normal;color:var(--a)}
+.eco .bars{display:flex;gap:7px;align-items:flex-end;height:64px}
+.eco .bars i{flex:1;background:#1E3B48;border-radius:5px}
+.eco .bars i.on{background:var(--a)}
+</style></head><body>
+<div class="poster">
+  <div class="ring"></div>
+  <div class="title"><h1>Breeze</h1><p>One calm app for the heating, lights and locks in a smart home.</p></div>
+
+  <div class="eco"><small>Energy this week</small><b>−18% <em>vs last week</em></b>
+    <div class="bars"><i style="height:70%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:48%"></i><i style="height:60%"></i><i class="on" style="height:38%"></i><i class="on" style="height:30%"></i></div></div>
+
+  <div class="phone p1"><div class="screen s"><div class="island"></div>
+    <div class="status"><span>9:41</span><b>5G <span></span></b></div>
+    <div class="pad">
+      <div class="hi">Good evening, Sam</div>
+      <div class="h">Living room</div>
+      <div class="dial">
+        <svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="92" fill="none" stroke="#1E3B48" stroke-width="16" stroke-dasharray="434 578" transform="rotate(135 115 115)" stroke-linecap="round"/><circle cx="115" cy="115" r="92" fill="none" stroke="#FF8A3D" stroke-width="16" stroke-dasharray="290 578" transform="rotate(135 115 115)" stroke-linecap="round"/><text x="115" y="125" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="62" fill="#fff">71°</text><text x="115" y="156" text-anchor="middle" font-family="Inter" font-weight="600" font-size="15" fill="#9FB6C0">Heating to 72°</text></svg>
+        <div class="ctl"><span>−</span><span>+</span></div>
+      </div>
+      <div class="tiles">
+        <div class="t on"><i><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></i><b>Lights</b><small>4 on · 60%</small></div>
+        <div class="t"><i><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><b>Front door</b><small>Locked</small></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="phone p2"><div class="screen s"><div class="island"></div>
+    <div class="status"><span>9:41</span><b>5G <span></span></b></div>
+    <div class="room"><svg viewBox="0 0 346 250"><rect x="40" y="150" width="200" height="60" rx="14" fill="#C9784A"/><rect x="40" y="128" width="200" height="40" rx="14" fill="#DB8C5D"/><rect x="250" y="60" width="8" height="150" fill="#5C3B28"/><circle cx="254" cy="58" r="30" fill="#FFF1D6"/><rect x="0" y="210" width="346" height="40" fill="#D49369"/></svg></div>
+    <div class="pad">
+      <div class="rn">Evening scene</div>
+      <div class="hi" style="margin-bottom:12px">Runs daily at 7:00 PM</div>
+      <div class="row">Dim lights to 40%<span class="sw on"></span></div>
+      <div class="row">Close the blinds<span class="sw on"></span></div>
+      <div class="row">Heat to 72°<span class="sw on"></span></div>
+      <div class="row">Lock the front door<span class="sw"></span></div>
+    </div>
+  </div></div>
+</div>
+</body></html>

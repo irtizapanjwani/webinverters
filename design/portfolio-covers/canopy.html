@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#F4F1E8;--ink:#14331F;--meta:#55665A;--g:#2F7D4B;--l:#B8E07A}
+.title h1{font-family:'Familjen Grotesk',sans-serif;font-weight:700;font-size:210px;letter-spacing:-.05em}
+.title h1 span{color:var(--g)}
+/* the search result itself: rank one */
+.serp{position:absolute;left:150px;top:560px;width:660px;background:#fff;border-radius:24px;padding:26px 30px;z-index:4;box-shadow:0 40px 60px -36px rgba(20,51,31,.35)}
+.q{display:flex;gap:12px;align-items:center;border:1.5px solid #E3E0D6;border-radius:999px;padding:14px 20px;font:500 18px Inter;color:#14331F}
+.res{margin-top:22px;padding:18px 0;border-top:1px solid #EEEBE2}
+.res small{font:500 14px Inter;color:#55665A}
+.res b{display:block;font:600 22px Inter;color:#1A4DB3;margin:4px 0}
+.res p{font:400 15px/1.5 Inter;color:#55665A}
+.res.top{border-top:0;position:relative}
+.res.top::before{content:"#1";position:absolute;left:-74px;top:14px;font:700 22px 'Familjen Grotesk';background:var(--l);color:#14331F;width:52px;height:52px;border-radius:50%;display:grid;place-items:center}
+.res.dim{opacity:.45}
+.chart{position:absolute;left:840px;top:370px;width:700px;height:560px;background:#14331F;border-radius:26px;padding:30px 32px;z-index:3;color:#F4F1E8}
+.chart small{font:600 14px Inter;color:#9FB8A7}
+.chart .n{font:700 76px/1 'Familjen Grotesk';letter-spacing:-.04em;margin:8px 0 2px}
+.chart .n em{font-style:normal;font-size:.36em;color:var(--l);margin-left:10px;letter-spacing:0}
+.chart svg{position:absolute;left:0;bottom:0;width:100%;height:340px}
+.kw{position:absolute;left:1160px;top:880px;width:400px;background:#fff;border-radius:22px;padding:20px 24px;z-index:5;color:#14331F;box-shadow:0 40px 60px -30px rgba(20,51,31,.45)}
+.kw .r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font:500 15.5px Inter;border-top:1px solid #EEEBE2}
+.kw .r:first-of-type{border-top:0}
+.kw .r b{font:700 15px Inter;background:#E8F4DA;color:var(--g);padding:4px 10px;border-radius:999px}
+.kw small{font:700 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#55665A}
+</style></head><body>
+<div class="poster">
+  <div class="title"><h1>Canopy<span>.</span></h1><p>SEO for an Oregon landscaping company that now wins its local searches.</p></div>
+
+  <div class="chart"><small>Organic visits · last 9 months</small><div class="n">18,240<em>+212%</em></div>
+    <svg viewBox="0 0 700 340" preserveAspectRatio="none">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8E07A" stop-opacity=".45"/><stop offset="1" stop-color="#B8E07A" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 300 L80 292 L160 285 L240 270 L320 240 L400 205 L480 160 L560 120 L640 70 L700 52 L700 340 L0 340Z" fill="url(#g)"/>
+      <path d="M0 300 L80 292 L160 285 L240 270 L320 240 L400 205 L480 160 L560 120 L640 70 L700 52" fill="none" stroke="#B8E07A" stroke-width="5" stroke-linejoin="round"/>
+    </svg></div>
+
+  <div class="serp">
+    <div class="q"><svg class="ico" viewBox="0 0 24 24" style="width:22px;height:22px;color:#55665A"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>landscaping company portland</div>
+    <div class="res top"><small>canopylandscapes.com › portland</small><b>Canopy Landscapes · Portland Garden Design</b><p>Design, planting and year-round care across Portland. Free on-site quote within 48 hours.</p></div>
+    <div class="res dim"><small>yelp.com › search</small><b>Top 10 Landscapers in Portland, OR</b></div>
+  </div>
+
+  <div class="kw"><small>Keywords on page 1</small>
+    <div class="r" style="margin-top:8px">landscaper portland<b>#1</b></div>
+    <div class="r">garden design oregon<b>#2</b></div>
+    <div class="r">backyard patio ideas<b>#3</b></div></div>
+</div>
+</body></html>

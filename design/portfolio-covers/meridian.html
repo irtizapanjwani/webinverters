@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#E9E6DF;--ink:#14213D;--meta:#5E6678;--rust:#B5512E}
+.title h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:200px;letter-spacing:-.03em}
+.title h1 em{font-style:italic;color:var(--rust);font-weight:500}
+/* strategy deck: three slides fanned, the positioning work */
+.slide{position:absolute;width:760px;height:428px;border-radius:14px;z-index:3;box-shadow:0 50px 70px -36px rgba(20,33,61,.5);padding:40px 46px;overflow:hidden}
+.s1{left:780px;top:320px;background:#14213D;color:#E9E6DF;transform:rotate(4deg)}
+.s2{left:620px;top:470px;background:#FBFAF7;color:#14213D;transform:rotate(-3deg)}
+.s3{left:640px;top:660px;height:300px;background:#FBFAF7;color:#14213D;transform:rotate(2deg)}
+.k{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--rust)}
+.slide h3{font:600 52px/1.05 'Cormorant Garamond';margin-top:16px;letter-spacing:-.01em}
+.slide h3 em{font-style:italic;color:var(--rust)}
+.mx{position:relative;margin-top:22px;height:250px;border-left:2px solid #14213D;border-bottom:2px solid #14213D}
+.mx span{position:absolute;font:600 14px Inter;display:flex;align-items:center;gap:8px}
+.mx span i{width:16px;height:16px;border-radius:50%;background:#C8C4BA}
+.mx span.us i{background:var(--rust);width:24px;height:24px}
+.mx small{position:absolute;font:500 13px Inter;color:#5E6678}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.cols div{border-top:2px solid #14213D;padding-top:14px;font:500 15px/1.5 Inter;color:#3B4458}
+.cols b{display:block;font:600 30px 'Cormorant Garamond';color:#14213D;margin-bottom:4px}
+.n{position:absolute;right:40px;bottom:30px;font:500 14px Inter;color:#8A90A0}
+.note{position:absolute;left:72px;top:640px;width:430px;z-index:4}
+.note li{list-style:none;display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(20,33,61,.15);font:500 18px Inter;color:#14213D}
+.note li b{font:700 18px Inter;color:var(--rust);width:30px}
+</style></head><body>
+<div class="poster">
+  <div class="title"><h1>Meridian <em>Partners</em></h1><p>Positioning and brand strategy for a Chicago advisory firm ready to stand apart.</p></div>
+
+  <ul class="note">
+    <li><b>01</b>Stakeholder interviews</li>
+    <li><b>02</b>Competitive map</li>
+    <li><b>03</b>Positioning &amp; message</li>
+    <li><b>04</b>Brand guidelines</li>
+  </ul>
+
+  <div class="slide s1"><div class="k">01 · Where we stand</div><h3>Advice that starts with <em>your numbers</em>, not our pitch.</h3><div class="n">Meridian · Strategy 2026</div></div>
+  <div class="slide s3"><div class="k">02 · Message pillars</div><h3 style="font-size:44px">Clear. Close. <em>Accountable.</em></h3>
+    <div class="cols"><div><b>Clear</b>Plain language, real numbers.</div><div><b>Close</b>One partner, start to finish.</div><div><b>Accountable</b>Goals we report on.</div></div></div>
+</div>
+</body></html>

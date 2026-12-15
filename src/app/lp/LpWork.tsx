@@ -5,32 +5,36 @@ import { useEffect, useRef, useState } from "react";
 import { PROJECTS, type Project } from "../portfolio/portfolioData";
 import SitePreview from "./SitePreview";
 
-/** One entry per project in the grid, with the filter it belongs to. Client
- *  sites show a homepage screenshot (`shot`); concept projects show their
- *  site from app/showcase, live and scaled down (`site`). */
-const ITEMS: Record<string, { group: string; shot?: string; site?: string }> = {
-  "bwaraat-academy-lms": { shot: "/portfolio/bwaraat-desktop.webp", group: "Healthcare & Education" },
-  "jrapha-care-pharmacy": { shot: "/portfolio/jrapha-desktop.webp", group: "Healthcare & Education" },
-  "vekat-group": { shot: "/portfolio/vekat-desktop.webp", group: "Business & Finance" },
-  "home-bridge-cooperative": { shot: "/portfolio/homebridge-desktop.webp", group: "Business & Finance" },
-  "maren-fashion-store": { site: "/showcase/maren/", group: "Retail & Lifestyle" },
-  "waybill-logistics": { site: "/showcase/waybill/", group: "Business & Finance" },
-  "tempo-fitness-app": { site: "/showcase/tempo/", group: "Retail & Lifestyle" },
-  "courtside-booking": { site: "/showcase/courtside/", group: "Business & Finance" },
-  "ledgerly-finance": { site: "/showcase/ledgerly/", group: "Business & Finance" },
-  "saffron-table": { site: "/showcase/saffron/", group: "Retail & Lifestyle" },
+/** One entry per project in the grid. Client sites show a full-page homepage
+ *  screenshot (`shot`, same width, any height) that scrolls on hover; concept
+ *  projects show their site from app/showcase, live and scaled down (`site`). */
+const ITEMS: Record<string, { shot?: { src: string; w: number; h: number }; site?: string }> = {
+  "bwaraat-academy-lms": { shot: { src: "/portfolio/bwaraat-full.webp", w: 800, h: 2682 } },
+  "vekat-group": { shot: { src: "/portfolio/vekat-full.webp", w: 800, h: 3013 } },
+  "home-bridge-cooperative": { shot: { src: "/portfolio/homebridge-full-v2.webp", w: 800, h: 4512 } },
+  "jrapha-care-pharmacy": { shot: { src: "/portfolio/jrapha-full.webp", w: 800, h: 4551 } },
+  "maren-fashion-store": { site: "/showcase/maren/" },
+  "waybill-logistics": { site: "/showcase/waybill/" },
+  "tempo-fitness-app": { site: "/showcase/tempo/" },
+  "courtside-booking": { site: "/showcase/courtside/" },
+  "ledgerly-finance": { site: "/showcase/ledgerly/" },
+  "saffron-table": { site: "/showcase/saffron/" },
 };
 const WORK = PROJECTS.filter((p) => ITEMS[p.slug]);
-const FILTERS = ["All", "Healthcare & Education", "Business & Finance", "Retail & Lifestyle"];
+const FILTERS = [
+  { label: "All", category: null },
+  { label: "Websites", category: "WEBSITE" },
+  { label: "Web Apps", category: "WEB APP" },
+  { label: "Mobile Apps", category: "MOBILE APP" },
+] as const;
 
 /** Card shape, width over height (16/11). */
 const ASPECT = 16 / 11;
 
 /**
- * One project card. Hover (or, on touch screens, scrolling the card into
- * view) lifts it and shows the project name and a link to the site. A
- * screenshot zooms in a little; a live concept site scrolls through its
- * sections.
+ * One project card. The frame opens the case study. Hover (or, on touch
+ * screens, the card sitting mid-screen) scrolls a client screenshot from top
+ * to bottom, or scrolls a live concept site through its sections.
  */
 function WorkCard({ p }: { p: Project }) {
   const item = ITEMS[p.slug];
@@ -51,57 +55,64 @@ function WorkCard({ p }: { p: Project }) {
   const url = p.concept ? item.site : p.client.url;
 
   return (
-    <article
-      ref={ref}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      className="group relative aspect-[16/11] overflow-hidden rounded-[12px] border border-border-strong shadow-[0_18px_40px_-24px_rgba(11,17,32,0.35)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_50px_-24px_rgba(25,92,241,0.5)]"
-      style={{ background: item.site ? p.theme.from : "#fff" }}
-    >
-      {item.shot ? (
-        <Image
-          src={item.shot}
-          alt={`${p.title} homepage`}
-          fill
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        />
-      ) : (
-        <SitePreview src={item.site!} title={`${p.title} website`} active={hover || inView} aspect={ASPECT} />
-      )}
-      <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/30 to-transparent p-5 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100">
-        <div className="flex items-end justify-between gap-3">
-          <div className="min-w-0">
-            <h3 className="truncate text-[17px] font-bold text-white">{p.title}</h3>
-            <p className="mt-0.5 truncate text-[13px] text-white/80">{p.tag}</p>
-          </div>
-          {url && (
-            <a
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-accent-lift"
-            >
-              Visit site
-              <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7M9 7h8v8" />
-              </svg>
-            </a>
-          )}
+    <article ref={ref} className="group" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+      <a
+        href={`/portfolio/${p.slug}/`}
+        aria-label={`${p.title}: view case study`}
+        className="relative block aspect-[16/11] overflow-hidden rounded-[12px] border border-border-strong shadow-[0_18px_40px_-24px_rgba(11,17,32,0.35)] transition-[transform,box-shadow] duration-300 [container-type:size] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_50px_-24px_rgba(25,92,241,0.5)]"
+        style={{ background: item.site ? p.theme.from : "#fff" }}
+      >
+        {item.shot ? (
+          /* Taller than the frame: hover glides it up to its bottom edge
+             (slowly), and it eases back when the pointer leaves. */
+          <Image
+            src={item.shot.src}
+            alt={`${p.title} homepage`}
+            width={item.shot.w}
+            height={item.shot.h}
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
+          />
+        ) : (
+          <>
+            <SitePreview src={item.site!} title={`${p.title} website`} active={hover || inView} aspect={ASPECT} />
+            {/* Keeps clicks on the card link instead of inside the live site. */}
+            <span aria-hidden="true" className="absolute inset-0" />
+          </>
+        )}
+      </a>
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="truncate text-[17px] font-bold text-ink">
+            <a href={`/portfolio/${p.slug}/`} className="transition-colors hover:text-accent">{p.title}</a>
+          </h3>
+          <p className="mt-0.5 truncate text-[13.5px] text-ink-dim">{p.tag}</p>
         </div>
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-accent-lift"
+          >
+            Visit site
+            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+        )}
       </div>
     </article>
   );
 }
 
 /**
- * "Our work": filter buttons over a three-column grid of project websites,
- * laid out like a classic agency portfolio. Hover lifts a card and shows the
- * project name and a "Visit site" link (see WorkCard).
+ * "Our work": filter buttons over a three-column grid of every portfolio
+ * project (see WorkCard).
  */
 export default function LpWork() {
-  const [filter, setFilter] = useState("All");
-  const shown = WORK.filter((p) => filter === "All" || ITEMS[p.slug].group === filter);
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>(FILTERS[0]);
+  const shown = WORK.filter((p) => !filter.category || p.category === filter.category);
 
   return (
     <section id="work" className="bg-white py-16 lg:py-20">
@@ -118,7 +129,7 @@ export default function LpWork() {
         <div role="tablist" aria-label="Filter projects" className="mb-10 flex flex-wrap justify-center gap-2.5 sm:gap-3">
           {FILTERS.map((f) => (
             <button
-              key={f}
+              key={f.label}
               type="button"
               role="tab"
               aria-selected={filter === f}
@@ -127,7 +138,7 @@ export default function LpWork() {
                 filter === f ? "border-accent bg-accent text-white" : "border-ink/80 bg-white text-ink hover:border-accent hover:text-accent"
               }`}
             >
-              {f}
+              {f.label}
             </button>
           ))}
         </div>

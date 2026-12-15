@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#F2E6D6;--ink:#2B1A12;--meta:#7A5E4C;--sun:#E8572A;--plum:#5B2333}
+.title h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:200px;letter-spacing:-.03em}
+.title h1 em{color:var(--sun)}
+/* the sun mark: half disc rising, the identity's one idea */
+.sun{position:absolute;left:760px;top:330px;width:780px;height:780px;z-index:1}
+.cards{position:absolute;z-index:3}
+.bc{position:absolute;width:420px;height:250px;border-radius:14px;box-shadow:0 40px 60px -30px rgba(43,26,18,.45);padding:28px 30px}
+.b1{left:70px;top:620px;background:var(--plum);color:#F2E6D6;transform:rotate(-6deg)}
+.b2{left:260px;top:770px;background:#FFF8EE;color:#2B1A12;transform:rotate(4deg)}
+.bc b{font:400 38px 'DM Serif Display';display:block}
+.bc small{font:500 14px/1.5 Inter;opacity:.8}
+.bc .m{position:absolute;right:28px;bottom:26px;width:64px;height:64px}
+.tags{position:absolute;left:1040px;top:1090px;display:flex;gap:12px;z-index:4}
+.tags span{font:600 16px Inter;padding:12px 18px;border-radius:999px;background:#2B1A12;color:#F2E6D6}
+.tags span.s{background:var(--sun)}
+.cup{position:absolute;left:640px;top:560px;width:300px;z-index:4;transform:rotate(-3deg)}
+</style></head><body>
+<div class="poster">
+  <svg class="sun" viewBox="0 0 100 100">
+    <circle cx="50" cy="62" r="34" fill="#E8572A"/>
+    <rect x="0" y="62" width="100" height="40" fill="#F2E6D6"/>
+    <g stroke="#5B2333" stroke-width="2.4"><line x1="4" y1="66" x2="96" y2="66"/><line x1="12" y1="72" x2="88" y2="72"/><line x1="22" y1="78" x2="78" y2="78"/><line x1="32" y1="84" x2="68" y2="84"/></g>
+  </svg>
+  <div class="title"><h1>Solstice <em>Studio</em></h1><p>Identity for a ceramics and coffee studio in Santa Fe, built around one rising sun.</p></div>
+
+  <div class="bc b1"><b>Solstice</b><small>Ceramics &amp; coffee<br>412 Canyon Rd, Santa Fe</small>
+    <svg class="m" viewBox="0 0 100 100"><circle cx="50" cy="62" r="34" fill="#E8572A"/><rect x="0" y="62" width="100" height="40" fill="#5B2333"/><g stroke="#F2E6D6" stroke-width="4"><line x1="10" y1="70" x2="90" y2="70"/><line x1="24" y1="80" x2="76" y2="80"/></g></svg></div>
+  <div class="bc b2"><b>Maya Ortiz</b><small>Founder &amp; potter<br>maya@solstice.studio</small>
+    <svg class="m" viewBox="0 0 100 100"><circle cx="50" cy="62" r="34" fill="#E8572A"/><rect x="0" y="62" width="100" height="40" fill="#FFF8EE"/><g stroke="#5B2333" stroke-width="4"><line x1="10" y1="70" x2="90" y2="70"/><line x1="24" y1="80" x2="76" y2="80"/></g></svg></div>
+
+  <svg class="cup" viewBox="0 0 300 300">
+    <path d="M40 70 H230 L214 250 Q212 270 192 270 H78 Q58 270 56 250 Z" fill="#FFF8EE"/>
+    <path d="M230 110 Q290 112 282 160 Q276 200 222 200" fill="none" stroke="#FFF8EE" stroke-width="22"/>
+    <ellipse cx="135" cy="70" rx="95" ry="14" fill="#E9DCCB"/>
+    <g transform="translate(97 140) scale(.76)"><circle cx="50" cy="62" r="34" fill="#E8572A"/><rect x="0" y="62" width="100" height="40" fill="#FFF8EE"/><g stroke="#5B2333" stroke-width="4"><line x1="10" y1="70" x2="90" y2="70"/><line x1="24" y1="80" x2="76" y2="80"/></g></g>
+  </svg>
+
+  <div class="tags"><span class="s">Logo</span><span>Packaging</span><span>Signage</span></div>
+</div>
+</body></html>

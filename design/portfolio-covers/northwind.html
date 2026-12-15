@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#1D2B4A;--ink:#F3EEE6;--meta:#A9B3C7;--a:#F26B3A}
+.title h1{font-family:'Syne',sans-serif;font-weight:800;font-size:180px;letter-spacing:-.04em}
+.title h1 span{color:var(--a)}
+.store{position:absolute;left:520px;top:420px;width:1020px;z-index:3;color:#F3EEE6}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.bar h3{font:800 44px Syne;letter-spacing:-.02em}
+.bar h3 small{font:500 18px Inter;color:#A9B3C7;margin-left:12px;letter-spacing:0}
+.chips{display:flex;gap:8px}
+.chips span{font:600 15px Inter;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(243,238,230,.25)}
+.chips span.on{background:#F3EEE6;color:#1D2B4A;border-color:#F3EEE6}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.it .ph{height:400px;border-radius:18px;background:#EDE4D6 center/cover;position:relative}
+.it .ph em{position:absolute;left:14px;top:14px;font:700 13px Inter;font-style:normal;background:var(--a);color:#fff;padding:6px 11px;border-radius:999px}
+.it .ph i{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#1D2B4A}
+.it b{display:flex;justify-content:space-between;font:600 19px Inter;margin-top:14px}
+.it small{font:500 15px Inter;color:#A9B3C7}
+.promo{height:400px;border-radius:18px;background:var(--a);padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.promo h4{font:800 46px/1 Syne;letter-spacing:-.02em;color:#fff}
+.promo p{font:500 17px/1.45 Inter;color:#FFE3D6}
+.promo span{align-self:flex-start;background:#1D2B4A;color:#fff;font:700 16px Inter;padding:14px 20px;border-radius:999px}
+.cart{position:absolute;left:96px;top:700px;width:380px;background:#F3EEE6;color:#1D2B4A;border-radius:22px;padding:24px;z-index:5;box-shadow:0 50px 70px -30px rgba(0,0,0,.6)}
+.cart small{font:700 13px Inter;letter-spacing:.12em;text-transform:uppercase;color:#6A7388}
+.cart .r{display:flex;gap:14px;align-items:center;margin-top:16px}
+.cart .r div:first-child{width:64px;height:64px;border-radius:12px;background:#E3D8C6 center/cover;flex:none}
+.cart .r b{display:block;font:600 16px Inter}
+.cart .r span{font:500 14px Inter;color:#6A7388}
+.cart .r em{margin-left:auto;font:700 16px Inter;font-style:normal}
+.cart .t{display:flex;justify-content:space-between;font:700 18px Inter;margin-top:18px;padding-top:16px;border-top:1px solid rgba(29,43,74,.12)}
+.cart .go{margin-top:16px;background:#1D2B4A;color:#fff;text-align:center;font:700 16px Inter;padding:15px;border-radius:999px}
+</style></head><body>
+<div class="poster">
+  <div class="title"><h1>Northwind<span>.</span></h1><p>An online store for a Seattle lifestyle retailer, built to sell on the phone first.</p></div>
+
+  <div class="store">
+    <div class="bar"><h3>New this week<small>24 items</small></h3><div class="chips"><span class="on">All</span><span>Shoes</span><span>Bags</span><span>Home</span></div></div>
+    <div class="grid">
+      <div class="it"><div class="ph" style="background-image:url(img/nw-shoe.jpg)"><em>New</em><i><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></i></div><b>Court leather sneaker<span>$128</span></b><small>White · 6 sizes</small></div>
+      <div class="it"><div class="ph" style="background-image:url(img/nw-bag.jpg)"><i><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></i></div><b>Everyday tote<span>$165</span></b><small>Tan leather</small></div>
+      <div class="promo"><div><h4>Free shipping over $75</h4><p style="margin-top:12px">Plus free returns for 30 days, on every order.</p></div><span>Shop new in</span></div>
+    </div>
+  </div>
+
+  <div class="cart"><small>Your bag · 2 items</small>
+    <div class="r"><div style="background-image:url(img/nw-shoe.jpg)"></div><div><b>Court sneaker</b><span>Size 9</span></div><em>$128</em></div>
+    <div class="r"><div style="background-image:url(img/nw-bag.jpg)"></div><div><b>Everyday tote</b><span>Tan</span></div><em>$165</em></div>
+    <div class="t"><span>Total</span><span>$293.00</span></div>
+    <div class="go">Checkout</div>
+  </div>
+</div>
+</body></html>

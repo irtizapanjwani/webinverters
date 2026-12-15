@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#2B2FD9;--ink:#FFFFFF;--meta:#C6C8FF;--y:#E8FF5A}
+.title h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:170px;letter-spacing:-.05em}
+.title h1 span{color:var(--y)}
+/* the campaign plan: a roadmap of channels across weeks */
+.plan{position:absolute;left:72px;top:520px;width:1460px;background:#fff;border-radius:26px;padding:30px 34px;z-index:3;color:#15174A;box-shadow:0 60px 80px -40px rgba(10,12,80,.6)}
+.plan .h{display:flex;justify-content:space-between;align-items:center}
+.plan h3{font:800 30px Unbounded;letter-spacing:-.03em}
+.plan .h span{font:600 15px Inter;background:#EEF0FF;color:#2B2FD9;padding:8px 14px;border-radius:999px}
+.wk{display:grid;grid-template-columns:200px repeat(8,1fr);margin-top:22px;font:600 14px Inter;color:#8A8DB5}
+.wk div{padding:8px 0;border-bottom:1px solid #E7E8F5}
+.row{display:grid;grid-template-columns:200px 1fr;align-items:center;height:76px;border-bottom:1px solid #F0F1F8}
+.row b{font:600 17px Inter;display:flex;gap:10px;align-items:center}
+.row b i{width:12px;height:12px;border-radius:4px}
+.track{position:relative;height:100%}
+.track span{position:absolute;top:16px;height:44px;border-radius:12px;font:600 15px Inter;display:flex;align-items:center;padding:0 16px;white-space:nowrap}
+.now{position:absolute;top:66px;bottom:24px;width:2px;background:#FF4D6D;left:calc(234px + (100% - 268px) * .5)}
+.now::before{content:"Today";position:absolute;top:-28px;left:-24px;font:700 13px Inter;color:#fff;background:#FF4D6D;padding:4px 9px;border-radius:999px}
+.kpi{position:absolute;right:68px;top:150px;display:flex;gap:16px;z-index:4}
+.kpi div{background:var(--y);color:#15174A;border-radius:22px;padding:20px 24px;width:230px}
+.kpi small{font:600 14px Inter}
+.kpi b{display:block;font:800 46px/1.05 Unbounded;letter-spacing:-.04em;margin-top:6px}
+.kpi div+div{background:#fff}
+</style></head><body>
+<div class="poster">
+  <div class="title"><h1>Drift<span>/</span></h1><p>Launch campaign strategy for an Austin e-bike brand, channel by channel.</p></div>
+
+  <div class="kpi"><div><small>Pre-orders</small><b>3,400</b></div><div><small>Cost per order</small><b>$11.80</b></div></div>
+
+  <div class="plan">
+    <div class="h"><h3>Launch plan · Spring</h3><span>8 weeks · 5 channels</span></div>
+    <div class="wk"><div>Channel</div><div>Wk 1</div><div>Wk 2</div><div>Wk 3</div><div>Wk 4</div><div>Wk 5</div><div>Wk 6</div><div>Wk 7</div><div>Wk 8</div></div>
+    <div class="now"></div>
+    <div class="row"><b><i style="background:#2B2FD9"></i>Teaser &amp; waitlist</b><div class="track"><span style="left:0;width:37%;background:#2B2FD9;color:#fff">Waitlist page + teaser film</span></div></div>
+    <div class="row"><b><i style="background:#FF4D6D"></i>Creators</b><div class="track"><span style="left:18%;width:44%;background:#FFE3E8;color:#B3123A">12 Austin riders, ride-along videos</span></div></div>
+    <div class="row"><b><i style="background:#18A66B"></i>Paid social</b><div class="track"><span style="left:37%;width:63%;background:#DDF5E9;color:#0F7A4D">Meta + TikTok, retargeting the waitlist</span></div></div>
+    <div class="row"><b><i style="background:#E0A100"></i>Email</b><div class="track"><span style="left:25%;width:12%;background:#FFF2CC;color:#8A6200">Early access</span><span style="left:62%;width:20%;background:#FFF2CC;color:#8A6200">Launch day drop</span></div></div>
+    <div class="row" style="border-bottom:0"><b><i style="background:#15174A"></i>Events</b><div class="track"><span style="left:56%;width:28%;background:#15174A;color:#fff">Test rides, South Congress</span></div></div>
+  </div>
+</div>
+</body></html>

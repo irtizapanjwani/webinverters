@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#0B1F3A;--ink:#F5F1E8;--meta:#93A3BB;--gold:#D4AF6A}
+.title h1{font-family:'Instrument Sans',sans-serif;font-weight:700;font-size:170px;letter-spacing:-.045em}
+.title h1 span{color:var(--gold)}
+/* the mark, huge, as the poster's ground */
+.big{position:absolute;right:-120px;top:120px;width:820px;height:820px;z-index:0;opacity:.95}
+/* the card in hand */
+.cc{position:absolute;width:560px;height:353px;border-radius:26px;z-index:4;padding:34px 36px;color:#F5F1E8;box-shadow:0 60px 80px -40px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1)}
+.c1{left:860px;top:560px;transform:rotate(-8deg);background:linear-gradient(135deg,#13294A,#0A1B33)}
+.c2{left:1010px;top:700px;transform:rotate(6deg);background:linear-gradient(135deg,#E9D3A2,#C99A4E);color:#0B1F3A}
+.cc .top{display:flex;justify-content:space-between;align-items:center}
+.cc .top b{font:700 26px 'Instrument Sans';letter-spacing:-.02em;display:flex;gap:10px;align-items:center}
+.chip{width:58px;height:44px;border-radius:9px;background:linear-gradient(135deg,#F1DDAE,#B88D45);margin-top:52px}
+.c2 .chip{background:linear-gradient(135deg,#0F2747,#1E3D66)}
+.num{font:500 26px 'Inter';letter-spacing:.14em;margin-top:30px}
+.nm{display:flex;justify-content:space-between;font:600 15px Inter;letter-spacing:.1em;margin-top:18px;opacity:.85}
+/* system sheet */
+.sheet{position:absolute;left:68px;top:560px;width:700px;z-index:3}
+.sw{display:flex;gap:14px}
+.sw div{flex:1;height:170px;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font:600 14px Inter}
+.sw small{font:500 13px Inter;opacity:.75}
+.type{margin-top:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.type div{background:#13294A;border-radius:18px;padding:22px 24px;color:#F5F1E8}
+.type b{display:block;font:700 92px/1 'Instrument Sans';letter-spacing:-.04em}
+.type small{font:500 14px Inter;color:#93A3BB}
+.type .s b{font:600 30px/1.2 'Inter';letter-spacing:-.01em}
+.type .s b em{font-style:normal;color:var(--gold)}
+</style></head><body>
+<div class="poster">
+  <svg class="big" viewBox="0 0 100 100"><g fill="none" stroke="#14305A" stroke-width="7"><path d="M14 22 L50 82 L86 22"/></g><path d="M34 22 L50 50 L66 22" fill="none" stroke="#D4AF6A" stroke-width="7" opacity=".9"/></svg>
+  <div class="title"><h1>Vantage<span>.</span></h1><p>A brand identity for a wealth app that wanted to feel trusted, not flashy.</p></div>
+
+  <div class="sheet">
+    <div class="sw">
+      <div style="background:#F5F1E8;color:#0B1F3A">Ivory<small>#F5F1E8</small></div>
+      <div style="background:#D4AF6A;color:#0B1F3A">Gold<small>#D4AF6A</small></div>
+      <div style="background:#1E3D66;color:#F5F1E8">Harbor<small>#1E3D66</small></div>
+      <div style="background:#06111F;color:#F5F1E8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">Night<small>#06111F</small></div>
+    </div>
+    <div class="type">
+      <div><b>Aa</b><small>Instrument Sans · Display</small></div>
+      <div class="s"><b>Your money,<br><em>in plain view.</em></b><small>Voice: calm, exact</small></div>
+    </div>
+  </div>
+
+  <div class="cc c1"><div class="top"><b><svg width="34" height="34" viewBox="0 0 100 100"><path d="M14 22 L50 82 L86 22" fill="none" stroke="#F5F1E8" stroke-width="10"/><path d="M34 22 L50 50 L66 22" fill="none" stroke="#D4AF6A" stroke-width="10"/></svg>Vantage</b><span style="font:600 14px Inter;letter-spacing:.12em;opacity:.7">PRIVATE</span></div>
+    <div class="chip"></div><div class="num">4128 •••• •••• 2026</div><div class="nm"><span>ALEX MORGAN</span><span>09/29</span></div></div>
+  <div class="cc c2"><div class="top"><b><svg width="34" height="34" viewBox="0 0 100 100"><path d="M14 22 L50 82 L86 22" fill="none" stroke="#0B1F3A" stroke-width="10"/><path d="M34 22 L50 50 L66 22" fill="none" stroke="#F5F1E8" stroke-width="10"/></svg>Vantage</b><span style="font:600 14px Inter;letter-spacing:.12em;opacity:.7">RESERVE</span></div>
+    <div class="chip"></div><div class="num">5302 •••• •••• 7741</div><div class="nm"><span>JORDAN LEE</span><span>04/30</span></div></div>
+</div>
+</body></html>

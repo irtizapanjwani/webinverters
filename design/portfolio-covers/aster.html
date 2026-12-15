@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#DDEBE6;--ink:#123B3A;--meta:#4A6B68;--a:#2E8B7A;--b:#F2A65A}
+.title h1{font-family:'Newsreader',serif;font-weight:600;font-size:200px;letter-spacing:-.04em}
+.title h1 em{font-weight:500;color:var(--a)}
+.doc{position:absolute;left:1000px;top:180px;width:560px;height:700px;border-radius:300px 300px 28px 28px;background:url(img/as-doc.jpg) center 20%/cover;z-index:2}
+.call{position:absolute;left:880px;top:760px;width:460px;background:#123B3A;color:#fff;border-radius:24px;padding:22px 24px;z-index:5;box-shadow:0 40px 60px -30px rgba(18,59,58,.6)}
+.call .h{display:flex;gap:14px;align-items:center}
+.call .h i{width:50px;height:50px;border-radius:50%;background:url(img/as-doc.jpg) center 15%/cover;flex:none}
+.call b{display:block;font:600 19px Inter}
+.call small{font:500 14px Inter;color:#9CC3BC}
+.call .live{margin-left:auto;font:600 13px Inter;background:#E5484D;padding:6px 11px;border-radius:999px}
+.call .btns{display:flex;gap:10px;margin-top:18px}
+.call .btns span{flex:1;text-align:center;font:600 15px Inter;padding:13px;border-radius:14px;background:#1D4F4D}
+.call .btns span.on{background:var(--b);color:#123B3A}
+.app{position:absolute;left:72px;top:520px;width:760px;z-index:4}
+.slots{background:#fff;border-radius:24px;padding:28px 30px;box-shadow:0 40px 60px -36px rgba(18,59,58,.4)}
+.slots .t{display:flex;justify-content:space-between;align-items:center}
+.slots h3{font:600 34px Newsreader;letter-spacing:-.01em;color:#123B3A}
+.slots .t span{font:600 14px Inter;color:#4A6B68}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+.days div{text-align:center;padding:12px 0;border-radius:14px;background:#EEF5F3;font:500 14px Inter;color:#4A6B68}
+.days div b{display:block;font:700 22px Inter;color:#123B3A}
+.days div.on{background:#123B3A;color:#9CC3BC}
+.days div.on b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.times span{text-align:center;font:600 16px Inter;padding:14px 0;border-radius:12px;border:1.5px solid #D3E3DF;color:#123B3A}
+.times span.on{background:var(--a);border-color:var(--a);color:#fff}
+.times span.x{color:#B5C7C3;text-decoration:line-through}
+.rx{margin-top:16px;display:flex;gap:16px}
+.rx div{flex:1;background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 30px 50px -36px rgba(18,59,58,.4)}
+.rx small{font:600 13px Inter;letter-spacing:.1em;text-transform:uppercase;color:#4A6B68}
+.rx b{display:block;font:600 26px Newsreader;color:#123B3A;margin-top:6px}
+.rx em{font:600 14px Inter;font-style:normal;color:var(--a)}
+</style></head><body>
+<div class="poster">
+  <div class="title"><h1>Aster <em>Health</em></h1><p>A telehealth app for a Denver family practice: book, see a doctor, refill.</p></div>
+  <div class="doc"></div>
+
+  <div class="app">
+    <div class="slots">
+      <div class="t"><h3>Book a video visit</h3><span>Dr. Rachel Moore · Family medicine</span></div>
+      <div class="days"><div>Mon<b>14</b></div><div class="on">Tue<b>15</b></div><div>Wed<b>16</b></div><div>Thu<b>17</b></div><div>Fri<b>18</b></div></div>
+      <div class="times"><span class="x">8:30 AM</span><span>9:15 AM</span><span class="on">10:00 AM</span><span>11:45 AM</span><span>1:30 PM</span><span class="x">2:15 PM</span><span>3:00 PM</span><span>4:30 PM</span></div>
+    </div>
+    <div class="rx">
+      <div><small>Refill ready</small><b>Lisinopril 10 mg</b><em>Pick up at CVS · Colfax Ave</em></div>
+      <div><small>Copay</small><b>$20</b><em>Insurance verified</em></div>
+    </div>
+  </div>
+
+  <div class="call"><div class="h"><i></i><div><b>Dr. Rachel Moore</b><small>Your visit starts in 2 min</small></div><span class="live">Live</span></div>
+    <div class="btns"><span>Test camera</span><span class="on">Join visit</span></div></div>
+</div>
+</body></html>

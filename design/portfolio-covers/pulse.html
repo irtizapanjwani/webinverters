@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.poster{--field:#111111;--ink:#F7F3EC;--meta:#A8A39A;--red:#FF3B2F}
+.title h1{font-family:'Playfair Display',serif;font-weight:800;font-size:210px;letter-spacing:-.04em}
+.title h1 em{font-style:italic;color:var(--red)}
+/* the content system: a magazine spread, a newsletter and a podcast card */
+.mag{position:absolute;left:560px;top:420px;width:980px;height:600px;background:#F7F3EC;border-radius:12px;z-index:3;display:grid;grid-template-columns:1fr 1fr;color:#111;box-shadow:0 60px 90px -40px rgba(0,0,0,.9)}
+.mag .l{padding:46px 44px;border-right:1px solid #DDD6CA}
+.mag .k{font:700 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.mag h3{font:800 64px/.98 'Playfair Display';letter-spacing:-.02em;margin:18px 0 20px}
+.mag h3 em{font-style:italic;font-weight:700}
+.mag p{font:400 16px/1.6 Inter;color:#4A463F}
+.mag p:first-letter{font:800 64px/.8 'Playfair Display';float:left;margin:6px 10px 0 0;color:#111}
+.mag .by{margin-top:22px;font:600 14px Inter;color:#111}
+.mag .r{padding:46px 40px;display:flex;flex-direction:column;gap:22px}
+.mag .q{font:italic 700 34px/1.2 'Playfair Display';border-left:4px solid var(--red);padding-left:20px}
+.mag .li{border-top:1px solid #DDD6CA;padding-top:16px}
+.mag .li small{font:700 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:#8A847A}
+.mag .li b{display:block;font:700 22px/1.25 'Playfair Display';margin-top:6px}
+.pod{position:absolute;left:72px;top:620px;width:440px;background:var(--red);color:#fff;border-radius:22px;padding:24px;z-index:4}
+.pod small{font:700 13px Inter;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.pod b{display:block;font:700 30px/1.15 'Playfair Display';margin:10px 0 18px}
+.pod .pl{display:flex;align-items:center;gap:14px}
+.pod .pl i{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--red);flex:none}
+.pod .wave{flex:1;display:flex;gap:4px;align-items:center;height:44px}
+.pod .wave span{flex:1;background:rgba(255,255,255,.55);border-radius:2px}
+.pod .wave span.on{background:#fff}
+.pod .tm{display:flex;justify-content:space-between;font:600 14px Inter;margin-top:10px;opacity:.9}
+.nl{position:absolute;left:72px;top:950px;width:440px;background:#1E1E1E;border-radius:18px;padding:18px 22px;z-index:4;display:flex;justify-content:space-between;align-items:center;color:#F7F3EC}
+.nl b{font:600 16px Inter}
+.nl small{display:block;font:500 13.5px Inter;color:#A8A39A}
+.nl em{font:700 20px Inter;font-style:normal;color:#7BE08A}
+</style></head><body>
+<div class="poster">
+  <div class="title"><h1>Pulse <em>Media</em></h1><p>An editorial content program for a Los Angeles media brand: print, podcast, newsletter.</p></div>
+
+  <div class="pod"><small>Episode 42 · The Pulse</small><b>Why local news is having a comeback</b>
+    <div class="pl"><i><svg viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></i>
+      <div class="wave" id="w"></div></div>
+    <div class="tm"><span>12:40</span><span>38:15</span></div></div>
+  <div class="nl"><div><b>Sunday Edition newsletter</b><small>42,800 subscribers</small></div><em>58% open</em></div>
+
+  <div class="mag">
+    <div class="l"><div class="k">Culture · Feature</div><h3>The block that <em>saved</em> its record store</h3>
+      <p>On a quiet stretch of Sunset, neighbours raised $90,000 in a month to keep the lights on at a 40-year-old shop.</p>
+      <div class="by">By Dana Reyes · 8 min read</div></div>
+    <div class="r"><div class="q">“We were never selling records. We were selling Saturdays.”</div>
+      <div class="li"><small>Next up</small><b>Inside LA's new wave of supper clubs</b></div>
+      <div class="li"><small>Listen</small><b>Episode 42: local news is back</b></div></div>
+  </div>
+</div>
+<script>document.getElementById('w').innerHTML=[30,55,40,75,60,90,45,70,85,50,65,35,80,55,40,70,30,50,60,40,25,45].map((h,i)=>`<span class="${i<9?'on':''}" style="height:${h}%"></span>`).join('')</script>
+</body></html>
