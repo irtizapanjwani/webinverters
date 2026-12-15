@@ -31,16 +31,16 @@ const unsplash = (id: string) =>
  *  sideways travel to have anywhere to go. */
 const TEAM: Member[] = [
   { name: "Ethan Brooks", role: "Creative Director", photo: unsplash("1568602471122-7832951cc4c5") },
-  { name: "Sofia Martinez", role: "Project Lead", photo: unsplash("1573497019940-1c28c88b4f3e") },
+  { name: "Sofia Martinez", role: "Project Lead", photo: unsplash("1758600434473-b8694347de49") },
   { name: "Megan Walsh", role: "Lead Developer", photo: unsplash("1615885596624-83fc55f98934") },
   { name: "Grace Kim", role: "UX/UI Designer", photo: unsplash("1758691737605-69a0e78bd193") },
   { name: "Richard Hayes", role: "Operations Director", photo: unsplash("1560250097-0b93528c311a") },
   { name: "Emily Carter", role: "Brand Strategist", photo: unsplash("1589729132389-8f0e0b55b91e") },
   { name: "Jordan Ellis", role: "Full-Stack Developer", photo: unsplash("1566753323558-f4e0952af115") },
   { name: "Natalie Rivera", role: "Motion Designer", photo: unsplash("1609436132311-e4b0c9370469") },
-  { name: "Chris Walker", role: "Account Director", photo: unsplash("1757744705465-ea08b0ddc38a") },
+  { name: "Chris Walker", role: "Account Director", photo: unsplash("1595211877493-41a4e5f236b3") },
   { name: "Ryan Cooper", role: "SEO Specialist", photo: unsplash("1734830268394-6c4a1f165af1") },
-  { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: unsplash("1733348137468-90b917d2ebf1") },
+  { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: unsplash("1625241152315-4a698f74ceb7") },
   { name: "Raj Patel", role: "Technical Lead", photo: unsplash("1629425733761-caae3b5f2e50") },
 ];
 
