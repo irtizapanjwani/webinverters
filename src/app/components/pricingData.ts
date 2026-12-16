@@ -1,5 +1,5 @@
 /** Pricing packages, from two sources:
- *  - public/Website Packages.docx — the website packages and the $999 Elite
+ *  - public/Website Packages.docx — the website packages and the Elite
  *    Ecommerce Package
  *  - public/pricing-packages.txt — ecommerce, mobile app, branding, SEO and
  *    digital marketing packages (generated from the file by script)
@@ -10,10 +10,11 @@
  *  Five obvious typos in the .txt were corrected: Gurantee, Sign age,
  *  Stationary, "repor" and "enture" (Venture).
  *
- *  Website package prices were changed on Dec 16, 2026 at the owner's request
- *  (Startup $199, Professional $349, Corporate $599, Identity $999; Basic
- *  stays $99). Their `was` prices are double the new price; Basic's $189 is
- *  unchanged.
+ *  Website and ecommerce prices were changed on Dec 16, 2026 at the owner's
+ *  request: Startup $199, Professional $349, Corporate $599, Identity $999
+ *  (Basic stays $99), Elite Ecommerce $799, Corporate E-commerce $1,499 and
+ *  Elite E-commerce $1,999. Their `was` prices are double the new price;
+ *  Basic's $189 is unchanged.
  *
  *  `was` is the struck-through original price beside `price`. Packages with
  *  no price in the source (the mobile app plans) show "Custom Quote" instead.
@@ -167,8 +168,8 @@ export const WEBSITE_PACKAGES: Package[] = [
 export const ECOMMERCE_PACKAGES: Package[] = [
   {
     name: "Elite Ecommerce Package",
-    price: 999,
-    was: 1998,
+    price: 799,
+    was: 1598,
     features: [
       "Custom Ecommerce Website Design",
       "Unlimited Products",
@@ -198,8 +199,8 @@ export const ECOMMERCE_PACKAGES: Package[] = [
 const ECOMMERCE_EXTRA: Package[] = [
   {
     name: "Corporate E-commerce Package",
-    price: 1589,
-    was: 3178,
+    price: 1499,
+    was: 2998,
     features: [
       "Up-to 15 Unique Pages Website",
       "Up-to 500 Products",
@@ -225,8 +226,8 @@ const ECOMMERCE_EXTRA: Package[] = [
   },
   {
     name: "Elite E-commerce Package",
-    price: 2699,
-    was: 5398,
+    price: 1999,
+    was: 3998,
     features: [
       "Unlimited Pages Website",
       "E-Commerce Store Design",

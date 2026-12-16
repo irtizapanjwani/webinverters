@@ -8,7 +8,7 @@ import { openLeadPopup } from "../components/LeadPopup";
 const FAQS = [
   {
     q: "How much does a website cost?",
-    a: "Our website packages start at $99 for a 2-page website and go up to full custom builds. E-commerce stores start at $999. Website prices are one-time, with no monthly or hidden charges.",
+    a: "Our website packages start at $99 for a 2-page website and go up to full custom builds. E-commerce stores start at $799. Website prices are one-time, with no monthly or hidden charges.",
   },
   {
     q: "How soon will I see my design?",

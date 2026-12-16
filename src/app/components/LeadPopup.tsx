@@ -21,7 +21,7 @@ const DONE_KEY = "wi-lead-popup-submitted";
  *  end follows the package prices so each one can be picked exactly; a plain
  *  even step would make $99–$1,000 a sliver of the track. */
 const BUDGET_STEPS = [
-  99, 199, 349, 599, 999, 1500, 2000, 2500, 3000, 4000, 5000, 7500,
+  99, 199, 349, 599, 799, 999, 1499, 1999, 2500, 3000, 4000, 5000, 7500,
   10000, 15000, 20000, 25000, 30000, 40000, 50000,
 ];
 const BUDGET_MIN = BUDGET_STEPS[0];
