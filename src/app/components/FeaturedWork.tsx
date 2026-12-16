@@ -138,9 +138,9 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                 >
                   <Link href={`/portfolio/${project.slug}/`} className="block">
                     <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-[16px] bg-bg-alt">
-                      {/* The real homepage, pinned to the top so the card
-                          shows the hero. On hover it glides down to the footer
-                          and eases back when the pointer leaves. */}
+                      {/* The real homepage, pinned to the top. On hover it
+                          glides down to the footer and eases back when the
+                          pointer leaves. */}
                       <div
                         className={`absolute inset-0 transition-[filter] duration-400 ease-[cubic-bezier(.2,.7,.3,1)] [container-type:size] ${
                           isAnyHovered && !isHovered ? "brightness-[0.65] saturate-[0.4]" : ""
@@ -153,6 +153,17 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                           height={project.screenshot.h}
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                           className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
+                        />
+                        {/* At rest the card shows the hero section only; it
+                            fades out on hover to reveal the scrolling page. */}
+                        <Image
+                          src={project.cover.src}
+                          alt=""
+                          aria-hidden="true"
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+                          style={{ objectPosition: `${project.cover.x ?? 50}% 0%` }}
                         />
                       </div>
                     </div>

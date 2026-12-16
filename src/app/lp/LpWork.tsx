@@ -11,9 +11,10 @@ const FILTERS = [
 ] as const;
 
 /**
- * One project card: the real homepage, pinned to the top so the card shows
- * the hero. The frame opens the case study. Hover scrolls the screenshot
- * from top to bottom (slowly), and it eases back when the pointer leaves.
+ * One project card: at rest, the real homepage's hero section only. The
+ * frame opens the case study. Hover fades the hero away and scrolls the
+ * whole homepage from top to bottom (slowly), easing back when the pointer
+ * leaves.
  */
 function WorkCard({ p }: { p: Project }) {
   return (
@@ -30,6 +31,15 @@ function WorkCard({ p }: { p: Project }) {
           height={p.screenshot.h}
           sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
           className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
+        />
+        <Image
+          src={p.cover.src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+          style={{ objectPosition: `${p.cover.x ?? 50}% 0%` }}
         />
       </a>
       <div className="mt-4 flex items-start justify-between gap-3">
