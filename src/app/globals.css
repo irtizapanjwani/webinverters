@@ -67,6 +67,34 @@
   --animate-marquee-vertical: marquee-vertical 40s linear infinite;
 }
 
+/* Case study hero: scroll a full-page screenshot top to bottom and back,
+   holding at each end. object-position moves the image inside its frame. */
+@keyframes case-scroll {
+  0%,
+  8% {
+    object-position: 50% 0%;
+  }
+  92%,
+  100% {
+    object-position: 50% 100%;
+  }
+}
+
+.case-scroll {
+  object-position: 50% 0%;
+  animation: case-scroll var(--scroll-dur, 20s) ease-in-out 1s infinite alternate;
+}
+
+.case-scroll-window:hover .case-scroll {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-scroll {
+    animation: none;
+  }
+}
+
 @keyframes marquee-vertical {
   from {
     transform: translateY(0);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
@@ -44,7 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
   const meta = [
     { label: "Industry", value: project.client.industry },
-    { label: "Type", value: project.category.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) },
+    { label: "Stack", value: project.builtWith },
     { label: "Services", value: project.services.join(", ") },
   ];
 
@@ -68,14 +69,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             <span aria-hidden="true">←</span> All projects
           </Link>
 
-          {/* Hero visual: the live homepage's first screen at desktop width */}
-          <div className="mx-auto w-full max-w-[1100px] overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_40px_80px_-40px_rgba(11,17,32,0.45)]">
+          {/* Hero visual: the live homepage, scrolling from top to bottom on
+              its own (pauses on hover; still for reduced motion). Taller
+              pages scroll for longer so the speed stays the same. */}
+          <div className="case-scroll-window mx-auto aspect-[16/10] w-full max-w-[1100px] overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_40px_80px_-40px_rgba(11,17,32,0.45)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={project.hero}
-              alt={`${project.title} homepage`}
+              src={project.screenshot.src}
+              width={project.screenshot.w}
+              height={project.screenshot.h}
+              alt={`${project.title} homepage, full page`}
               decoding="async"
-              className="block h-auto w-full"
+              className="case-scroll block size-full object-cover"
+              style={{ "--scroll-dur": `${Math.round((project.screenshot.h / project.screenshot.w) * 5)}s` } as CSSProperties}
             />
           </div>
 

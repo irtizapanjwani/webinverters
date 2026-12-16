@@ -1,8 +1,10 @@
-/** Portfolio projects: client work with a live site. Each project has two
- *  real screenshots of its homepage in /public/portfolio, taken in a browser
- *  with nothing drawn on top: `hero`, the top of the page at desktop width,
- *  and `screenshot`, the whole page from top to bottom at 800px wide. Cards
- *  show the top of `screenshot` and scroll through it on hover. */
+/** Portfolio projects: client work with a live site. Each project has one
+ *  real screenshot of its whole homepage in /public/portfolio, taken in a
+ *  browser with nothing drawn on top, 800px wide. Cards show its top and
+ *  scroll through it on hover; the case study page scrolls through it on
+ *  its own. `builtWith` is what the live site serves (checked from its
+ *  pages: /_next/ assets and Next.js meta tags, wp-content paths and the
+ *  Elementor generator tag, Shopify meta tags and cdn.shopify.com). */
 
 export type Category = "WEB APP" | "WEBSITE";
 
@@ -15,13 +17,13 @@ export type Project = {
   tag: string;
   tagline: string;
   summary: string;
-  /** The homepage's first screen at desktop width (case study hero). */
-  hero: string;
-  /** The whole homepage, top to bottom, 800px wide (cards). */
+  /** The whole homepage, top to bottom, 800px wide. */
   screenshot: Shot;
   theme: { from: string; to: string; accent: string; glow: string };
   client: { about: string; industry: string; location: string; url: string };
   services: string[];
+  /** The platform the live site runs on, shown as Stack on the case study. */
+  builtWith: string;
   stack: string[];
   challenges: { title: string; body: string }[];
   features: { title: string; body: string }[];
@@ -37,7 +39,6 @@ export const PROJECTS: Project[] = [
     tagline: "Building healthcare careers from entry level to clinical leadership.",
     summary:
       "A learning platform and website for a UK healthcare training academy, with separate journeys for individual learners, employers and trainers, and a learning system behind it that we carried from partly built to launch.",
-    hero: "/portfolio/bwaraat-desktop.webp",
     screenshot: { src: "/portfolio/bwaraat-full.webp", w: 800, h: 2682 },
     theme: { from: "#1f2a12", to: "#4d5d2a", accent: "#e0b84f", glow: "#8a9a4a" },
     client: {
@@ -48,6 +49,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.bwaraatacademy.co.uk",
     },
     services: ["LMS development", "Website", "Feature development", "Bug fixing & QA", "Deployment"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "MongoDB", "Vercel"],
     challenges: [
       {
@@ -84,7 +86,6 @@ export const PROJECTS: Project[] = [
     tagline: "One clear home for a company working across eight industries.",
     summary:
       "A corporate website for an Abuja-based group spanning trade, real estate, healthcare, agriculture, telecoms and consultancy, with a member registration flow for its Home Bridge Cooperative.",
-    hero: "/portfolio/vekat-desktop.webp",
     screenshot: { src: "/portfolio/vekat-full.webp", w: 800, h: 3013 },
     theme: { from: "#0b2a1c", to: "#1d5a3a", accent: "#e3a93a", glow: "#2f7a50" },
     client: {
@@ -95,6 +96,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.vekat.org",
     },
     services: ["Website design", "Web development", "Registration flow", "Launch & handover"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "Tailwind CSS", "Vercel"],
     challenges: [
       {
@@ -131,7 +133,6 @@ export const PROJECTS: Project[] = [
     tagline: "Helping the diaspora and people at home save, invest and build together.",
     summary:
       "A member platform for a diaspora–local development cooperative, making membership, cohorts and contributions simple to follow from anywhere in the world.",
-    hero: "/portfolio/homebridge-desktop.webp",
     screenshot: { src: "/portfolio/homebridge-full-v2.webp", w: 800, h: 4512 },
     theme: { from: "#2a2410", to: "#7a6a2e", accent: "#f3e3b0", glow: "#c9a94a" },
     client: {
@@ -142,6 +143,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.homebridgecooperative.org",
     },
     services: ["Product design", "Web platform", "Mobile-first UX", "Registration flow"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "TypeScript"],
     challenges: [
       {
@@ -178,7 +180,6 @@ export const PROJECTS: Project[] = [
     tagline: "A UK online pharmacy where booking, prescriptions and shopping live together.",
     summary:
       "A healthcare platform for a GPhC-registered UK pharmacy: online consultations, real-time appointment booking, repeat prescriptions and a pharmacy shop with secure payments, moved onto the client's own hosting.",
-    hero: "/portfolio/jrapha-desktop.webp",
     screenshot: { src: "/portfolio/jrapha-full.webp", w: 800, h: 4551 },
     theme: { from: "#0a3a2b", to: "#178a5f", accent: "#7fe3b5", glow: "#22b07a" },
     client: {
@@ -189,6 +190,7 @@ export const PROJECTS: Project[] = [
       url: "https://jraphapharmacy.co.uk",
     },
     services: ["Web platform", "Booking & payments", "Hosting migration", "Ongoing support"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "Tailwind CSS", "Stripe", "Cloudinary", "Vercel"],
     challenges: [
       {
@@ -225,7 +227,6 @@ export const PROJECTS: Project[] = [
     tagline: "A toy shop that helps parents find the right toy for their child's age.",
     summary:
       "An online toy store for families in Lebanon, with shopping by age, educational boxes, bundles and an \"Ask Smarty\" quiz that suggests toys.",
-    hero: "/portfolio/smartyparrot-desktop.webp",
     screenshot: { src: "/portfolio/smartyparrot-full.webp", w: 800, h: 2402 },
     theme: { from: "#0b5f5a", to: "#0f8c83", accent: "#f6784f", glow: "#14b0a4" },
     client: {
@@ -236,7 +237,8 @@ export const PROJECTS: Project[] = [
       url: "https://smartyparrot.com/",
     },
     services: ["Website design", "Online store", "Product catalogue", "Launch"],
-    stack: ["WordPress", "WooCommerce"],
+    builtWith: "WordPress, WooCommerce, Elementor",
+    stack: ["WordPress", "WooCommerce", "Elementor"],
     challenges: [
       {
         title: "Choosing a toy by age",
@@ -267,7 +269,6 @@ export const PROJECTS: Project[] = [
     tagline: "A clear story for agentic AI and contact-center solutions.",
     summary:
       "A company website for Amplify Total Experience, which builds agentic AI and contact-center solutions on AWS (Amazon Connect) and Zoom, with results, a customer case study and partner credentials.",
-    hero: "/portfolio/amplify-desktop.webp",
     screenshot: { src: "/portfolio/amplify-full.webp", w: 800, h: 3554 },
     theme: { from: "#14161c", to: "#2b2f38", accent: "#f7941d", glow: "#5a4a3a" },
     client: {
@@ -278,6 +279,7 @@ export const PROJECTS: Project[] = [
       url: "https://amplifyte.com/",
     },
     services: ["Website design", "Web development", "Content layout", "Launch"],
+    builtWith: "WordPress, Elementor",
     stack: ["WordPress", "Elementor"],
     challenges: [
       {
@@ -309,7 +311,6 @@ export const PROJECTS: Project[] = [
     tagline: "A bohemian fashion label's store, from Venice Beach to your door.",
     summary:
       "An online store for RAGA, a Los Angeles fashion brand with bohemian clothing for women and shirts and jackets for men, with seasonal collections, best sellers and the brand's story.",
-    hero: "/portfolio/raga-desktop.webp",
     screenshot: { src: "/portfolio/raga-full.webp", w: 800, h: 3815 },
     theme: { from: "#2b1a12", to: "#5a3626", accent: "#e9c9a8", glow: "#8a5a3c" },
     client: {
@@ -320,6 +321,7 @@ export const PROJECTS: Project[] = [
       url: "https://shopraga.com/",
     },
     services: ["Store design", "Online store", "Collections and navigation", "Launch"],
+    builtWith: "Shopify",
     stack: ["Shopify"],
     challenges: [
       {
@@ -351,7 +353,6 @@ export const PROJECTS: Project[] = [
     tagline: "Luxury rental homes in Jersey City, shown the way they feel to live in.",
     summary:
       "A leasing website for Le Léo, a collection of luxury rental residences in Journal Square, Jersey City, with studios and one and two bedroom homes, amenities, the neighborhood and an enquiry form.",
-    hero: "/portfolio/leleo-desktop.webp",
     screenshot: { src: "/portfolio/leleo-full.webp", w: 800, h: 4316 },
     theme: { from: "#0b2a5b", to: "#1a3f7a", accent: "#c2502a", glow: "#3a5f9c" },
     client: {
@@ -362,6 +363,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.leleo.com/",
     },
     services: ["Website design", "Web development", "Leasing enquiries", "Launch"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React"],
     challenges: [
       {
@@ -393,7 +395,6 @@ export const PROJECTS: Project[] = [
     tagline: "Financial services for renters, explained for both sides of the lease.",
     summary:
       "The marketing website for Jetty, a financial services company for real estate, presenting its deposit replacement, renters insurance and credit building products to renters and property managers.",
-    hero: "/portfolio/jetty-desktop.webp",
     screenshot: { src: "/portfolio/jetty-full.webp", w: 800, h: 6266 },
     theme: { from: "#1e2340", to: "#2b3157", accent: "#00c9b7", glow: "#3fd6c8" },
     client: {
@@ -404,7 +405,8 @@ export const PROJECTS: Project[] = [
       url: "https://www.jetty.com/",
     },
     services: ["Website design", "Web development", "Launch"],
-    stack: [],
+    builtWith: "Next.js",
+    stack: ["Next.js"],
     challenges: [
       {
         title: "Two audiences on one homepage",
