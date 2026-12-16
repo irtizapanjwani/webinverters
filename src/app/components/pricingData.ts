@@ -13,8 +13,10 @@
  *  Website and ecommerce prices were changed on Dec 16, 2026 at the owner's
  *  request: Startup $199, Professional $349, Corporate $599, Identity $999
  *  (Basic stays $99), Elite Ecommerce $799, Corporate E-commerce $1,499 and
- *  Elite E-commerce $1,999. Their `was` prices are double the new price;
- *  Basic's $189 is unchanged.
+ *  Elite E-commerce $1,999, and the SEO plans to Basic $349, Gold $649 and
+ *  Platinum $999 a month (Platinum adds AEO and GEO and is the SEO tab's
+ *  best seller). Their `was` prices are double the new price; Basic
+ *  Website's $189 is unchanged.
  *
  *  `was` is the struck-through original price beside `price`. Packages with
  *  no price in the source (the mobile app plans) show "Custom Quote" instead.
@@ -419,8 +421,8 @@ const BRANDING_PACKAGES: Package[] = [
 const SEO_PACKAGES: Package[] = [
   {
     name: "Basic SEO Plan",
-    price: 1199,
-    was: 2398,
+    price: 349,
+    was: 698,
     period: "Per month",
     features: [
       "Local Business Listings",
@@ -453,8 +455,8 @@ const SEO_PACKAGES: Package[] = [
   },
   {
     name: "Gold SEO Plan",
-    price: 1599,
-    was: 3198,
+    price: 649,
+    was: 1298,
     period: "Per month",
     features: [
       "Local Business Listings",
@@ -487,13 +489,16 @@ const SEO_PACKAGES: Package[] = [
   },
   {
     name: "Platinum SEO Plan",
-    price: 2200,
-    was: 4400,
+    price: 999,
+    was: 1998,
     period: "Per month",
+    bestSeller: true,
     features: [
       "Local Business Listings",
       "Blog Content Creation",
       "Local SEO Deployment",
+      "AEO (Answer Engine Optimization)",
+      "GEO (Generative Engine Optimization)",
       "70 Selected Keywords Targeting",
       "70 Pages Keyword Targeted",
       "Prior & Business Assessment",
