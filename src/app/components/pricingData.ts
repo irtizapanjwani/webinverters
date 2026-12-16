@@ -368,6 +368,7 @@ const BRANDING_PACKAGES: Package[] = [
     price: 60,
     was: 120,
     features: [
+      "3 Logo Designs",
       "Business Card Design",
       "Letterhead Design",
       "Envelope Design",
@@ -383,6 +384,7 @@ const BRANDING_PACKAGES: Package[] = [
     price: 100,
     was: 200,
     features: [
+      "5 Logo Designs",
       "Business Card Design",
       "Letterhead Design",
       "Envelope Design",
@@ -400,6 +402,7 @@ const BRANDING_PACKAGES: Package[] = [
     price: 200,
     was: 400,
     features: [
+      "Unlimited Logo Designs",
       "Business Card Design",
       "Letterhead Design",
       "Envelope Design",
