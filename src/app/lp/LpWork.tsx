@@ -13,6 +13,10 @@ const ITEMS: Record<string, { shot?: { src: string; w: number; h: number }; site
   "vekat-group": { shot: { src: "/portfolio/vekat-full.webp", w: 800, h: 3013 } },
   "home-bridge-cooperative": { shot: { src: "/portfolio/homebridge-full-v2.webp", w: 800, h: 4512 } },
   "jrapha-care-pharmacy": { shot: { src: "/portfolio/jrapha-full.webp", w: 800, h: 4551 } },
+  "smarty-parrot": { shot: { src: "/portfolio/smartyparrot-full.webp", w: 800, h: 2402 } },
+  "amplify-total-experience": { shot: { src: "/portfolio/amplify-full.webp", w: 800, h: 3554 } },
+  "raga-fashion": { shot: { src: "/portfolio/raga-full.webp", w: 800, h: 3815 } },
+  "le-leo-residences": { shot: { src: "/portfolio/leleo-full.webp", w: 800, h: 4316 } },
   "maren-fashion-store": { site: "/showcase/maren/" },
   "waybill-logistics": { site: "/showcase/waybill/" },
   "tempo-fitness-app": { site: "/showcase/tempo/" },
@@ -122,7 +126,7 @@ export default function LpWork() {
             Websites We&apos;ve <span className="text-accent">Designed &amp; Built</span>
           </h2>
           <p className="mt-4 text-[16.5px] leading-[1.7] text-ink-dim">
-            Recent projects for clients in the US, UK and Nigeria. Each one was designed around the business it serves.
+            Recent projects for clients in the US, UK, Nigeria and Lebanon. Each one was designed around the business it serves.
           </p>
         </div>
 

@@ -239,6 +239,170 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "smarty-parrot",
+    title: "Smarty Parrot",
+    category: "WEBSITE",
+    tag: "E-commerce · Toys",
+    tagline: "A toy shop that helps parents find the right toy for their child's age.",
+    summary:
+      "An online toy store for families in Lebanon, with shopping by age, educational boxes, bundles and an \"Ask Smarty\" quiz that suggests toys.",
+    shots: { desktop: "/portfolio/smartyparrot-desktop.webp" },
+    theme: { from: "#0b5f5a", to: "#0f8c83", accent: "#f6784f", glow: "#14b0a4" },
+    client: {
+      about:
+        "Smarty Parrot is an online toy shop that sells smart and educational toys for curious kids, with delivery across Lebanon.",
+      industry: "Retail / Toys",
+      location: "Lebanon",
+      url: "https://smartyparrot.com/",
+    },
+    services: ["Website design", "Online store", "Product catalogue", "Launch"],
+    stack: ["WordPress", "WooCommerce"],
+    challenges: [
+      {
+        title: "Choosing a toy by age",
+        body: "Parents shop with a child's age in mind, so the store lets them browse by age from the main menu and the homepage.",
+      },
+      {
+        title: "Help for undecided shoppers",
+        body: "The \"Ask Smarty\" toy finder asks a few questions and points parents to toys that fit.",
+      },
+      {
+        title: "Gifts and bundles",
+        body: "Educational boxes and bundles sit next to single toys, so a complete gift is a few clicks away.",
+      },
+    ],
+    features: [
+      { title: "Shop by age", body: "Collections grouped by the child's age." },
+      { title: "Ask Smarty", body: "A short quiz that suggests toys." },
+      { title: "New arrivals and best sellers", body: "Homepage rows that keep the range fresh." },
+      { title: "Delivery across Lebanon", body: "Shown in the top bar on every page." },
+    ],
+    delivered: ["Online toy store", "Toy finder quiz", "Age-based collections", "Live on smartyparrot.com"],
+  },
+  {
+    slug: "amplify-total-experience",
+    title: "Amplify Total Experience",
+    category: "WEBSITE",
+    tag: "B2B · AI & Contact Centers",
+    tagline: "A clear story for agentic AI and contact-center solutions.",
+    summary:
+      "A company website for Amplify Total Experience, which builds agentic AI and contact-center solutions on AWS (Amazon Connect) and Zoom, with results, a customer case study and partner credentials.",
+    shots: { desktop: "/portfolio/amplify-desktop.webp" },
+    theme: { from: "#14161c", to: "#2b2f38", accent: "#f7941d", glow: "#5a4a3a" },
+    client: {
+      about:
+        "Amplify Total Experience builds agentic AI and contact-center solutions for businesses on AWS and Zoom.",
+      industry: "Technology / Customer Experience",
+      location: "United States",
+      url: "https://amplifyte.com/",
+    },
+    services: ["Website design", "Web development", "Content layout", "Launch"],
+    stack: ["WordPress", "Elementor"],
+    challenges: [
+      {
+        title: "Explaining a technical offer",
+        body: "Agentic AI and contact-center platforms are hard to picture, so the homepage opens with a customer and AI agent conversation that shows the result.",
+      },
+      {
+        title: "Proof for buyers",
+        body: "Results figures and a customer case study sit high on the page, where decision makers look first.",
+      },
+      {
+        title: "Credibility with partners",
+        body: "AWS and Zoom partner badges and business certifications are shown together in one section.",
+      },
+    ],
+    features: [
+      { title: "Hero conversation", body: "A short customer and AI agent exchange that shows the product." },
+      { title: "Results", body: "Headline figures from client work." },
+      { title: "Case study", body: "A customer story with the outcome." },
+      { title: "Partners and certifications", body: "AWS, Zoom, WBENC and SBA WOSB." },
+    ],
+    delivered: ["Company website", "Solutions pages", "Case study section", "Live on amplifyte.com"],
+  },
+  {
+    slug: "raga-fashion",
+    title: "RAGA",
+    category: "WEBSITE",
+    tag: "E-commerce · Fashion",
+    tagline: "A bohemian fashion label's store, from Venice Beach to your door.",
+    summary:
+      "An online store for RAGA, a Los Angeles fashion brand with bohemian clothing for women and shirts and jackets for men, with seasonal collections, best sellers and the brand's story.",
+    shots: { desktop: "/portfolio/raga-desktop.webp" },
+    theme: { from: "#2b1a12", to: "#5a3626", accent: "#e9c9a8", glow: "#8a5a3c" },
+    client: {
+      about:
+        "RAGA is a fashion brand on Venice Blvd in Los Angeles, \"Born in India. Raised in Venice Beach.\", with a story going back to 1976.",
+      industry: "Retail / Fashion",
+      location: "Los Angeles, USA",
+      url: "https://shopraga.com/",
+    },
+    services: ["Store design", "Online store", "Collections and navigation", "Launch"],
+    stack: ["Shopify"],
+    challenges: [
+      {
+        title: "A brand with a story",
+        body: "RAGA's roots matter to its customers, so the homepage gives the brand story its own section next to the products.",
+      },
+      {
+        title: "Two audiences in one store",
+        body: "Women's and men's ranges each have a clear entry point from the menu and the homepage.",
+      },
+      {
+        title: "Keeping the season in front",
+        body: "The newest collection leads the homepage, with best sellers and signature styles right after.",
+      },
+    ],
+    features: [
+      { title: "Seasonal hero", body: "The current collection, front and centre." },
+      { title: "Best sellers and signature styles", body: "Product rows that lead to the most popular pieces." },
+      { title: "The RAGA story", body: "The brand's history, told on the homepage." },
+      { title: "As Seen In", body: "Press logos that build trust." },
+    ],
+    delivered: ["Online fashion store", "Women's and men's collections", "Brand story section", "Live on shopraga.com"],
+  },
+  {
+    slug: "le-leo-residences",
+    title: "Le Léo",
+    category: "WEBSITE",
+    tag: "Real Estate · Luxury Rentals",
+    tagline: "Luxury rental homes in Jersey City, shown the way they feel to live in.",
+    summary:
+      "A leasing website for Le Léo, a collection of luxury rental residences in Journal Square, Jersey City, with studios and one and two bedroom homes, amenities, the neighborhood and an enquiry form.",
+    shots: { desktop: "/portfolio/leleo-desktop.webp" },
+    theme: { from: "#0b2a5b", to: "#1a3f7a", accent: "#c2502a", glow: "#3a5f9c" },
+    client: {
+      about:
+        "Le Léo is a collection of luxury rental residences in Journal Square, Jersey City, managed by Ironstate.",
+      industry: "Real Estate / Residential Leasing",
+      location: "Jersey City, NJ, USA",
+      url: "https://www.leleo.com/",
+    },
+    services: ["Website design", "Web development", "Leasing enquiries", "Launch"],
+    stack: ["Next.js", "React"],
+    challenges: [
+      {
+        title: "Selling a feeling, not a floor plan",
+        body: "Large interior photography and calm typography let renters picture themselves living there before they look at prices.",
+      },
+      {
+        title: "From browsing to a viewing",
+        body: "Availability, Contact and Apply Now stay in the header on every screen, and the page ends with an enquiry form for the leasing team.",
+      },
+      {
+        title: "The neighborhood as a reason to move",
+        body: "A section on Journal Square, moments from the PATH train, shows what living there is like outside the building.",
+      },
+    ],
+    features: [
+      { title: "Residences", body: "Studio, one and two bedroom homes." },
+      { title: "Amenities", body: "Indoor and outdoor spaces for work, rest and fun." },
+      { title: "Neighborhood", body: "Dining, shopping and nightlife in Journal Square." },
+      { title: "Say Hello form", body: "Enquiries go straight to the leasing team." },
+    ],
+    delivered: ["Leasing website", "Availability and residences pages", "Enquiry form", "Live on leleo.com"],
+  },
+  {
     slug: "maren-fashion-store",
     title: "Maren",
     category: "WEBSITE",
