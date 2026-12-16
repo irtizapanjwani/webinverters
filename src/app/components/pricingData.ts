@@ -10,6 +10,11 @@
  *  Five obvious typos in the .txt were corrected: Gurantee, Sign age,
  *  Stationary, "repor" and "enture" (Venture).
  *
+ *  Website package prices were changed on Dec 16, 2026 at the owner's request
+ *  (Startup $199, Professional $349, Corporate $599, Identity $999; Basic
+ *  stays $99). Their `was` prices are double the new price; Basic's $189 is
+ *  unchanged.
+ *
  *  `was` is the struck-through original price beside `price`. Packages with
  *  no price in the source (the mobile app plans) show "Custom Quote" instead.
  *  `period` replaces the word "Only" for recurring plans ("Per month"). */
@@ -58,8 +63,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Startup Website Package",
-    price: 299,
-    was: 598,
+    price: 199,
+    was: 398,
     features: [
       "5 Page Website Design",
       "Custom Layout",
@@ -78,8 +83,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Professional Website Package",
-    price: 499,
-    was: 998,
+    price: 349,
+    was: 698,
     bestSeller: true,
     features: [
       "5 to 10 Unique Pages Website Design",
@@ -101,8 +106,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Corporate Website Package",
-    price: 699,
-    was: 1398,
+    price: 599,
+    was: 1198,
     features: [
       "15 to 20 Unique Pages Website Design",
       "CMS Integration **(WordPress)**",
@@ -126,8 +131,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Identity Website Package",
-    price: 1399,
-    was: 2798,
+    price: 999,
+    was: 1998,
     features: [
       "Unlimited Web Pages",
       "Custom Made, Interactive, Dynamic & High End Design",
