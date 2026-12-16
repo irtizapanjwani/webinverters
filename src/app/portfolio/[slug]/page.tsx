@@ -68,9 +68,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             <span aria-hidden="true">←</span> All projects
           </Link>
 
-          {/* Hero visual */}
-          <div className="mx-auto aspect-[4/3] w-full max-w-[1100px] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(11,17,32,0.45)]">
-            <ProjectThumb project={project} />
+          {/* Hero visual: the live homepage's first screen at desktop width */}
+          <div className="mx-auto w-full max-w-[1100px] overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_40px_80px_-40px_rgba(11,17,32,0.45)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.hero}
+              alt={`${project.title} homepage`}
+              decoding="async"
+              className="block h-auto w-full"
+            />
           </div>
 
           {/* Overview + meta */}

@@ -4,12 +4,9 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-m
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import SitePreview from "../lp/SitePreview";
 import { CATEGORIES, PROJECTS } from "../portfolio/portfolioData";
-import { PREVIEWS } from "../portfolio/previews";
-import ProjectThumb from "./ProjectThumb";
 
-/* Featured Work shows the same projects, covers and filters as the
+/* Featured Work shows the same projects, screenshots and filters as the
  * Portfolio page, so a visitor who clicks through finds what they just saw. */
 type Category = (typeof CATEGORIES)[number];
 
@@ -23,8 +20,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  *  below don't stack up. The landing page keeps the full spacing. */
 export default function FeaturedWork({ compact = false }: { compact?: boolean } = {}) {
   const [hovered, setHovered] = useState<number | null>(null);
-  /** Concept projects whose live site has been loaded by a first hover. */
-  const [warm, setWarm] = useState<Set<string>>(() => new Set());
   const [activeCategory, setActiveCategory] = useState<Category>("ALL");
   const [hoveredCategory, setHoveredCategory] = useState<Category | null>(null);
   const reduce = useReducedMotion();
@@ -125,7 +120,6 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
               const globalIndex = PROJECTS.indexOf(project);
               const isHovered = hovered === globalIndex;
               const isAnyHovered = hovered !== null;
-              const preview = PREVIEWS[project.slug];
               return (
                 <motion.article
                   key={project.slug}
@@ -139,57 +133,28 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                       : { duration: 0.4, ease: EASE, layout: { duration: 0.4, ease: EASE } }
                   }
                   className="group block"
-                  onMouseEnter={() => {
-                    setHovered(globalIndex);
-                    // A live concept site is only loaded once someone points at it.
-                    if (preview?.site && !warm.has(project.slug)) setWarm(new Set(warm).add(project.slug));
-                  }}
+                  onMouseEnter={() => setHovered(globalIndex)}
                   onMouseLeave={() => setHovered(null)}
                 >
                   <Link href={`/portfolio/${project.slug}/`} className="block">
                     <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-[16px] bg-bg-alt">
+                      {/* The real homepage, pinned to the top so the card
+                          shows the hero. On hover it glides down to the footer
+                          and eases back when the pointer leaves. */}
                       <div
-                        className={`absolute inset-0 transition-all duration-400 ease-[cubic-bezier(.2,.7,.3,1)] ${
-                          isAnyHovered && !isHovered
-                            ? "brightness-[0.65] saturate-[0.4]"
-                            : isHovered && !preview
-                              ? "scale-[1.04]"
-                              : "scale-100"
+                        className={`absolute inset-0 transition-[filter] duration-400 ease-[cubic-bezier(.2,.7,.3,1)] [container-type:size] ${
+                          isAnyHovered && !isHovered ? "brightness-[0.65] saturate-[0.4]" : ""
                         }`}
                       >
-                        {project.cover ? (
-                          <Image
-                            src={project.cover}
-                            alt={project.coverAlt ?? project.title}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                          />
-                        ) : (
-                          <ProjectThumb project={project} />
-                        )}
+                        <Image
+                          src={project.screenshot.src}
+                          alt={`${project.title} homepage`}
+                          width={project.screenshot.w}
+                          height={project.screenshot.h}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
+                        />
                       </div>
-                      {/* Hover: the full homepage, scrolling top to bottom. A
-                          screenshot glides down and eases back when the pointer
-                          leaves; a concept site plays live in a scaled frame. */}
-                      {preview?.shot && (
-                        <div className="absolute inset-0 opacity-0 transition-opacity duration-300 [container-type:size] group-hover:opacity-100">
-                          <Image
-                            src={preview.shot.src}
-                            alt=""
-                            aria-hidden="true"
-                            width={preview.shot.w}
-                            height={preview.shot.h}
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                            className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
-                          />
-                        </div>
-                      )}
-                      {preview?.site && warm.has(project.slug) && (
-                        <div className={`absolute inset-0 transition-opacity duration-300 ${isHovered ? "opacity-100" : "opacity-0"}`}>
-                          <SitePreview src={preview.site} title={`${project.title} website`} active={isHovered} aspect={4 / 3} />
-                        </div>
-                      )}
                     </div>
                     <div className="px-0.5">
                       <h3 className="mb-0.5 font-display text-[17px] font-bold tracking-[-0.01em]">
