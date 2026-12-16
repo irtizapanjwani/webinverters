@@ -1,18 +1,19 @@
-/** Portfolio projects. Client work with a live site first, then projects
- *  marked `concept: true`, which have no live site to link to. Every project
- *  is shown the same way on the site. Covers are posters rendered from
- *  design/portfolio-covers; ProjectThumb draws a fallback when there is none. */
+/** Portfolio projects: client work with a live site. Each project has a
+ *  real screenshot of its whole homepage in /public/portfolio, taken in a
+ *  browser with nothing drawn on top, 800px wide, and `cover`, the same
+ *  screenshot cut at the bottom of the site's hero section. Cards show the
+ *  cover and scroll through the whole page on hover; the case study page
+ *  scrolls through it on its own. `builtWith` is what the live site serves (checked from its
+ *  pages: /_next/ assets and Next.js meta tags, wp-content paths and the
+ *  Elementor generator tag, Shopify meta tags and cdn.shopify.com). */
 
-export type Category = "WEB APP" | "WEBSITE" | "MOBILE APP";
+export type Category = "WEB APP" | "WEBSITE";
 
-export type MockKind =
-  | "lms"
-  | "corporate"
-  | "coop"
-  | "pharmacy"
-  | "booking"
-  | "fintech"
-  | "restaurant";
+export type Shot = { src: string; w: number; h: number };
+
+/** The hero section alone. `x` is where to anchor it (object-position, %)
+ *  when a card is narrower than the hero, so the headline stays in view. */
+export type Cover = Shot & { x?: number };
 
 export type Project = {
   slug: string;
@@ -21,20 +22,15 @@ export type Project = {
   tag: string;
   tagline: string;
   summary: string;
-  concept?: boolean;
-  /** Drawn fallback thumbnail, used only when there is no `cover`. */
-  mock?: MockKind;
-  /** Real screenshots in /public/portfolio. When set, the thumbnail shows them
-   *  in device frames instead of the drawn mock-up. */
-  shots?: { desktop: string; mobile?: string };
-  /** Finished scene image (laptop + phone with the real screenshots), used as
-   *  the whole thumbnail when present. */
-  cover?: string;
-  /** Describes what the cover image shows, for screen readers. */
-  coverAlt?: string;
+  /** The whole homepage, top to bottom, 800px wide. */
+  screenshot: Shot;
+  /** The hero section only, cut from `screenshot` (card covers). */
+  cover: Cover;
   theme: { from: string; to: string; accent: string; glow: string };
-  client: { about: string; industry: string; location: string; url?: string };
+  client: { about: string; industry: string; location: string; url: string };
   services: string[];
+  /** The platform the live site runs on, shown as Stack on the case study. */
+  builtWith: string;
   stack: string[];
   challenges: { title: string; body: string }[];
   features: { title: string; body: string }[];
@@ -50,10 +46,8 @@ export const PROJECTS: Project[] = [
     tagline: "Building healthcare careers from entry level to clinical leadership.",
     summary:
       "A learning platform and website for a UK healthcare training academy, with separate journeys for individual learners, employers and trainers, and a learning system behind it that we carried from partly built to launch.",
-    shots: { desktop: "/portfolio/bwaraat-desktop.webp", mobile: "/portfolio/bwaraat-mobile.webp" },
-    cover: "/portfolio/bwaraat-cover.webp",
-    coverAlt: "Bwaraat Academy poster: the healthcare training site rebuilt as a class photo, a career ladder panel and three learner journey cards, with the mobile homepage on a phone, on a cream background",
-    mock: "lms",
+    screenshot: { src: "/portfolio/bwaraat-full.webp", w: 800, h: 2682 },
+    cover: { src: "/portfolio/bwaraat-cover.webp", w: 800, h: 557 },
     theme: { from: "#1f2a12", to: "#4d5d2a", accent: "#e0b84f", glow: "#8a9a4a" },
     client: {
       about:
@@ -63,6 +57,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.bwaraatacademy.co.uk",
     },
     services: ["LMS development", "Website", "Feature development", "Bug fixing & QA", "Deployment"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "MongoDB", "Vercel"],
     challenges: [
       {
@@ -99,10 +94,8 @@ export const PROJECTS: Project[] = [
     tagline: "One clear home for a company working across eight industries.",
     summary:
       "A corporate website for an Abuja-based group spanning trade, real estate, healthcare, agriculture, telecoms and consultancy, with a member registration flow for its Home Bridge Cooperative.",
-    shots: { desktop: "/portfolio/vekat-desktop.webp", mobile: "/portfolio/vekat-mobile.webp" },
-    cover: "/portfolio/vekat-cover.webp",
-    coverAlt: "VEKAT Group poster: the corporate site rebuilt as a \"What we do\" panel and registration stats, with the mobile homepage on a phone, on a gold background",
-    mock: "corporate",
+    screenshot: { src: "/portfolio/vekat-full.webp", w: 800, h: 3013 },
+    cover: { src: "/portfolio/vekat-cover.webp", w: 800, h: 500 },
     theme: { from: "#0b2a1c", to: "#1d5a3a", accent: "#e3a93a", glow: "#2f7a50" },
     client: {
       about:
@@ -112,6 +105,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.vekat.org",
     },
     services: ["Website design", "Web development", "Registration flow", "Launch & handover"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "Tailwind CSS", "Vercel"],
     challenges: [
       {
@@ -148,10 +142,8 @@ export const PROJECTS: Project[] = [
     tagline: "Helping the diaspora and people at home save, invest and build together.",
     summary:
       "A member platform for a diaspora–local development cooperative, making membership, cohorts and contributions simple to follow from anywhere in the world.",
-    shots: { desktop: "/portfolio/homebridge-desktop.webp", mobile: "/portfolio/homebridge-mobile.webp" },
-    cover: "/portfolio/homebridge-cover.webp",
-    coverAlt: "Home Bridge poster: the cooperative site rebuilt as a three-step joining card with fees, with the mobile homepage on a phone, on a deep green background",
-    mock: "coop",
+    screenshot: { src: "/portfolio/homebridge-full-v2.webp", w: 800, h: 4512 },
+    cover: { src: "/portfolio/homebridge-cover.webp", w: 800, h: 621 },
     theme: { from: "#2a2410", to: "#7a6a2e", accent: "#f3e3b0", glow: "#c9a94a" },
     client: {
       about:
@@ -161,6 +153,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.homebridgecooperative.org",
     },
     services: ["Product design", "Web platform", "Mobile-first UX", "Registration flow"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "TypeScript"],
     challenges: [
       {
@@ -197,10 +190,8 @@ export const PROJECTS: Project[] = [
     tagline: "A UK online pharmacy where booking, prescriptions and shopping live together.",
     summary:
       "A healthcare platform for a GPhC-registered UK pharmacy: online consultations, real-time appointment booking, repeat prescriptions and a pharmacy shop with secure payments, moved onto the client's own hosting.",
-    shots: { desktop: "/portfolio/jrapha-desktop.webp" },
-    cover: "/portfolio/jrapha-cover.webp",
-    coverAlt: "Jrapha Care poster: the pharmacy site rebuilt as a booking card and pharmacist photo, with the mobile homepage on a phone, on a pharmacy-green background",
-    mock: "pharmacy",
+    screenshot: { src: "/portfolio/jrapha-full.webp", w: 800, h: 4551 },
+    cover: { src: "/portfolio/jrapha-cover.webp", w: 800, h: 509 },
     theme: { from: "#0a3a2b", to: "#178a5f", accent: "#7fe3b5", glow: "#22b07a" },
     client: {
       about:
@@ -210,6 +201,7 @@ export const PROJECTS: Project[] = [
       url: "https://jraphapharmacy.co.uk",
     },
     services: ["Web platform", "Booking & payments", "Hosting migration", "Ongoing support"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React", "Tailwind CSS", "Stripe", "Cloudinary", "Vercel"],
     challenges: [
       {
@@ -246,7 +238,8 @@ export const PROJECTS: Project[] = [
     tagline: "A toy shop that helps parents find the right toy for their child's age.",
     summary:
       "An online toy store for families in Lebanon, with shopping by age, educational boxes, bundles and an \"Ask Smarty\" quiz that suggests toys.",
-    shots: { desktop: "/portfolio/smartyparrot-desktop.webp" },
+    screenshot: { src: "/portfolio/smartyparrot-full.webp", w: 800, h: 2402 },
+    cover: { src: "/portfolio/smartyparrot-cover.webp", w: 800, h: 488, x: 10 },
     theme: { from: "#0b5f5a", to: "#0f8c83", accent: "#f6784f", glow: "#14b0a4" },
     client: {
       about:
@@ -256,7 +249,8 @@ export const PROJECTS: Project[] = [
       url: "https://smartyparrot.com/",
     },
     services: ["Website design", "Online store", "Product catalogue", "Launch"],
-    stack: ["WordPress", "WooCommerce"],
+    builtWith: "WordPress, WooCommerce, Elementor",
+    stack: ["WordPress", "WooCommerce", "Elementor"],
     challenges: [
       {
         title: "Choosing a toy by age",
@@ -287,7 +281,8 @@ export const PROJECTS: Project[] = [
     tagline: "A clear story for agentic AI and contact-center solutions.",
     summary:
       "A company website for Amplify Total Experience, which builds agentic AI and contact-center solutions on AWS (Amazon Connect) and Zoom, with results, a customer case study and partner credentials.",
-    shots: { desktop: "/portfolio/amplify-desktop.webp" },
+    screenshot: { src: "/portfolio/amplify-full.webp", w: 800, h: 3554 },
+    cover: { src: "/portfolio/amplify-cover.webp", w: 800, h: 450, x: 15 },
     theme: { from: "#14161c", to: "#2b2f38", accent: "#f7941d", glow: "#5a4a3a" },
     client: {
       about:
@@ -297,6 +292,7 @@ export const PROJECTS: Project[] = [
       url: "https://amplifyte.com/",
     },
     services: ["Website design", "Web development", "Content layout", "Launch"],
+    builtWith: "WordPress, Elementor",
     stack: ["WordPress", "Elementor"],
     challenges: [
       {
@@ -328,7 +324,8 @@ export const PROJECTS: Project[] = [
     tagline: "A bohemian fashion label's store, from Venice Beach to your door.",
     summary:
       "An online store for RAGA, a Los Angeles fashion brand with bohemian clothing for women and shirts and jackets for men, with seasonal collections, best sellers and the brand's story.",
-    shots: { desktop: "/portfolio/raga-desktop.webp" },
+    screenshot: { src: "/portfolio/raga-full.webp", w: 800, h: 3815 },
+    cover: { src: "/portfolio/raga-cover.webp", w: 800, h: 520 },
     theme: { from: "#2b1a12", to: "#5a3626", accent: "#e9c9a8", glow: "#8a5a3c" },
     client: {
       about:
@@ -338,6 +335,7 @@ export const PROJECTS: Project[] = [
       url: "https://shopraga.com/",
     },
     services: ["Store design", "Online store", "Collections and navigation", "Launch"],
+    builtWith: "Shopify",
     stack: ["Shopify"],
     challenges: [
       {
@@ -369,7 +367,8 @@ export const PROJECTS: Project[] = [
     tagline: "Luxury rental homes in Jersey City, shown the way they feel to live in.",
     summary:
       "A leasing website for Le Léo, a collection of luxury rental residences in Journal Square, Jersey City, with studios and one and two bedroom homes, amenities, the neighborhood and an enquiry form.",
-    shots: { desktop: "/portfolio/leleo-desktop.webp" },
+    screenshot: { src: "/portfolio/leleo-full.webp", w: 800, h: 4316 },
+    cover: { src: "/portfolio/leleo-cover.webp", w: 800, h: 557 },
     theme: { from: "#0b2a5b", to: "#1a3f7a", accent: "#c2502a", glow: "#3a5f9c" },
     client: {
       about:
@@ -379,6 +378,7 @@ export const PROJECTS: Project[] = [
       url: "https://www.leleo.com/",
     },
     services: ["Website design", "Web development", "Leasing enquiries", "Launch"],
+    builtWith: "Next.js",
     stack: ["Next.js", "React"],
     challenges: [
       {
@@ -403,209 +403,51 @@ export const PROJECTS: Project[] = [
     delivered: ["Leasing website", "Availability and residences pages", "Enquiry form", "Live on leleo.com"],
   },
   {
-    slug: "maren-fashion-store",
-    title: "Maren",
+    slug: "jetty",
+    title: "Jetty",
     category: "WEBSITE",
-    tag: "Fashion · E-Commerce",
-    tagline: "An online store that sells the collection, not just shows it.",
+    tag: "Fintech · Renting",
+    tagline: "Financial services for renters, explained for both sides of the lease.",
     summary:
-      "An online store for a small clothing label: editorial collection pages, fast filtering by size and colour, and a product page and checkout built for the phone, where most fashion orders are placed.",
-    concept: true,
-    cover: "/portfolio/maren-cover.webp",
-    coverAlt: "Maren poster: a fashion store collection page in a browser and a coat product page on a phone, on a bone-white background",
-    theme: { from: "#141311", to: "#3a352d", accent: "#e8e3da", glow: "#b88a5e" },
+      "The marketing website for Jetty, a financial services company for real estate, presenting its deposit replacement, renters insurance and credit building products to renters and property managers.",
+    screenshot: { src: "/portfolio/jetty-full.webp", w: 800, h: 6266 },
+    cover: { src: "/portfolio/jetty-cover.webp", w: 800, h: 783 },
+    theme: { from: "#1e2340", to: "#2b3157", accent: "#00c9b7", glow: "#3fd6c8" },
     client: {
       about:
-        "An independent clothing label that had outgrown selling through Instagram DMs and needed a store with the feel of its lookbook.",
-      industry: "Fashion & Retail",
-      location: "United States",
+        "Jetty is a financial services company for real estate. Its products aim to make renting more affordable for renters and more profitable for property managers, and it says it is available in two million rental units across the country.",
+      industry: "Fintech / Real Estate",
+      location: "USA",
+      url: "https://www.jetty.com/",
     },
-    services: ["Brand direction", "E-commerce design", "Store development"],
-    stack: ["Next.js", "Shopify Storefront API", "Tailwind CSS", "Stripe"],
+    services: ["Website design", "Web development", "Launch"],
+    builtWith: "Next.js",
+    stack: ["Next.js"],
     challenges: [
-      { title: "Clothes sell on feel", body: "Product pages are built around large photography, fabric details and honest fit notes." },
-      { title: "Sizes run out", body: "Sold-out sizes stay visible but crossed out, so shoppers know to check back instead of leaving." },
-      { title: "Most orders start on a phone", body: "Filtering, the size picker and checkout are designed for one thumb first." },
+      {
+        title: "Two audiences on one homepage",
+        body: "Renters and property managers want different things, so the page splits early into For Renters and For Properties and every product offers a path for each.",
+      },
+      {
+        title: "Making financial products friendly",
+        body: "Bright 3D illustrations of homes and everyday objects turn deposits, insurance and credit into something renters can picture.",
+      },
+      {
+        title: "Earning trust",
+        body: "A partners section shows the property management companies that use Jetty, next to a note that its products are backed by established financial institutions.",
+      },
     ],
     features: [
-      { title: "Editorial collections", body: "Seasonal edits that mix product grids with lookbook stories." },
-      { title: "Size and colour filters", body: "Narrow a collection to what is actually in stock in your size." },
-      { title: "Product page", body: "Fabric, fit and care details next to the size picker and add-to-bag." },
-      { title: "Fast checkout", body: "Guest checkout with cards and wallets, in as few steps as possible." },
+      { title: "Jetty Deposit", body: "A low monthly or one-time payment in place of a cash security deposit." },
+      { title: "Jetty Protect", body: "Renters insurance designed for real estate." },
+      { title: "Jetty Credit", body: "Builds credit history from rent payments." },
+      { title: "Partners section", body: "Logos of the property companies in the Jetty network." },
     ],
-    delivered: ["Brand direction", "Store design", "Checkout & payments"],
-  },
-  {
-    slug: "waybill-logistics",
-    title: "Waybill",
-    category: "WEB APP",
-    tag: "Logistics · SaaS",
-    tagline: "Every van, every parcel, one live map.",
-    summary:
-      "An operations dashboard for a regional delivery company: a live map of the fleet, shipment progress stop by stop, and late deliveries flagged before the customer calls to ask.",
-    concept: true,
-    cover: "/portfolio/waybill-cover.webp",
-    coverAlt: "Waybill poster: a logistics dashboard with a shipment list and a live route map in a browser, on a dark asphalt background with an orange hazard stripe",
-    theme: { from: "#16181b", to: "#2a2d31", accent: "#ff8a47", glow: "#ff6a1a" },
-    client: {
-      about:
-        "A regional delivery operator that tracked its fleet across group texts, phone calls and a spreadsheet, and wanted one screen that shows what is happening right now.",
-      industry: "Logistics & Delivery",
-      location: "United States",
-    },
-    services: ["Product design", "Web app development", "Map integration"],
-    stack: ["Next.js", "Node.js", "PostgreSQL", "Mapbox"],
-    challenges: [
-      { title: "The picture changes every minute", body: "Vehicle positions and stop progress update live, without anyone refreshing the page." },
-      { title: "Problems hide in long lists", body: "Late shipments rise to the top and are marked in red, so dispatchers act on them first." },
-      { title: "Drivers are not office staff", body: "The driver side is a simple phone view: next stop, address, and a button to mark it done." },
-    ],
-    features: [
-      { title: "Live fleet map", body: "Every vehicle and its route on one map, with the next stop and ETA." },
-      { title: "Shipment tracking", body: "Progress for each shipment, stop by stop, from depot to door." },
-      { title: "Exception alerts", body: "Late or failed deliveries are flagged the moment they slip." },
-      { title: "Daily totals", body: "In transit, delivered and running late, at a glance." },
-    ],
-    delivered: ["Product strategy", "Dashboard UI design", "Front-end build"],
-  },
-  {
-    slug: "tempo-fitness-app",
-    title: "Tempo",
-    category: "MOBILE APP",
-    tag: "Fitness · Booking",
-    tagline: "Book the class, follow the session, see the progress.",
-    summary:
-      "A gym app that does three jobs well: booking a spot in a class, guiding members through the workout live, and showing their week of training without a wall of charts.",
-    concept: true,
-    cover: "/portfolio/tempo-cover.webp",
-    coverAlt: "Tempo poster: two phone screens showing today's gym classes and a live squat set timer, on a red background",
-    theme: { from: "#140b0a", to: "#5a1510", accent: "#ff7a6b", glow: "#e1382b" },
-    client: {
-      about:
-        "A boutique gym whose classes fill up through a messy mix of phone calls and group chats, and whose members want to see their progress.",
-      industry: "Health & Fitness",
-      location: "United States",
-    },
-    services: ["Product design", "iOS & Android app", "Booking system"],
-    stack: ["React Native", "Node.js", "PostgreSQL", "Stripe"],
-    challenges: [
-      { title: "Popular classes fill in minutes", body: "Live spot counts and a waitlist mean members never turn up to a full class." },
-      { title: "Phones in sweaty hands", body: "The live workout screen uses huge type and big targets, readable from a squat rack." },
-      { title: "Progress, not pressure", body: "The weekly view celebrates what was done instead of shaming what was missed." },
-    ],
-    features: [
-      { title: "Class timetable", body: "The week's classes with coach, room and spots left." },
-      { title: "One-tap booking", body: "Book or join the waitlist, with reminders before the class." },
-      { title: "Live session", body: "The current exercise, set and rest timer, with what comes next." },
-      { title: "Weekly summary", body: "Sessions, hours and personal bests, in one glance." },
-    ],
-    delivered: ["Product strategy", "Mobile UI design", "Booking & payments flow"],
-  },
-  {
-    slug: "courtside-booking",
-    title: "Courtside",
-    category: "MOBILE APP",
-    tag: "Sports · Booking",
-    tagline: "Book a pickleball or padel court in under a minute.",
-    summary:
-      "A booking app for sports courts: live availability, instant booking and text reminders, designed for busy city players who hate phone calls.",
-    concept: true,
-    cover: "/portfolio/courtside-cover.webp",
-    coverAlt: "Courtside poster: two phone screens showing a court time picker and a pickleball club page, on a court-green background",
-    mock: "booking",
-    theme: { from: "#0f1512", to: "#1f5e47", accent: "#d8f24a", glow: "#1f5e47" },
-    client: {
-      about:
-        "A court club that wanted to fill empty slots and let players stop calling around to find a free court.",
-      industry: "Sports & Recreation",
-      location: "United States",
-    },
-    services: ["Product design", "Mobile app", "Booking engine"],
-    stack: ["React Native", "Node.js", "PostgreSQL", "Twilio SMS"],
-    challenges: [
-      { title: "Availability changes by the minute", body: "Slots must update live so two players can never book the same court." },
-      { title: "Booking with one thumb", body: "The whole flow is designed to be finished on a phone in a few taps." },
-      { title: "No-shows cost owners money", body: "Automatic reminders and simple cancellation keep courts full." },
-    ],
-    features: [
-      { title: "Live slot grid", body: "See every free slot across nearby courts at once." },
-      { title: "Instant confirmation", body: "Book, pay and get a confirmation without a call." },
-      { title: "Text reminders", body: "An SMS before every game, so nobody forgets." },
-      { title: "Owner dashboard", body: "Court owners see bookings and empty slots for the week." },
-    ],
-    delivered: ["Product strategy", "Mobile UI design", "Booking & payments flow"],
-  },
-  {
-    slug: "ledgerly-finance",
-    title: "Ledgerly",
-    category: "WEB APP",
-    tag: "Fintech · SaaS",
-    tagline: "Cash flow for small businesses, finally easy to read.",
-    summary:
-      "A finance dashboard that turns invoices, expenses and bank feeds into one clear picture of where a small business's money is going.",
-    concept: true,
-    cover: "/portfolio/ledgerly-cover.webp",
-    coverAlt: "Ledgerly poster: a finance dashboard with cash flow chart and invoice list in a browser, on a cream ledger-paper background",
-    mock: "fintech",
-    theme: { from: "#17140f", to: "#3a2f24", accent: "#ff8a6e", glow: "#d9442a" },
-    client: {
-      about:
-        "A small-business finance tool for owners who run their business from spreadsheets and want a calm, visual view of their finances.",
-      industry: "Finance",
-      location: "United States",
-    },
-    services: ["UX research", "Dashboard design", "Web app"],
-    stack: ["Next.js", "TypeScript", "Supabase", "Recharts"],
-    challenges: [
-      { title: "Numbers without the stress", body: "Owners want answers, not accounting terms, so every chart leads with a plain-language summary." },
-      { title: "Many data sources", body: "Invoices, expenses and bank feeds are combined into one timeline." },
-      { title: "Decisions, not reports", body: "The dashboard highlights what needs attention this week." },
-    ],
-    features: [
-      { title: "Cash flow view", body: "Money in and out over time, at a glance." },
-      { title: "Invoice tracking", body: "See what is paid, due and overdue." },
-      { title: "Spending categories", body: "Automatic grouping of expenses." },
-      { title: "Weekly digest", body: "A short email summary every Monday." },
-    ],
-    delivered: ["Product strategy", "Dashboard UI design", "Front-end build"],
-  },
-  {
-    slug: "saffron-table",
-    title: "Saffron Table",
-    category: "WEBSITE",
-    tag: "Restaurant · Ordering",
-    tagline: "A restaurant website that takes orders, not just compliments.",
-    summary:
-      "A website and ordering flow for a modern restaurant: an appetising menu, table reservations and direct online ordering without marketplace fees.",
-    concept: true,
-    cover: "/portfolio/saffron-cover.webp",
-    coverAlt: "Saffron Table poster: a restaurant menu and a grilled ribeye plate with a pickup order card, on a saffron-yellow background",
-    mock: "restaurant",
-    theme: { from: "#3a0d09", to: "#7a2a12", accent: "#f2b755", glow: "#eaa43a" },
-    client: {
-      about:
-        "A modern restaurant that wanted to win back direct orders from delivery apps with its own fast, beautiful website.",
-      industry: "Food & Hospitality",
-      location: "United States",
-    },
-    services: ["Branding", "Website design", "Online ordering"],
-    stack: ["Next.js", "Tailwind CSS", "Stripe"],
-    challenges: [
-      { title: "Food has to look good", body: "Menu pages are built around large photos and short descriptions." },
-      { title: "Hungry people are impatient", body: "From landing to checkout in as few steps as possible." },
-      { title: "Busy kitchens", body: "Orders arrive in a simple queue the kitchen can actually use." },
-    ],
-    features: [
-      { title: "Visual menu", body: "Categories, dietary tags and photos for every dish." },
-      { title: "Direct ordering", body: "Pickup and delivery orders with online payment." },
-      { title: "Reservations", body: "Book a table for a date and party size." },
-      { title: "Kitchen queue", body: "New orders appear in real time for staff." },
-    ],
-    delivered: ["Brand direction", "Website design", "Online ordering"],
+    delivered: ["Marketing website", "Renters and properties paths", "Product sections", "Live on jetty.com"],
   },
 ];
 
-export const CATEGORIES = ["ALL", "WEB APP", "WEBSITE", "MOBILE APP"] as const;
+export const CATEGORIES = ["ALL", "WEB APP", "WEBSITE"] as const;
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);

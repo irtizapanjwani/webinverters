@@ -1,5 +1,5 @@
 /** Pricing packages, from two sources:
- *  - public/Website Packages.docx — the website packages and the $999 Elite
+ *  - public/Website Packages.docx — the website packages and the Elite
  *    Ecommerce Package
  *  - public/pricing-packages.txt — ecommerce, mobile app, branding, SEO and
  *    digital marketing packages (generated from the file by script)
@@ -9,6 +9,14 @@
  *  a closing line become `note`, and `**…**` marks bold runs (e.g. "FREE").
  *  Five obvious typos in the .txt were corrected: Gurantee, Sign age,
  *  Stationary, "repor" and "enture" (Venture).
+ *
+ *  Website and ecommerce prices were changed on Dec 16, 2026 at the owner's
+ *  request: Startup $199, Professional $349, Corporate $599, Identity $999
+ *  (Basic stays $99), Elite Ecommerce $799, Corporate E-commerce $1,499 and
+ *  Elite E-commerce $1,999, and the SEO plans to Basic $349, Gold $649 and
+ *  Platinum $999 a month (Platinum adds AEO and GEO and is the SEO tab's
+ *  best seller). Their `was` prices are double the new price; Basic
+ *  Website's $189 is unchanged.
  *
  *  `was` is the struck-through original price beside `price`. Packages with
  *  no price in the source (the mobile app plans) show "Custom Quote" instead.
@@ -58,8 +66,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Startup Website Package",
-    price: 299,
-    was: 598,
+    price: 199,
+    was: 398,
     features: [
       "5 Page Website Design",
       "Custom Layout",
@@ -78,8 +86,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Professional Website Package",
-    price: 499,
-    was: 998,
+    price: 349,
+    was: 698,
     bestSeller: true,
     features: [
       "5 to 10 Unique Pages Website Design",
@@ -101,8 +109,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Corporate Website Package",
-    price: 699,
-    was: 1398,
+    price: 599,
+    was: 1198,
     features: [
       "15 to 20 Unique Pages Website Design",
       "CMS Integration **(WordPress)**",
@@ -126,8 +134,8 @@ export const WEBSITE_PACKAGES: Package[] = [
   },
   {
     name: "Identity Website Package",
-    price: 1399,
-    was: 2798,
+    price: 999,
+    was: 1998,
     features: [
       "Unlimited Web Pages",
       "Custom Made, Interactive, Dynamic & High End Design",
@@ -162,8 +170,8 @@ export const WEBSITE_PACKAGES: Package[] = [
 export const ECOMMERCE_PACKAGES: Package[] = [
   {
     name: "Elite Ecommerce Package",
-    price: 999,
-    was: 1998,
+    price: 799,
+    was: 1598,
     features: [
       "Custom Ecommerce Website Design",
       "Unlimited Products",
@@ -193,8 +201,8 @@ export const ECOMMERCE_PACKAGES: Package[] = [
 const ECOMMERCE_EXTRA: Package[] = [
   {
     name: "Corporate E-commerce Package",
-    price: 1589,
-    was: 3178,
+    price: 1499,
+    was: 2998,
     features: [
       "Up-to 15 Unique Pages Website",
       "Up-to 500 Products",
@@ -220,8 +228,8 @@ const ECOMMERCE_EXTRA: Package[] = [
   },
   {
     name: "Elite E-commerce Package",
-    price: 2699,
-    was: 5398,
+    price: 1999,
+    was: 3998,
     features: [
       "Unlimited Pages Website",
       "E-Commerce Store Design",
@@ -360,6 +368,7 @@ const BRANDING_PACKAGES: Package[] = [
     price: 60,
     was: 120,
     features: [
+      "3 Logo Designs",
       "Business Card Design",
       "Letterhead Design",
       "Envelope Design",
@@ -375,6 +384,7 @@ const BRANDING_PACKAGES: Package[] = [
     price: 100,
     was: 200,
     features: [
+      "5 Logo Designs",
       "Business Card Design",
       "Letterhead Design",
       "Envelope Design",
@@ -392,6 +402,7 @@ const BRANDING_PACKAGES: Package[] = [
     price: 200,
     was: 400,
     features: [
+      "Unlimited Logo Designs",
       "Business Card Design",
       "Letterhead Design",
       "Envelope Design",
@@ -413,8 +424,8 @@ const BRANDING_PACKAGES: Package[] = [
 const SEO_PACKAGES: Package[] = [
   {
     name: "Basic SEO Plan",
-    price: 1199,
-    was: 2398,
+    price: 349,
+    was: 698,
     period: "Per month",
     features: [
       "Local Business Listings",
@@ -447,8 +458,8 @@ const SEO_PACKAGES: Package[] = [
   },
   {
     name: "Gold SEO Plan",
-    price: 1599,
-    was: 3198,
+    price: 649,
+    was: 1298,
     period: "Per month",
     features: [
       "Local Business Listings",
@@ -481,13 +492,16 @@ const SEO_PACKAGES: Package[] = [
   },
   {
     name: "Platinum SEO Plan",
-    price: 2200,
-    was: 4400,
+    price: 999,
+    was: 1998,
     period: "Per month",
+    bestSeller: true,
     features: [
       "Local Business Listings",
       "Blog Content Creation",
       "Local SEO Deployment",
+      "AEO (Answer Engine Optimization)",
+      "GEO (Generative Engine Optimization)",
       "70 Selected Keywords Targeting",
       "70 Pages Keyword Targeted",
       "Prior & Business Assessment",

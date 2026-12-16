@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
@@ -44,7 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
   const meta = [
     { label: "Industry", value: project.client.industry },
-    { label: "Type", value: project.category.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) },
+    { label: "Stack", value: project.builtWith },
     { label: "Services", value: project.services.join(", ") },
   ];
 
@@ -68,9 +69,20 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             <span aria-hidden="true">←</span> All projects
           </Link>
 
-          {/* Hero visual */}
-          <div className="mx-auto aspect-[4/3] w-full max-w-[1100px] overflow-hidden rounded-[24px] shadow-[0_40px_80px_-40px_rgba(11,17,32,0.45)]">
-            <ProjectThumb project={project} />
+          {/* Hero visual: the live homepage, scrolling from top to bottom on
+              its own (pauses on hover; still for reduced motion). Taller
+              pages scroll for longer so the speed stays the same. */}
+          <div className="case-scroll-window mx-auto aspect-[16/10] w-full max-w-[1100px] overflow-hidden rounded-[24px] border border-border bg-white shadow-[0_40px_80px_-40px_rgba(11,17,32,0.45)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.screenshot.src}
+              width={project.screenshot.w}
+              height={project.screenshot.h}
+              alt={`${project.title} homepage, full page`}
+              decoding="async"
+              className="case-scroll block size-full object-cover"
+              style={{ "--scroll-dur": `${Math.round((project.screenshot.h / project.screenshot.w) * 5)}s` } as CSSProperties}
+            />
           </div>
 
           {/* Overview + meta */}
@@ -156,20 +168,22 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           </section>
 
           {/* Stack + delivered */}
-          <section className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">Tech stack</p>
-              <h2 className="mb-7 font-display text-[clamp(20px,2.4vw,28px)] leading-[1.2] font-extrabold tracking-[-0.02em]">
-                The stack behind {project.title}
-              </h2>
-              <ul className="flex flex-wrap gap-2.5">
-                {project.stack.map((t) => (
-                  <li key={t} className="rounded-full border border-border-strong bg-bg px-4 py-2 text-[14px] font-semibold">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <section className={`mt-20 grid gap-10 lg:mt-28 lg:gap-16 ${project.stack.length ? "lg:grid-cols-2" : ""}`}>
+            {project.stack.length > 0 && (
+              <div>
+                <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">Tech stack</p>
+                <h2 className="mb-7 font-display text-[clamp(20px,2.4vw,28px)] leading-[1.2] font-extrabold tracking-[-0.02em]">
+                  The stack behind {project.title}
+                </h2>
+                <ul className="flex flex-wrap gap-2.5">
+                  {project.stack.map((t) => (
+                    <li key={t} className="rounded-full border border-border-strong bg-bg px-4 py-2 text-[14px] font-semibold">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div>
               <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">
                 What we delivered

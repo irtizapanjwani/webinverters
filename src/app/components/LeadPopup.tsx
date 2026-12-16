@@ -21,7 +21,7 @@ const DONE_KEY = "wi-lead-popup-submitted";
  *  end follows the package prices so each one can be picked exactly; a plain
  *  even step would make $99–$1,000 a sliver of the track. */
 const BUDGET_STEPS = [
-  99, 299, 499, 699, 999, 1399, 2000, 2500, 3000, 4000, 5000, 7500,
+  99, 199, 349, 599, 799, 999, 1499, 1999, 2500, 3000, 4000, 5000, 7500,
   10000, 15000, 20000, 25000, 30000, 40000, 50000,
 ];
 const BUDGET_MIN = BUDGET_STEPS[0];
@@ -65,7 +65,7 @@ export default function LeadPopup() {
   /* Schedule the popup: first show, then again after each close. */
   const [closedAt, setClosedAt] = useState(0);
   useEffect(() => {
-    if (open || pathname?.startsWith("/contact") || pathname?.startsWith("/lp") || pathname?.startsWith("/showcase") || pathname?.toLowerCase().startsWith("/web-design-and-development")) return;
+    if (open || pathname?.startsWith("/contact") || pathname?.startsWith("/lp") || pathname?.toLowerCase().startsWith("/web-design-and-development")) return;
     if (store("local")?.getItem(DONE_KEY)) return;
     const count = Number(store("session")?.getItem(COUNT_KEY) || 0);
     if (count >= MAX_PER_SESSION) return;

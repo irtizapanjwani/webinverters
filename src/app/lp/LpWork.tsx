@@ -1,75 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { PROJECTS, type Project } from "../portfolio/portfolioData";
-import { PREVIEWS } from "../portfolio/previews";
-import SitePreview from "./SitePreview";
 
-/** Client sites show a full-page homepage screenshot that scrolls on hover;
- *  concept projects show their site from app/showcase, live and scaled down.
- *  The list lives in portfolio/previews.ts, shared with Featured Work. */
-const ITEMS = PREVIEWS;
-const WORK = PROJECTS.filter((p) => ITEMS[p.slug]);
 const FILTERS = [
   { label: "All", category: null },
   { label: "Websites", category: "WEBSITE" },
   { label: "Web Apps", category: "WEB APP" },
-  { label: "Mobile Apps", category: "MOBILE APP" },
 ] as const;
 
-/** Card shape, width over height (16/11). */
-const ASPECT = 16 / 11;
-
 /**
- * One project card. The frame opens the case study. Hover (or, on touch
- * screens, the card sitting mid-screen) scrolls a client screenshot from top
- * to bottom, or scrolls a live concept site through its sections.
+ * One project card: at rest, the real homepage's hero section only. The
+ * frame opens the case study. Hover fades the hero away and scrolls the
+ * whole homepage from top to bottom (slowly), easing back when the pointer
+ * leaves.
  */
 function WorkCard({ p }: { p: Project }) {
-  const item = ITEMS[p.slug];
-  const ref = useRef<HTMLElement>(null);
-  const [hover, setHover] = useState(false);
-  const [inView, setInView] = useState(false);
-
-  /* Touch screens have no hover, so a live site scrolls while its card sits
-     in the middle of the screen. */
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !item.site || !window.matchMedia("(hover: none)").matches) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: "-25% 0px -25% 0px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [item.site]);
-
-  const url = p.concept ? item.site : p.client.url;
-
   return (
-    <article ref={ref} className="group" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+    <article className="group">
       <a
         href={`/portfolio/${p.slug}/`}
         aria-label={`${p.title}: view case study`}
-        className="relative block aspect-[16/11] overflow-hidden rounded-[12px] border border-border-strong shadow-[0_18px_40px_-24px_rgba(11,17,32,0.35)] transition-[transform,box-shadow] duration-300 [container-type:size] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_50px_-24px_rgba(25,92,241,0.5)]"
-        style={{ background: item.site ? p.theme.from : "#fff" }}
+        className="relative block aspect-[16/11] overflow-hidden rounded-[12px] border border-border-strong bg-white shadow-[0_18px_40px_-24px_rgba(11,17,32,0.35)] transition-[transform,box-shadow] duration-300 [container-type:size] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_50px_-24px_rgba(25,92,241,0.5)]"
       >
-        {item.shot ? (
-          /* Taller than the frame: hover glides it up to its bottom edge
-             (slowly), and it eases back when the pointer leaves. */
-          <Image
-            src={item.shot.src}
-            alt={`${p.title} homepage`}
-            width={item.shot.w}
-            height={item.shot.h}
-            sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-            className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
-          />
-        ) : (
-          <>
-            <SitePreview src={item.site!} title={`${p.title} website`} active={hover || inView} aspect={ASPECT} />
-            {/* Keeps clicks on the card link instead of inside the live site. */}
-            <span aria-hidden="true" className="absolute inset-0" />
-          </>
-        )}
+        <Image
+          src={p.screenshot.src}
+          alt={`${p.title} homepage`}
+          width={p.screenshot.w}
+          height={p.screenshot.h}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="block h-auto w-full transition-transform duration-[1200ms] ease-in-out group-hover:translate-y-[calc(100cqh-100%)] group-hover:duration-[6000ms] motion-reduce:transition-none"
+        />
+        <Image
+          src={p.cover.src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+          style={{ objectPosition: `${p.cover.x ?? 50}% 0%` }}
+        />
       </a>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -78,19 +49,17 @@ function WorkCard({ p }: { p: Project }) {
           </h3>
           <p className="mt-0.5 truncate text-[13.5px] text-ink-dim">{p.tag}</p>
         </div>
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-accent-lift"
-          >
-            Visit site
-            <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M7 17L17 7M9 7h8v8" />
-            </svg>
-          </a>
-        )}
+        <a
+          href={p.client.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-accent-lift"
+        >
+          Visit site
+          <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </a>
       </div>
     </article>
   );
@@ -102,7 +71,7 @@ function WorkCard({ p }: { p: Project }) {
  */
 export default function LpWork() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>(FILTERS[0]);
-  const shown = WORK.filter((p) => !filter.category || p.category === filter.category);
+  const shown = PROJECTS.filter((p) => !filter.category || p.category === filter.category);
 
   return (
     <section id="work" className="bg-white py-16 lg:py-20">
