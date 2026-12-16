@@ -162,20 +162,22 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           </section>
 
           {/* Stack + delivered */}
-          <section className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">Tech stack</p>
-              <h2 className="mb-7 font-display text-[clamp(20px,2.4vw,28px)] leading-[1.2] font-extrabold tracking-[-0.02em]">
-                The stack behind {project.title}
-              </h2>
-              <ul className="flex flex-wrap gap-2.5">
-                {project.stack.map((t) => (
-                  <li key={t} className="rounded-full border border-border-strong bg-bg px-4 py-2 text-[14px] font-semibold">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <section className={`mt-20 grid gap-10 lg:mt-28 lg:gap-16 ${project.stack.length ? "lg:grid-cols-2" : ""}`}>
+            {project.stack.length > 0 && (
+              <div>
+                <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">Tech stack</p>
+                <h2 className="mb-7 font-display text-[clamp(20px,2.4vw,28px)] leading-[1.2] font-extrabold tracking-[-0.02em]">
+                  The stack behind {project.title}
+                </h2>
+                <ul className="flex flex-wrap gap-2.5">
+                  {project.stack.map((t) => (
+                    <li key={t} className="rounded-full border border-border-strong bg-bg px-4 py-2 text-[14px] font-semibold">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div>
               <p className="mb-3 text-[12px] font-bold tracking-[0.14em] text-accent uppercase">
                 What we delivered

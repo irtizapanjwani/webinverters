@@ -385,6 +385,48 @@ export const PROJECTS: Project[] = [
     ],
     delivered: ["Leasing website", "Availability and residences pages", "Enquiry form", "Live on leleo.com"],
   },
+  {
+    slug: "jetty",
+    title: "Jetty",
+    category: "WEBSITE",
+    tag: "Fintech · Renting",
+    tagline: "Financial services for renters, explained for both sides of the lease.",
+    summary:
+      "The marketing website for Jetty, a financial services company for real estate, presenting its deposit replacement, renters insurance and credit building products to renters and property managers.",
+    hero: "/portfolio/jetty-desktop.webp",
+    screenshot: { src: "/portfolio/jetty-full.webp", w: 800, h: 6266 },
+    theme: { from: "#1e2340", to: "#2b3157", accent: "#00c9b7", glow: "#3fd6c8" },
+    client: {
+      about:
+        "Jetty is a financial services company for real estate. Its products aim to make renting more affordable for renters and more profitable for property managers, and it says it is available in two million rental units across the country.",
+      industry: "Fintech / Real Estate",
+      location: "USA",
+      url: "https://www.jetty.com/",
+    },
+    services: ["Website design", "Web development", "Launch"],
+    stack: [],
+    challenges: [
+      {
+        title: "Two audiences on one homepage",
+        body: "Renters and property managers want different things, so the page splits early into For Renters and For Properties and every product offers a path for each.",
+      },
+      {
+        title: "Making financial products friendly",
+        body: "Bright 3D illustrations of homes and everyday objects turn deposits, insurance and credit into something renters can picture.",
+      },
+      {
+        title: "Earning trust",
+        body: "A partners section shows the property management companies that use Jetty, next to a note that its products are backed by established financial institutions.",
+      },
+    ],
+    features: [
+      { title: "Jetty Deposit", body: "A low monthly or one-time payment in place of a cash security deposit." },
+      { title: "Jetty Protect", body: "Renters insurance designed for real estate." },
+      { title: "Jetty Credit", body: "Builds credit history from rent payments." },
+      { title: "Partners section", body: "Logos of the property companies in the Jetty network." },
+    ],
+    delivered: ["Marketing website", "Renters and properties paths", "Product sections", "Live on jetty.com"],
+  },
 ];
 
 export const CATEGORIES = ["ALL", "WEB APP", "WEBSITE"] as const;

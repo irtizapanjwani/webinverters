@@ -40,7 +40,7 @@ export default function PortfolioPage() {
         <PageHero
           eyebrow="Selected Work"
           title="Crafted with passion"
-          description="Websites and web apps we have designed and built for clients in the US, UK, Nigeria and Lebanon, across education, healthcare, retail, real estate and more."
+          description="Websites and web apps we have designed and built for clients in the US, UK, Nigeria and Lebanon, across education, healthcare, retail, real estate, finance and more."
         />
 
         {/* White content area */}
