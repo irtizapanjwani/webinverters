@@ -3,27 +3,13 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PROJECTS, type Project } from "../portfolio/portfolioData";
+import { PREVIEWS } from "../portfolio/previews";
 import SitePreview from "./SitePreview";
 
-/** One entry per project in the grid. Client sites show a full-page homepage
- *  screenshot (`shot`, same width, any height) that scrolls on hover; concept
- *  projects show their site from app/showcase, live and scaled down (`site`). */
-const ITEMS: Record<string, { shot?: { src: string; w: number; h: number }; site?: string }> = {
-  "bwaraat-academy-lms": { shot: { src: "/portfolio/bwaraat-full.webp", w: 800, h: 2682 } },
-  "vekat-group": { shot: { src: "/portfolio/vekat-full.webp", w: 800, h: 3013 } },
-  "home-bridge-cooperative": { shot: { src: "/portfolio/homebridge-full-v2.webp", w: 800, h: 4512 } },
-  "jrapha-care-pharmacy": { shot: { src: "/portfolio/jrapha-full.webp", w: 800, h: 4551 } },
-  "smarty-parrot": { shot: { src: "/portfolio/smartyparrot-full.webp", w: 800, h: 2402 } },
-  "amplify-total-experience": { shot: { src: "/portfolio/amplify-full.webp", w: 800, h: 3554 } },
-  "raga-fashion": { shot: { src: "/portfolio/raga-full.webp", w: 800, h: 3815 } },
-  "le-leo-residences": { shot: { src: "/portfolio/leleo-full.webp", w: 800, h: 4316 } },
-  "maren-fashion-store": { site: "/showcase/maren/" },
-  "waybill-logistics": { site: "/showcase/waybill/" },
-  "tempo-fitness-app": { site: "/showcase/tempo/" },
-  "courtside-booking": { site: "/showcase/courtside/" },
-  "ledgerly-finance": { site: "/showcase/ledgerly/" },
-  "saffron-table": { site: "/showcase/saffron/" },
-};
+/** Client sites show a full-page homepage screenshot that scrolls on hover;
+ *  concept projects show their site from app/showcase, live and scaled down.
+ *  The list lives in portfolio/previews.ts, shared with Featured Work. */
+const ITEMS = PREVIEWS;
 const WORK = PROJECTS.filter((p) => ITEMS[p.slug]);
 const FILTERS = [
   { label: "All", category: null },
