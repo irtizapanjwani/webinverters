@@ -152,7 +152,7 @@ export default function TrustedStrip() {
         className="pointer-events-none absolute inset-x-0 -top-[220px] bottom-0 bg-[linear-gradient(to_bottom,transparent,rgba(0,0,0,0.3)_28%,rgba(0,0,0,0.72)_60%,rgba(0,0,0,0.95)_85%,#000_100%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-2 sm:px-8">
+      <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 sm:px-8 sm:pb-12 lg:pb-14">
         <span className="mb-6 block text-xs font-bold tracking-[0.16em] text-white/65 uppercase">
           Trusted by forward-thinking teams
         </span>
