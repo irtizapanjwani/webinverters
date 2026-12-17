@@ -29,7 +29,7 @@ export default function Hero() {
             </Button>
             {/* The hero now sits on the video, so the ghost button uses the
                 existing dark-surface treatment rather than the light one. */}
-            <Button href="#work" variant="ghost" surface="dark">
+            <Button href="/portfolio" variant="ghost" surface="dark">
               View Our Work
             </Button>
           </div>
