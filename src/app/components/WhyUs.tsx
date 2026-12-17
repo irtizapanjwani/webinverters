@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 
 const VIDEO_TESTIMONIALS = [
   {
-    quote: "The entire team genuinely cares about their customer service.",
-    body: "Web Inventers has delivered a complete brand and website for Olexa Education, and internal stakeholders are thrilled with the results. The team is flexible and accommodating, and they deliver work on time. Web Inventers is passionate about their work, and they strive to deliver a perfect end product.",
+    quote: "A team that truly puts its customers first.",
+    body: "Web Inventers handled both the branding and the website for Olexa Education, and the people inside the organization are very happy with how it turned out. The team adapts easily, works around your needs, and sticks to deadlines. They care about what they make and push to get every detail right.",
   },
   {
-    quote: "They understood the bigger picture, not just the website design.",
-    body: "Web Inventers revamped Roncelli's branding, website structure, UX, and storytelling. The team met deadlines, communicated effectively, and explored new designs that aligned with the client's vision. Moreover, they understood the bigger picture and were collaborative and easy to work with.",
+    quote: "They saw the whole picture, not only the design.",
+    body: "Web Inventers rebuilt Roncelli's brand, site structure, user experience and storytelling. They hit every deadline, kept communication clear, and tried new design directions that matched what the client had in mind. Beyond that, they understood the wider business goals and were easy and collaborative to work with.",
   },
 ];
 
