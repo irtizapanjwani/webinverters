@@ -30,7 +30,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Web Inventers — Digital Solutions That Move Business Forward",
+  title: "Web Inventers USA | Best Digital Web Design Agency in USA",
   description:
     "Web Inventers is a full-service digital agency helping ambitious brands build, grow, and stand out in the digital world.",
 };
