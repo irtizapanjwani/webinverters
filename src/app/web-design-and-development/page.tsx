@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { TrustBadges } from "../components/WhyUs";
 import { LpHeader, LpMobileBar, PHONE_DISPLAY, PHONE_HREF, QuoteButton } from "../lp/LpChrome";
 import LpFaq from "../lp/LpFaq";
-import LpIncluded from "../lp/LpIncluded";
 import LpWork from "../lp/LpWork";
 import LpProcess from "../lp/LpProcess";
 import { HandFont } from "../lp/Hand";
@@ -117,9 +116,6 @@ export default function WebsiteDesignLanding() {
 
         {/* ── Our work ────────────────────────────────────────────── */}
         <LpWork />
-
-        {/* ── What's included ─────────────────────────────────────── */}
-        <LpIncluded />
 
         {/* ── Packages ─────────────────────────────────────────────── */}
         <LpPackages />
