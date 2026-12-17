@@ -3,8 +3,7 @@
 import Image from "next/image";
 
 /** Each card names a country and the city it operates from. Street-level
- *  detail is still outstanding: add it to `line`, and add a `mapUrl` per entry
- *  if the corner button should open directions. */
+ *  detail is still outstanding: add it to `line`. */
 const LOCATIONS = [
   {
     country: "USA",
@@ -35,25 +34,6 @@ const LOCATIONS = [
     alt: "Dubai skyline with the Burj Khalifa at dusk",
   },
 ];
-
-/** Decorative only while the cards carry no address to navigate to — giving it
- *  a button's affordance with nothing behind it would be a dead control. */
-function NavigateIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.7}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-6"
-      aria-hidden="true"
-    >
-      <polygon points="3 11 22 2 13 21 11 13 3 11" />
-    </svg>
-  );
-}
 
 export default function Locations() {
   return (
@@ -101,13 +81,6 @@ export default function Locations() {
                 aria-hidden="true"
                 className="absolute inset-x-0 bottom-0 h-3/5 bg-[linear-gradient(to_bottom,transparent,rgba(5,7,12,0.72)_55%,rgba(5,7,12,0.94))]"
               />
-
-              <span
-                aria-hidden="true"
-                className="absolute top-4 right-4 flex size-14 items-center justify-center rounded-[16px] border border-white/25 bg-white/15 text-white backdrop-blur-md"
-              >
-                <NavigateIcon />
-              </span>
 
               <div className="absolute inset-x-0 bottom-0 p-5">
                 {location.badge && (
