@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 const TESTIMONIALS = [
   {
     quote:
-      "Web Inventers didn't just build our website — they rebuilt how we think about our digital presence. The results spoke within weeks.",
+      "Web Inventers didn't just build our website, they rebuilt how we think about our digital presence. The results spoke within weeks.",
     name: "Sara Malik",
     role: "Marketing Director, Northwind Retail",
     platform: "google" as const,
@@ -54,7 +54,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "The team's technical depth is rare. They solved problems we didn't even know we had — before they became problems.",
+      "The team's technical depth is rare. They solved problems we didn't even know we had before they became problems.",
     name: "Marcus Lee",
     role: "CTO, Canopy Growth",
     platform: "trustpilot" as const,
