@@ -136,7 +136,11 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                   onMouseEnter={() => setHovered(globalIndex)}
                   onMouseLeave={() => setHovered(null)}
                 >
-                  <Link href={`/portfolio/${project.slug}/`} className="block">
+                  <Link
+                    href={`/portfolio/${project.slug}/`}
+                    aria-label={`${project.title}: view case study`}
+                    className="block"
+                  >
                     <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-[16px] bg-bg-alt">
                       {/* The real homepage, pinned to the top. On hover it
                           glides down to the footer and eases back when the
@@ -167,15 +171,31 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
                         />
                       </div>
                     </div>
-                    <div className="px-0.5">
-                      <h3 className="mb-0.5 font-display text-[17px] font-bold tracking-[-0.01em]">
+                  </Link>
+                  {/* Title and tag open the case study; the button opens the
+                      live site in a new tab, as on the landing page's cards. */}
+                  <div className="flex items-start justify-between gap-3 px-0.5">
+                    <Link href={`/portfolio/${project.slug}/`} className="min-w-0">
+                      <h3 className="mb-0.5 font-display text-[17px] font-bold tracking-[-0.01em] transition-colors hover:text-accent">
                         {project.title}
                       </h3>
-                      <span className="text-[12px] font-medium tracking-[0.08em] text-ink-faint uppercase">
+                      <span className="block text-[12px] font-medium tracking-[0.08em] text-ink-faint uppercase">
                         # {project.tag}
                       </span>
-                    </div>
-                  </Link>
+                    </Link>
+                    <a
+                      href={project.client.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit the ${project.title} website`}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-[10px] bg-accent px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-accent-lift"
+                    >
+                      Visit site
+                      <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M7 17L17 7M9 7h8v8" />
+                      </svg>
+                    </a>
+                  </div>
                 </motion.article>
               );
             })}
