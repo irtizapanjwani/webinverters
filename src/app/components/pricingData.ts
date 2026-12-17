@@ -491,7 +491,7 @@ const SEO_PACKAGES: Package[] = [
     ],
   },
   {
-    name: "Platinum SEO Plan",
+    name: "Platinum SEO, AEO & GEO Plan",
     price: 999,
     was: 1998,
     period: "Per month",
