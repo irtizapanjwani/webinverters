@@ -7,15 +7,14 @@ import { ArrowRightIcon } from "./icons";
 import { SERVICES } from "./serviceData";
 import SelectField from "./SelectField";
 
+// Shown in this order. `short` is what the compact box beside the number
+// shows once picked; the open list always shows the full name.
 const COUNTRIES = [
-  { name: "Pakistan", code: "+92" },
-  { name: "United States", code: "+1" },
-  { name: "United Kingdom", code: "+44" },
-  { name: "Canada", code: "+1" },
-  { name: "United Arab Emirates", code: "+971" },
-  { name: "Australia", code: "+61" },
-  { name: "Germany", code: "+49" },
-  { name: "France", code: "+33" },
+  { name: "United States", short: "US", code: "+1" },
+  { name: "Canada", short: "CA", code: "+1" },
+  { name: "United Kingdom", short: "UK", code: "+44" },
+  { name: "United Arab Emirates", short: "UAE", code: "+971" },
+  { name: "Australia", short: "AU", code: "+61" },
 ];
 
 const SOURCES = [
@@ -212,7 +211,12 @@ export default function ContactForm() {
           <label htmlFor={`${id}-country`} className={labelBase}>
             Phone Number{req}
           </label>
-          <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-3">
+          {/* One field: a compact country picker joined to the number. The
+              closed picker shows "US +1"; its list opens wider than the
+              picker, so full country names are never cut off. */}
+          <div
+            className={`flex items-stretch rounded-[10px] border bg-bg-alt transition-colors ${border(errors.phone)}`}
+          >
             <SelectField
               id={`${id}-country`}
               name="country"
@@ -220,10 +224,18 @@ export default function ContactForm() {
               placeholder="Country"
               value={values.country}
               onChange={(v) => setField("country", v)}
-              options={COUNTRIES.map((c) => ({ value: c.name, label: c.name }))}
+              options={COUNTRIES.map((c) => ({
+                value: c.name,
+                label: c.name,
+                short: `${c.short} ${c.code}`,
+                hint: c.code,
+              }))}
               invalid={Boolean(errors.phone)}
-              className={`${fieldBase} ${border(errors.phone)}`}
+              rootClassName="shrink-0"
+              listClassName="left-0 w-max min-w-[15rem] max-w-[calc(100vw-3rem)]"
+              className="h-full gap-1.5 rounded-l-[10px] py-3.5 pr-3 pl-4 font-body text-[15px] whitespace-nowrap"
             />
+            <span aria-hidden="true" className="my-3 w-px shrink-0 bg-border-strong" />
             <input
               id={`${id}-phone`}
               name="phone"
@@ -231,11 +243,12 @@ export default function ContactForm() {
               autoComplete="tel-national"
               inputMode="tel"
               maxLength={20}
-              placeholder={selectedCountry ? selectedCountry.code : "Phone number"}
+              placeholder="Phone number"
+              aria-label="Phone number"
               value={values.phone}
               onChange={(e) => setField("phone", e.target.value)}
               aria-invalid={errors.phone ? true : undefined}
-              className={`${fieldBase} text-ink ${border(errors.phone)}`}
+              className="w-full min-w-0 flex-1 rounded-r-[10px] bg-transparent px-3.5 py-3.5 font-body text-[15px] text-ink placeholder:text-ink-faint"
             />
           </div>
           {fieldError(errors.phone)}
