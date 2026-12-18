@@ -10,9 +10,6 @@ export type LegalBlock =
       kind: "contact";
       name: string;
       email: string;
-      phone: string;
-      /** Digits only, for the tel: URI — the displayed number is untouched. */
-      phoneHref: string;
     };
 
 export type LegalSection = {
@@ -142,15 +139,6 @@ export default function LegalPage({
                           className="text-accent transition-colors hover:text-accent-lift"
                         >
                           {block.email}
-                        </a>
-                      </span>
-                      <span className="block">
-                        Phone:{" "}
-                        <a
-                          href={`tel:${block.phoneHref}`}
-                          className="text-accent transition-colors hover:text-accent-lift"
-                        >
-                          {block.phone}
                         </a>
                       </span>
                     </address>

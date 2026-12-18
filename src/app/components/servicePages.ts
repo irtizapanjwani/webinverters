@@ -313,11 +313,11 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "seo",
     meta: {
-      title: "SEO Services — Web Inventers",
+      title: "SEO, AEO & GEO Services — Web Inventers",
       description:
         "Web Inventers delivers technical and content SEO that gets businesses found in search — and keeps them there.",
     },
-    crumb: "SEO Services",
+    crumb: "SEO, AEO & GEO Services",
     hero: {
       lines: [{ text: "Search Engine" }, { text: "Optimization", accent: true }, { text: "That Lasts", accent: true }],
       image: "/services/seo-service.png",
@@ -330,7 +330,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       body: "Web Inventers brings technical SEO, keyword research, content, on-page optimization, local search and analytics together to grow visibility shaped around your market, your customers, and the searches that lead to business.",
     },
     showcase: {
-      image: "/services-landing-page/seofinal.png",
+      image: "/services-landing-page/seo-aeo-geo.png",
       label: "SEO services",
       tabsLabel: "Kinds of SEO",
       tabs: [

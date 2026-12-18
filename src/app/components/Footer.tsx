@@ -8,7 +8,7 @@ const SERVICE_LINKS = [
   "E-commerce Development",
   "Mobile App Development",
   "Branding",
-  "SEO",
+  "SEO, AEO & GEO",
   "Social Media Management",
 ];
 
@@ -116,20 +116,12 @@ export default function Footer() {
               Get in Touch
             </h3>
             {/* Office address still pending from Web Inventers — kept as a
-                plain-text placeholder, since a tel:/mailto: link to a
-                placeholder is a broken action, not a pending one. Phone and
-                email are real, so they are live links. */}
+                plain-text placeholder, since a mailto: link to a placeholder
+                is a broken action, not a pending one. The email is real, so
+                it is a live link. No phone number is listed. */}
             <ul>
               <li className="mb-3.25 text-[14.5px] text-ink-faint italic">
                 [Office Address]
-              </li>
-              <li className="mb-3.25 text-[14.5px]">
-                <a
-                  href="tel:+18324021715"
-                  className="text-ink-dim transition-colors hover:text-ink"
-                >
-                  (832) 402-1715
-                </a>
               </li>
               <li className="mb-3.25 text-[14.5px]">
                 <a
