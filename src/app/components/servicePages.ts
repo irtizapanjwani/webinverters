@@ -315,27 +315,29 @@ export const SERVICE_PAGES: ServicePage[] = [
     meta: {
       title: "SEO, AEO & GEO Services — Web Inventers",
       description:
-        "Web Inventers delivers technical and content SEO that gets businesses found in search — and keeps them there.",
+        "Web Inventers delivers SEO, AEO and GEO that get businesses found in search engines and AI answers — and keep them there.",
     },
     crumb: "SEO, AEO & GEO Services",
     hero: {
-      lines: [{ text: "Search Engine" }, { text: "Optimization", accent: true }, { text: "That Lasts", accent: true }],
+      lines: [{ text: "SEO, AEO" }, { text: "& GEO", accent: true }, { text: "That Lasts", accent: true }],
       image: "/services/seo-service.png",
       imageAlt: "A magnifying glass over search results, with rising charts",
-      statement: "Web Inventers helps businesses get found in search — and keeps them there.",
-      body: "Most journeys start with a search. If you are not on the first page, you are invisible to the people already looking for what you offer. We fix the technical foundations, research what your customers actually search for, create content that answers them, and earn the authority that moves you up — then report every month on what it brings in.",
+      statement: "Web Inventers helps businesses get found in search and in AI answers — and keeps them there.",
+      body: "Most journeys start with a search. If you are not on the first page, you are invisible to the people already looking for what you offer. We fix the technical foundations, research what your customers actually search for, create content that answers them, and earn the authority that moves you up — and make sure AI assistants like ChatGPT, Gemini and Google's AI Overviews can find, trust and quote you — then report every month on what it brings in.",
     },
     expertise: {
-      name: "Search Engine Optimization",
-      body: "Web Inventers brings technical SEO, keyword research, content, on-page optimization, local search and analytics together to grow visibility shaped around your market, your customers, and the searches that lead to business.",
+      name: "SEO, AEO & GEO",
+      body: "Web Inventers brings technical SEO, answer engine optimization (AEO), generative engine optimization (GEO), keyword research, content, local search and analytics together to grow visibility shaped around your market, your customers, and the searches that lead to business.",
     },
     showcase: {
       image: "/services-landing-page/seo-aeo-geo.png",
-      label: "SEO services",
-      tabsLabel: "Kinds of SEO",
+      label: "SEO, AEO & GEO services",
+      tabsLabel: "Kinds of SEO, AEO & GEO",
       tabs: [
         { label: "Technical SEO", lead: "Technical", rest: "SEO", body: "Search engines have to crawl and understand your site before they can rank it. We audit and fix speed, indexing, structure, schema and Core Web Vitals, so nothing technical holds you back." },
         { label: "On-Page SEO", lead: "On-Page", rest: "Optimization", body: "Every page should target the right searches. We optimize titles, headings, content and internal links so search engines and people understand exactly what each page offers." },
+        { label: "AEO", lead: "Answer Engine", rest: "Optimization", body: "More people now get answers straight from AI assistants and search features like featured snippets and voice search. We structure your content, FAQs and schema so these answer engines pick your business as the answer." },
+        { label: "GEO", lead: "Generative Engine", rest: "Optimization", body: "AI tools like ChatGPT, Gemini, Perplexity and Google's AI Overviews write their own answers from sources they trust. We build the content, mentions and authority that get your brand cited and recommended in them." },
         { label: "Content Strategy", lead: "Content", rest: "Strategy", body: "Rankings are earned with content that answers real questions. We plan topics around what your customers search for, and create pages and articles that build traffic month after month." },
         { label: "Keyword Research", lead: "Keyword", rest: "Research", body: "We find the searches that bring the right visitors — the terms your customers use, their volume and competition — and map them to the pages that should win them." },
         { label: "Local SEO", lead: "Local", rest: "SEO", body: "For businesses that serve an area, we optimize your Google Business Profile, local listings and location pages so you show up when nearby customers search." },
@@ -355,12 +357,12 @@ export const SERVICE_PAGES: ServicePage[] = [
       ],
     },
     process: {
-      name: "SEO",
+      name: "SEO, AEO & GEO",
       steps: [
         { title: "Audit", body: "We review your technical health, content, backlinks and competitors to understand where you stand and what is holding you back." },
         { title: "Strategy", body: "We research keywords, set priorities and build a clear roadmap tied to the searches that bring customers." },
-        { title: "Optimize", body: "We fix technical issues, improve on-page SEO and create content that answers what your customers are searching for." },
-        { title: "Report", body: "We track rankings, traffic and conversions every month, and keep refining the plan as results come in." },
+        { title: "Optimize", body: "We fix technical issues, improve on-page SEO and create content that answers what your customers are searching for, in search results and in AI answers." },
+        { title: "Report", body: "We track rankings, AI mentions, traffic and conversions every month, and keep refining the plan as results come in." },
       ],
     },
   },

@@ -27,7 +27,7 @@ export type Project = {
   /** The hero section only, cut from `screenshot` (card covers). */
   cover: Cover;
   theme: { from: string; to: string; accent: string; glow: string };
-  client: { about: string; industry: string; location: string; url: string };
+  client: { about: string; industry: string; url: string };
   services: string[];
   /** The platform the live site runs on, shown as Stack on the case study. */
   builtWith: string;
@@ -53,7 +53,6 @@ export const PROJECTS: Project[] = [
       about:
         "Bwaraat Academy trains people for UK healthcare and care roles, from new starters to clinical leaders. Learners, employers training their teams, and trainers and assessors all use the same platform.",
       industry: "Healthcare Education",
-      location: "United Kingdom",
       url: "https://www.bwaraatacademy.co.uk",
     },
     services: ["LMS development", "Website", "Feature development", "Bug fixing & QA", "Deployment"],
@@ -101,7 +100,6 @@ export const PROJECTS: Project[] = [
       about:
         "VEKAT Nig Ltd is a private company in Abuja, Nigeria, running a diversified group of businesses and acting as the umbrella company for the Home Bridge Cooperative.",
       industry: "Corporate / Conglomerate",
-      location: "Abuja, Nigeria",
       url: "https://www.vekat.org",
     },
     services: ["Website design", "Web development", "Registration flow", "Launch & handover"],
@@ -149,7 +147,6 @@ export const PROJECTS: Project[] = [
       about:
         "Home Bridge is a development cooperative under VEKAT that connects Nigerians and Africans abroad with people in Nigeria, so members can pool savings and invest in building projects together, organised in cohorts such as Abuja FCT and Edo State.",
       industry: "Cooperative / Finance",
-      location: "Nigeria & diaspora",
       url: "https://www.homebridgecooperative.org",
     },
     services: ["Product design", "Web platform", "Mobile-first UX", "Registration flow"],
@@ -197,7 +194,6 @@ export const PROJECTS: Project[] = [
       about:
         "Jrapha Care (Jrapha Pharmacy Ltd) is an online pharmacy and private healthcare provider based in Raunds, Northamptonshire, serving patients across the UK.",
       industry: "Healthcare / Pharmacy",
-      location: "Raunds, United Kingdom",
       url: "https://jraphapharmacy.co.uk",
     },
     services: ["Web platform", "Booking & payments", "Hosting migration", "Ongoing support"],
@@ -245,7 +241,6 @@ export const PROJECTS: Project[] = [
       about:
         "Smarty Parrot is an online toy shop that sells smart and educational toys for curious kids, with delivery across Lebanon.",
       industry: "Retail / Toys",
-      location: "Lebanon",
       url: "https://smartyparrot.com/",
     },
     services: ["Website design", "Online store", "Product catalogue", "Launch"],
@@ -288,7 +283,6 @@ export const PROJECTS: Project[] = [
       about:
         "Amplify Total Experience builds agentic AI and contact-center solutions for businesses on AWS and Zoom.",
       industry: "Technology / Customer Experience",
-      location: "United States",
       url: "https://amplifyte.com/",
     },
     services: ["Website design", "Web development", "Content layout", "Launch"],
@@ -331,7 +325,6 @@ export const PROJECTS: Project[] = [
       about:
         "RAGA is a fashion brand on Venice Blvd in Los Angeles, \"Born in India. Raised in Venice Beach.\", with a story going back to 1976.",
       industry: "Retail / Fashion",
-      location: "Los Angeles, USA",
       url: "https://shopraga.com/",
     },
     services: ["Store design", "Online store", "Collections and navigation", "Launch"],
@@ -374,7 +367,6 @@ export const PROJECTS: Project[] = [
       about:
         "Le Léo is a collection of luxury rental residences in Journal Square, Jersey City, managed by Ironstate.",
       industry: "Real Estate / Residential Leasing",
-      location: "Jersey City, NJ, USA",
       url: "https://www.leleo.com/",
     },
     services: ["Website design", "Web development", "Leasing enquiries", "Launch"],
@@ -417,7 +409,6 @@ export const PROJECTS: Project[] = [
       about:
         "Jetty is a financial services company for real estate. Its products aim to make renting more affordable for renters and more profitable for property managers, and it says it is available in two million rental units across the country.",
       industry: "Fintech / Real Estate",
-      location: "USA",
       url: "https://www.jetty.com/",
     },
     services: ["Website design", "Web development", "Launch"],
@@ -447,7 +438,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const CATEGORIES = ["ALL", "WEB APP", "WEBSITE"] as const;
+export const CATEGORIES = ["ALL", "WEBSITE", "WEB APP"] as const;
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);

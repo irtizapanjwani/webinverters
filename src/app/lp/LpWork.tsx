@@ -81,7 +81,7 @@ export default function LpWork() {
             Websites We&apos;ve <span className="text-accent">Designed &amp; Built</span>
           </h2>
           <p className="mt-4 text-[16.5px] leading-[1.7] text-ink-dim">
-            Recent projects for clients in the US, UK, Nigeria and Lebanon. Each one was designed around the business it serves.
+            Recent projects for clients in the US, UK, Canada, UAE and across the world. Each one was designed around the business it serves.
           </p>
         </div>
 

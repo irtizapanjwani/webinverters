@@ -10,7 +10,7 @@ import Locations from "../components/Locations";
 export const metadata: Metadata = {
   title: "Services — Web Inventers",
   description:
-    "Web design and development, mobile apps, e-commerce, branding, SEO and social media — every Web Inventers service is built to compound into business growth.",
+    "Web design and development, mobile apps, e-commerce, branding, SEO, AEO & GEO and social media — every Web Inventers service is built to compound into business growth.",
 };
 
 export default function ServicesPage() {
