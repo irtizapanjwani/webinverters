@@ -81,9 +81,9 @@ export const SERVICES: ServiceItem[] = [
     slug: "seo",
     page: "/services/seo",
     cardImage: "/services/seo-service.png",
-    title: "SEO",
-    shortTitle: "SEO",
-    menuTitle: "SEO",
+    title: "SEO, AEO & GEO",
+    shortTitle: "SEO, AEO & GEO",
+    menuTitle: "SEO, AEO & GEO",
     description:
       "Technical and content SEO strategies that get you found — and keep you found.",
     tags: ["Technical SEO Audits", "Content Strategy", "Keyword Research", "Core Web Vitals"],

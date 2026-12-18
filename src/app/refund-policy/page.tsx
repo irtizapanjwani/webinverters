@@ -236,8 +236,6 @@ const SECTIONS: LegalSection[] = [
         kind: "contact",
         name: "Web Inventers",
         email: "info@webinventers.com",
-        phone: "(832) 402-1715",
-        phoneHref: "+18324021715",
       },
     ],
   },

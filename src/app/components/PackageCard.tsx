@@ -136,19 +136,9 @@ export default function PackageCard({
         )}
       </div>
 
-      {/* Contact row: phone, and email in place of the reference's live chat
-          (the site has none). */}
-      <div className="mt-5 grid grid-cols-2 border-t border-border pt-4">
-        <div className="pr-3">
-          <p className="text-[13px] font-bold text-ink">{landing ? "Call us" : "Speak with us"}</p>
-          <a
-            href="tel:+18324021715"
-            className="mt-0.5 inline-block text-[13.5px] font-semibold text-ink-dim transition-colors hover:text-accent"
-          >
-            (832) 402-1715
-          </a>
-        </div>
-        <div className="border-l border-border pl-3">
+      {/* Contact row: email (no phone number is listed on the site). */}
+      <div className="mt-5 border-t border-border pt-4">
+        <div>
           <p className="text-[13px] font-bold text-ink">{landing ? "Email us" : "Want to discuss?"}</p>
           <a
             href="mailto:info@webinventers.com"

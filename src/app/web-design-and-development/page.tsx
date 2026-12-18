@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TrustBadges } from "../components/WhyUs";
-import { LpHeader, LpMobileBar, PHONE_DISPLAY, PHONE_HREF, QuoteButton } from "../lp/LpChrome";
+import { LpHeader, LpMobileBar, QuoteButton } from "../lp/LpChrome";
 import LpFaq from "../lp/LpFaq";
 import LpWork from "../lp/LpWork";
 import LpProcess from "../lp/LpProcess";
@@ -136,8 +136,7 @@ export default function WebsiteDesignLanding() {
                 Get a free consultation
               </h2>
               <p className="mx-auto mt-3 max-w-[620px] text-[15.5px] leading-[1.65] text-white/85">
-                Tell us about your project and we&apos;ll call you back to talk it through. Prefer to call? Our number is{" "}
-                <a href={PHONE_HREF} className="font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">{PHONE_DISPLAY}</a>.
+                Tell us about your project and we&apos;ll call you back to talk it through.
               </p>
             </div>
 

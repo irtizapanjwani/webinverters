@@ -34,7 +34,7 @@ const CTA_LABELS: Record<string, string> = {
   "mobile-apps": "All Mobile App Services",
   ecommerce: "All E-commerce Services",
   branding: "All Branding Services",
-  seo: "All SEO Services",
+  seo: "All SEO, AEO & GEO Services",
   "social-media": "All Social Media Services",
 };
 

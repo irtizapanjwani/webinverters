@@ -5,19 +5,19 @@ import { useEffect } from "react";
 import { captureTracking } from "../lib/tracking";
 import { openLeadPopup } from "../components/LeadPopup";
 
-export const PHONE_DISPLAY = "(832) 402-1715";
-export const PHONE_HREF = "tel:+18324021715";
+const EMAIL_HREF = "mailto:info@webinventers.com";
 
-function PhoneIcon({ className = "size-4" }: { className?: string }) {
+function MailIcon({ className = "size-4" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-10 6L2 7" />
     </svg>
   );
 }
 
 /**
- * Ad landing page header: logo, phone, and buttons that jump to parts of
+ * Ad landing page header: logo and buttons that jump to parts of
  * this page (Packages, Portfolio, Get a Free Quote) — no links to the rest of
  * the site, so ad visitors stay on the offer. It sits on top of the hero and
  * scrolls away with it (not fixed). The logo is not a link for the
@@ -38,13 +38,6 @@ export function LpHeader() {
         </span>
 
         <nav aria-label="Page sections" className="flex items-center gap-2.5 lg:gap-3">
-          <a
-            href={PHONE_HREF}
-            className="mr-2 hidden items-center gap-2 text-[15px] font-semibold whitespace-nowrap text-ink transition-colors hover:text-accent lg:inline-flex xl:mr-4"
-          >
-            <PhoneIcon className="size-4 text-accent" />
-            <span className="text-ink-dim">Call us</span> {PHONE_DISPLAY}
-          </a>
           {[
             { href: "#packages", label: "Packages" },
             { href: "#work", label: "Portfolio" },
@@ -64,12 +57,12 @@ export function LpHeader() {
   );
 }
 
-/** Phones only: a bar pinned to the bottom with Call and Get Quote. */
+/** Phones only: a bar pinned to the bottom with Email and Get Quote. */
 export function LpMobileBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border bg-white/95 p-2.5 backdrop-blur md:hidden">
-      <a href={PHONE_HREF} className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-border-strong py-3 text-[14px] font-semibold text-ink">
-        <PhoneIcon className="size-4 text-accent" /> Call us
+      <a href={EMAIL_HREF} className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-border-strong py-3 text-[14px] font-semibold text-ink">
+        <MailIcon className="size-4 text-accent" /> Email us
       </a>
       <QuoteButton className="inline-flex cursor-pointer items-center justify-center rounded-[10px] bg-accent py-3 text-[14px] font-semibold text-white">
         Free quote
@@ -88,4 +81,3 @@ export function QuoteButton({ className, children }: { className?: string; child
   );
 }
 
-export { PhoneIcon };

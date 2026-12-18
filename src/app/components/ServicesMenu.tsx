@@ -331,9 +331,6 @@ export default function ServicesMenu({
                         >
                           Contact Us
                         </Link>
-                        <a href="tel:+18324021715" className="text-[15px] text-ink transition-colors hover:text-accent">
-                          (832) 402-1715
-                        </a>
                         <a href="mailto:info@webinventers.com" className="text-[15px] text-ink transition-colors hover:text-accent">
                           info@webinventers.com
                         </a>
