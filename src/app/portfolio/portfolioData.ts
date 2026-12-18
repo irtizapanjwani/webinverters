@@ -447,7 +447,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const CATEGORIES = ["ALL", "WEB APP", "WEBSITE"] as const;
+export const CATEGORIES = ["ALL", "WEBSITE", "WEB APP"] as const;
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);

@@ -85,8 +85,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "SEO, AEO & GEO",
     menuTitle: "SEO, AEO & GEO",
     description:
-      "Technical and content SEO strategies that get you found — and keep you found.",
-    tags: ["Technical SEO Audits", "Content Strategy", "Keyword Research", "Core Web Vitals"],
+      "SEO, AEO and GEO strategies that get you found in search and in AI answers — and keep you found.",
+    tags: ["Technical SEO Audits", "Answer Engine Optimization", "Generative Engine Optimization", "Content Strategy"],
     image: "/services-landing-page/seo-aeo-geo.png",
     imageAlt: "Wooden blocks spelling SEO under a magnifying glass, with blocks for AEO, GEO, ranking, traffic, content and analysis",
     imageFit: "contain",
