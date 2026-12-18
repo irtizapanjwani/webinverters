@@ -330,7 +330,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       body: "Web Inventers brings technical SEO, keyword research, content, on-page optimization, local search and analytics together to grow visibility shaped around your market, your customers, and the searches that lead to business.",
     },
     showcase: {
-      image: "/services-landing-page/seofinal.png",
+      image: "/services-landing-page/seo-aeo-geo.png",
       label: "SEO services",
       tabsLabel: "Kinds of SEO",
       tabs: [

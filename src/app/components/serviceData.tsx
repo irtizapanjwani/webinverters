@@ -87,8 +87,8 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Technical and content SEO strategies that get you found — and keep you found.",
     tags: ["Technical SEO Audits", "Content Strategy", "Keyword Research", "Core Web Vitals"],
-    image: "/services-landing-page/seofinal.png",
-    imageAlt: "SEO analytics dashboard with charts and metrics",
+    image: "/services-landing-page/seo-aeo-geo.png",
+    imageAlt: "Wooden blocks spelling SEO under a magnifying glass, with blocks for AEO, GEO, ranking, traffic, content and analysis",
     imageFit: "contain",
   },
   {
