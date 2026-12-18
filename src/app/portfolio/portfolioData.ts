@@ -324,7 +324,7 @@ export const PROJECTS: Project[] = [
     tagline: "A bohemian fashion label's store, from Venice Beach to your door.",
     summary:
       "An online store for RAGA, a Los Angeles fashion brand with bohemian clothing for women and shirts and jackets for men, with seasonal collections, best sellers and the brand's story.",
-    screenshot: { src: "/portfolio/raga-full.webp", w: 1309, h: 6281 },
+    screenshot: { src: "/portfolio/raga-full.webp", w: 1309, h: 6330 },
     cover: { src: "/portfolio/raga-cover.webp", w: 1309, h: 888 },
     theme: { from: "#2b1a12", to: "#5a3626", accent: "#e9c9a8", glow: "#8a5a3c" },
     client: {
