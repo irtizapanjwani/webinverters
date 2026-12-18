@@ -3,7 +3,14 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-export type SelectOption = { value: string; label: string };
+export type SelectOption = {
+  value: string;
+  label: string;
+  /** Shorter text for the closed box, when the full label would not fit. */
+  short?: string;
+  /** Muted text shown at the right of the option in the open list. */
+  hint?: string;
+};
 
 type SelectFieldProps = {
   id: string;
@@ -19,6 +26,12 @@ type SelectFieldProps = {
    *  text inputs instead of keeping a second copy that can drift. */
   className?: string;
   ariaLabel?: string;
+  /** Classes for the wrapper, e.g. to keep a compact trigger from shrinking. */
+  rootClassName?: string;
+  /** Overrides how the open list is sized. By default it matches the trigger's
+   *  width; a narrow trigger can pass e.g. "left-0 w-max" so the full option
+   *  labels still show. */
+  listClassName?: string;
 };
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -80,6 +93,8 @@ export default function SelectField({
   invalid,
   className = "",
   ariaLabel,
+  rootClassName = "",
+  listClassName = "inset-x-0",
 }: SelectFieldProps) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -166,7 +181,7 @@ export default function SelectField({
   }
 
   return (
-    <div ref={rootRef} className="relative">
+    <div ref={rootRef} className={`relative ${rootClassName}`}>
       <button
         ref={triggerRef}
         type="button"
@@ -185,7 +200,7 @@ export default function SelectField({
         className={`flex items-center justify-between gap-3 text-left ${className}`}
       >
         <span className={`truncate ${selected ? "text-ink" : "text-ink-faint"}`}>
-          {selected ? selected.label : placeholder}
+          {selected ? (selected.short ?? selected.label) : placeholder}
         </span>
         <ChevronIcon open={open} />
       </button>
@@ -201,7 +216,7 @@ export default function SelectField({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full z-30 mt-2 max-h-64 origin-top overflow-y-auto rounded-[14px] border border-border bg-surface p-1.5 shadow-[0_24px_60px_-16px_rgba(11,17,32,0.3)]"
+            className={`absolute ${listClassName} top-full z-30 mt-2 max-h-64 origin-top overflow-y-auto rounded-[14px] border border-border bg-surface p-1.5 shadow-[0_24px_60px_-16px_rgba(11,17,32,0.3)]`}
           >
             {options.map((option, i) => {
               const isSelected = option.value === value;
@@ -224,7 +239,20 @@ export default function SelectField({
                   }`}
                 >
                   <span className="truncate">{option.label}</span>
-                  {isSelected && <CheckIcon />}
+                  {(option.hint || isSelected) && (
+                    <span className="flex shrink-0 items-center gap-2">
+                      {option.hint && (
+                        <span
+                          className={`tabular-nums ${
+                            isActive ? "text-white/80" : "text-ink-faint"
+                          }`}
+                        >
+                          {option.hint}
+                        </span>
+                      )}
+                      {isSelected && <CheckIcon />}
+                    </span>
+                  )}
                 </li>
               );
             })}
