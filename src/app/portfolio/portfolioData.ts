@@ -1,6 +1,6 @@
 /** Portfolio projects: client work with a live site. Each project has a
  *  real screenshot of its whole homepage in /public/portfolio, taken in a
- *  browser with nothing drawn on top, 800px wide, and `cover`, the same
+ *  browser with nothing drawn on top, about 1300 to 1385px wide, and `cover`, the same
  *  screenshot cut at the bottom of the site's hero section. Cards show the
  *  cover and scroll through the whole page on hover; the case study page
  *  scrolls through it on its own. `builtWith` is what the live site serves (checked from its
@@ -22,7 +22,7 @@ export type Project = {
   tag: string;
   tagline: string;
   summary: string;
-  /** The whole homepage, top to bottom, 800px wide. */
+  /** The whole homepage, top to bottom, about 1300 to 1385px wide. */
   screenshot: Shot;
   /** The hero section only, cut from `screenshot` (card covers). */
   cover: Cover;
@@ -46,8 +46,8 @@ export const PROJECTS: Project[] = [
     tagline: "Building healthcare careers from entry level to clinical leadership.",
     summary:
       "A learning platform and website for a UK healthcare training academy, with separate journeys for individual learners, employers and trainers, and a learning system behind it that we carried from partly built to launch.",
-    screenshot: { src: "/portfolio/bwaraat-full.webp", w: 800, h: 2682 },
-    cover: { src: "/portfolio/bwaraat-cover.webp", w: 800, h: 557 },
+    screenshot: { src: "/portfolio/bwaraat-full.webp", w: 1385, h: 4837 },
+    cover: { src: "/portfolio/bwaraat-cover.webp", w: 1385, h: 964 },
     theme: { from: "#1f2a12", to: "#4d5d2a", accent: "#e0b84f", glow: "#8a9a4a" },
     client: {
       about:
@@ -94,8 +94,8 @@ export const PROJECTS: Project[] = [
     tagline: "One clear home for a company working across eight industries.",
     summary:
       "A corporate website for an Abuja-based group spanning trade, real estate, healthcare, agriculture, telecoms and consultancy, with a member registration flow for its Home Bridge Cooperative.",
-    screenshot: { src: "/portfolio/vekat-full.webp", w: 800, h: 3013 },
-    cover: { src: "/portfolio/vekat-cover.webp", w: 800, h: 500 },
+    screenshot: { src: "/portfolio/vekat-full.webp", w: 1385, h: 5201 },
+    cover: { src: "/portfolio/vekat-cover.webp", w: 1385, h: 866 },
     theme: { from: "#0b2a1c", to: "#1d5a3a", accent: "#e3a93a", glow: "#2f7a50" },
     client: {
       about:
@@ -142,8 +142,8 @@ export const PROJECTS: Project[] = [
     tagline: "Helping the diaspora and people at home save, invest and build together.",
     summary:
       "A member platform for a diaspora–local development cooperative, making membership, cohorts and contributions simple to follow from anywhere in the world.",
-    screenshot: { src: "/portfolio/homebridge-full-v2.webp", w: 800, h: 4512 },
-    cover: { src: "/portfolio/homebridge-cover.webp", w: 800, h: 621 },
+    screenshot: { src: "/portfolio/homebridge-full-v2.webp", w: 1385, h: 8128 },
+    cover: { src: "/portfolio/homebridge-cover.webp", w: 1385, h: 1075 },
     theme: { from: "#2a2410", to: "#7a6a2e", accent: "#f3e3b0", glow: "#c9a94a" },
     client: {
       about:
@@ -190,8 +190,8 @@ export const PROJECTS: Project[] = [
     tagline: "A UK online pharmacy where booking, prescriptions and shopping live together.",
     summary:
       "A healthcare platform for a GPhC-registered UK pharmacy: online consultations, real-time appointment booking, repeat prescriptions and a pharmacy shop with secure payments, moved onto the client's own hosting.",
-    screenshot: { src: "/portfolio/jrapha-full.webp", w: 800, h: 4551 },
-    cover: { src: "/portfolio/jrapha-cover.webp", w: 800, h: 509 },
+    screenshot: { src: "/portfolio/jrapha-full.webp", w: 1385, h: 9360 },
+    cover: { src: "/portfolio/jrapha-cover.webp", w: 1385, h: 881 },
     theme: { from: "#0a3a2b", to: "#178a5f", accent: "#7fe3b5", glow: "#22b07a" },
     client: {
       about:
@@ -238,8 +238,8 @@ export const PROJECTS: Project[] = [
     tagline: "A toy shop that helps parents find the right toy for their child's age.",
     summary:
       "An online toy store for families in Lebanon, with shopping by age, educational boxes, bundles and an \"Ask Smarty\" quiz that suggests toys.",
-    screenshot: { src: "/portfolio/smartyparrot-full.webp", w: 800, h: 2402 },
-    cover: { src: "/portfolio/smartyparrot-cover.webp", w: 800, h: 488, x: 10 },
+    screenshot: { src: "/portfolio/smartyparrot-full.webp", w: 1309, h: 3931 },
+    cover: { src: "/portfolio/smartyparrot-cover.webp", w: 1309, h: 798, x: 10 },
     theme: { from: "#0b5f5a", to: "#0f8c83", accent: "#f6784f", glow: "#14b0a4" },
     client: {
       about:
@@ -281,8 +281,8 @@ export const PROJECTS: Project[] = [
     tagline: "A clear story for agentic AI and contact-center solutions.",
     summary:
       "A company website for Amplify Total Experience, which builds agentic AI and contact-center solutions on AWS (Amazon Connect) and Zoom, with results, a customer case study and partner credentials.",
-    screenshot: { src: "/portfolio/amplify-full.webp", w: 800, h: 3554 },
-    cover: { src: "/portfolio/amplify-cover.webp", w: 800, h: 450, x: 15 },
+    screenshot: { src: "/portfolio/amplify-full.webp", w: 1385, h: 6311 },
+    cover: { src: "/portfolio/amplify-cover.webp", w: 1385, h: 779, x: 15 },
     theme: { from: "#14161c", to: "#2b2f38", accent: "#f7941d", glow: "#5a4a3a" },
     client: {
       about:
@@ -324,8 +324,8 @@ export const PROJECTS: Project[] = [
     tagline: "A bohemian fashion label's store, from Venice Beach to your door.",
     summary:
       "An online store for RAGA, a Los Angeles fashion brand with bohemian clothing for women and shirts and jackets for men, with seasonal collections, best sellers and the brand's story.",
-    screenshot: { src: "/portfolio/raga-full.webp", w: 800, h: 3838 },
-    cover: { src: "/portfolio/raga-cover.webp", w: 800, h: 543 },
+    screenshot: { src: "/portfolio/raga-full.webp", w: 1309, h: 6281 },
+    cover: { src: "/portfolio/raga-cover.webp", w: 1309, h: 888 },
     theme: { from: "#2b1a12", to: "#5a3626", accent: "#e9c9a8", glow: "#8a5a3c" },
     client: {
       about:
@@ -367,8 +367,8 @@ export const PROJECTS: Project[] = [
     tagline: "Luxury rental homes in Jersey City, shown the way they feel to live in.",
     summary:
       "A leasing website for Le Léo, a collection of luxury rental residences in Journal Square, Jersey City, with studios and one and two bedroom homes, amenities, the neighborhood and an enquiry form.",
-    screenshot: { src: "/portfolio/leleo-full.webp", w: 800, h: 4316 },
-    cover: { src: "/portfolio/leleo-cover.webp", w: 800, h: 557 },
+    screenshot: { src: "/portfolio/leleo-full.webp", w: 1309, h: 7062 },
+    cover: { src: "/portfolio/leleo-cover.webp", w: 1309, h: 911 },
     theme: { from: "#0b2a5b", to: "#1a3f7a", accent: "#c2502a", glow: "#3a5f9c" },
     client: {
       about:
@@ -410,8 +410,8 @@ export const PROJECTS: Project[] = [
     tagline: "Financial services for renters, explained for both sides of the lease.",
     summary:
       "The marketing website for Jetty, a financial services company for real estate, presenting its deposit replacement, renters insurance and credit building products to renters and property managers.",
-    screenshot: { src: "/portfolio/jetty-full.webp", w: 800, h: 6266 },
-    cover: { src: "/portfolio/jetty-cover.webp", w: 800, h: 783 },
+    screenshot: { src: "/portfolio/jetty-full.webp", w: 1309, h: 10252 },
+    cover: { src: "/portfolio/jetty-cover.webp", w: 1309, h: 1281 },
     theme: { from: "#1e2340", to: "#2b3157", accent: "#00c9b7", glow: "#3fd6c8" },
     client: {
       about:
