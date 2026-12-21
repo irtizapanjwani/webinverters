@@ -29,6 +29,11 @@ const BUDGET_MIN = BUDGET_STEPS[0];
 const BUDGET_MAX = BUDGET_STEPS[BUDGET_STEPS.length - 1];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Laptop and phone picture in the blue panel. Already sized and compressed
+ *  (800px webp), so it is served as is rather than through the image
+ *  optimizer, and fetched ahead of time so it is ready when the popup opens. */
+const DEVICES_SRC = "/lead-popup/devices.webp";
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([type="hidden"]), textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -91,6 +96,29 @@ export default function LeadPopup() {
   const close = useCallback(() => {
     setOpen(false);
     setClosedAt(Date.now());
+  }, []);
+
+  /* Fetch and decode the device picture while the visitor reads the page, so
+     it shows at once when the popup opens. The panel that holds it only
+     appears from the md breakpoint, so phones skip the download. */
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    let done = false;
+    const load = () => {
+      if (done) return;
+      done = true;
+      const img = new window.Image();
+      img.src = DEVICES_SRC;
+      img.decode?.().catch(() => {});
+    };
+    const hasIdle = "requestIdleCallback" in window;
+    const idle = hasIdle ? window.requestIdleCallback(load, { timeout: 4000 }) : window.setTimeout(load, 2000);
+    window.addEventListener(OPEN_EVENT, load);
+    return () => {
+      if (hasIdle) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+      window.removeEventListener(OPEN_EVENT, load);
+    };
   }, []);
 
   /* Opened on demand by openLeadPopup() — the landing page's quote buttons.
@@ -240,11 +268,11 @@ export default function LeadPopup() {
                 transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Image
-                  src="/lead-popup/devices.webp"
+                  src={DEVICES_SRC}
                   alt="The Web Inventers website on a laptop and a phone"
-                  width={900}
-                  height={618}
-                  sizes="(min-width: 768px) 440px, 1px"
+                  width={800}
+                  height={549}
+                  unoptimized
                   className="h-auto w-full"
                 />
               </motion.div>
