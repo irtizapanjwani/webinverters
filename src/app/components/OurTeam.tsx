@@ -20,6 +20,9 @@ type Member = {
   /** CSS object-position for the square crop, so the face sits in frame on
    *  photos that are taller or wider than the card. */
   focus?: string;
+  /** Scale-up for photos taken from further back, so the face fills the
+   *  card like the close-ups beside it. Grows from the focus point. */
+  zoom?: number;
 };
 
 const unsplash = (id: string) =>
@@ -36,37 +39,37 @@ const pexels = (id: number) =>
  *  member (photo in /public/team/) before this page goes live: a visitor will
  *  read these as the people they would be working with.
  *
- *  The portraits are picked to match Natalie Rivera's: real photographer
- *  headshots on a plain grey or neutral backdrop in soft natural light, not
- *  polished corporate shots. Source page for each:
- *    Ethan Brooks    https://www.pexels.com/photo/7597466/
+ *  The portraits are picked to match Natalie Rivera's: real
+ *  everyday portraits in soft natural light against plain walls or at home,
+ *  not posed studio or corporate shots. Source page for each:
+ *    Ethan Brooks    https://www.pexels.com/photo/5901635/
  *    Sofia Martinez  https://www.pexels.com/photo/4584056/
- *    Megan Walsh     https://www.pexels.com/photo/30468675/
+ *    Megan Walsh     https://www.pexels.com/photo/35250757/
  *    Grace Kim       https://www.pexels.com/photo/6311049/
- *    Richard Hayes   https://www.pexels.com/photo/7322303/
+ *    Richard Hayes   https://www.pexels.com/photo/40409558/
  *    Emily Carter    https://www.pexels.com/photo/36763539/
- *    Jordan Ellis    https://www.pexels.com/photo/11357052/
+ *    Jordan Ellis    https://www.pexels.com/photo/7562141/
  *    Natalie Rivera  Unsplash image photo-1609436132311-e4b0c9370469 (Unsplash licence, kept as before)
- *    Chris Walker    https://www.pexels.com/photo/36764487/
- *    Ryan Cooper     https://www.pexels.com/photo/10078861/
- *    Nick Alvarez    https://www.pexels.com/photo/13026081/
- *    Raj Patel       https://www.pexels.com/photo/2232981/
+ *    Chris Walker    https://www.pexels.com/photo/7477748/
+ *    Ryan Cooper     https://www.pexels.com/photo/7180322/
+ *    Nick Alvarez    https://www.pexels.com/photo/5931195/
+ *    Raj Patel       https://www.pexels.com/photo/6102858/
  *
  *  Keep at least seven or so: the row has to be wider than the screen for the
  *  sideways travel to have anywhere to go. */
 const TEAM: Member[] = [
-  { name: "Ethan Brooks", role: "Creative Director", photo: pexels(7597466), focus: "50% 25%" },
+  { name: "Ethan Brooks", role: "Creative Director", photo: pexels(5901635), focus: "50% 38%" },
   { name: "Sofia Martinez", role: "Project Lead", photo: pexels(4584056), focus: "50% 20%" },
-  { name: "Megan Walsh", role: "Lead Developer", photo: pexels(30468675), focus: "50% 25%" },
+  { name: "Megan Walsh", role: "Lead Developer", photo: pexels(35250757), focus: "50% 32%" },
   { name: "Grace Kim", role: "UX/UI Designer", photo: pexels(6311049), focus: "50% 20%" },
-  { name: "Richard Hayes", role: "Operations Director", photo: pexels(7322303), focus: "50% 22%" },
+  { name: "Richard Hayes", role: "Operations Director", photo: pexels(40409558), focus: "40% 48%", zoom: 1.35 },
   { name: "Emily Carter", role: "Brand Strategist", photo: pexels(36763539), focus: "48% 40%" },
-  { name: "Jordan Ellis", role: "Full-Stack Developer", photo: pexels(11357052), focus: "48% 50%" },
+  { name: "Jordan Ellis", role: "Full-Stack Developer", photo: pexels(7562141), focus: "50% 50%", zoom: 1.35 },
   { name: "Natalie Rivera", role: "Motion Designer", photo: unsplash("1609436132311-e4b0c9370469") },
-  { name: "Chris Walker", role: "Account Director", photo: pexels(36764487), focus: "50% 35%" },
-  { name: "Ryan Cooper", role: "SEO Specialist", photo: pexels(10078861), focus: "50% 18%" },
-  { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: pexels(13026081), focus: "50% 22%" },
-  { name: "Raj Patel", role: "Technical Lead", photo: pexels(2232981), focus: "50% 28%" },
+  { name: "Chris Walker", role: "Account Director", photo: pexels(7477748), focus: "50% 35%" },
+  { name: "Ryan Cooper", role: "SEO Specialist", photo: pexels(7180322), focus: "50% 22%" },
+  { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: pexels(5931195), focus: "50% 32%" },
+  { name: "Raj Patel", role: "Technical Lead", photo: pexels(6102858), focus: "50% 25%" },
 ];
 
 /** Card backgrounds, cycled. All drawn from the site palette — Signal Blue,
@@ -115,7 +118,11 @@ function TeamCard({ member, index }: { member: Member; index: number }) {
           fill
           sizes="215px"
           className="object-cover"
-          style={member.focus ? { objectPosition: member.focus } : undefined}
+          style={{
+            objectPosition: member.focus,
+            transform: member.zoom ? `scale(${member.zoom})` : undefined,
+            transformOrigin: member.focus,
+          }}
         />
       ) : (
         <Silhouette />
