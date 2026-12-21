@@ -3,6 +3,8 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PageHero from "../components/PageHero";
 import AboutStory from "../components/AboutStory";
+import AboutStats from "../components/AboutStats";
+import AboutIndustries from "../components/AboutIndustries";
 import OurTeam from "../components/OurTeam";
 import WhyUs from "../components/WhyUs";
 import FAQ from "../components/FAQ";
@@ -33,6 +35,13 @@ export default function AboutPage() {
 
         {/* Who We Are / Our Vision / Our Mission — pinned scroll story */}
         <AboutStory />
+
+        {/* "Digits Don't Lie" — the four track-record figures (grey band) */}
+        <AboutStats />
+
+        {/* Industries and technologies as compact scrolling rows (white band),
+            so the grey "Why Web Inventers" band still alternates after it */}
+        <AboutIndustries />
 
         {/* The landing page's "Why Web Inventers" section, with a clip in each
             testimonial card (the landing page keeps the plain cards).
