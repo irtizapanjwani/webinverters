@@ -242,8 +242,8 @@ export default function LeadPopup() {
                 <Image
                   src="/lead-popup/devices.webp"
                   alt="The Web Inventers website on a laptop and a phone"
-                  width={840}
-                  height={523}
+                  width={900}
+                  height={618}
                   sizes="(min-width: 768px) 440px, 1px"
                   className="h-auto w-full"
                 />
