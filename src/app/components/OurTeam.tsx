@@ -45,8 +45,8 @@ const pexels = (id: number) =>
  *    Ethan Brooks    https://www.pexels.com/photo/6942776/
  *    Sofia Martinez  https://www.pexels.com/photo/4584056/
  *    Megan Walsh     Unsplash image photo-1589729132389-8f0e0b55b91e (Unsplash licence; the photo Emily had on the live site, chosen by Irtiza)
- *    Grace Kim       https://www.pexels.com/photo/6311049/
- *    Richard Hayes   https://www.pexels.com/photo/40409558/
+ *    Grace Kim       https://www.pexels.com/photo/6311048/ with its tiled wall swapped for plain light grey (Canva background remover), saved as /public/team/grace-kim.webp
+ *    Richard Hayes   https://www.pexels.com/photo/28494850/
  *    Emily Carter    Unsplash image photo-1758600434473-b8694347de49 (same woman as Pexels 36763539, face-cropped square so she fills the card)
  *    Jordan Ellis    https://www.pexels.com/photo/19140089/
  *    Natalie Rivera  Unsplash image photo-1609436132311-e4b0c9370469 (Unsplash licence, kept as before)
@@ -61,8 +61,8 @@ const TEAM: Member[] = [
   { name: "Ethan Brooks", role: "Creative Director", photo: pexels(6942776), focus: "50% 35%" },
   { name: "Sofia Martinez", role: "Project Lead", photo: pexels(4584056), focus: "50% 20%" },
   { name: "Megan Walsh", role: "Lead Developer", photo: unsplash("1589729132389-8f0e0b55b91e") },
-  { name: "Grace Kim", role: "UX/UI Designer", photo: pexels(6311049), focus: "50% 20%" },
-  { name: "Richard Hayes", role: "Operations Director", photo: pexels(40409558), focus: "40% 48%", zoom: 1.35 },
+  { name: "Grace Kim", role: "UX/UI Designer", photo: "/team/grace-kim.webp" },
+  { name: "Richard Hayes", role: "Operations Director", photo: pexels(28494850), focus: "52% 20%" },
   { name: "Emily Carter", role: "Brand Strategist", photo: unsplash("1758600434473-b8694347de49") },
   { name: "Jordan Ellis", role: "Full-Stack Developer", photo: pexels(19140089), focus: "48% 22%", zoom: 1.1 },
   { name: "Natalie Rivera", role: "Motion Designer", photo: unsplash("1609436132311-e4b0c9370469") },
