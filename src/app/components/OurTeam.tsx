@@ -44,7 +44,7 @@ const pexels = (id: number) =>
  *  not glossy studio or corporate shots. Source page for each:
  *    Ethan Brooks    https://www.pexels.com/photo/6942776/
  *    Sofia Martinez  https://www.pexels.com/photo/4584056/
- *    Megan Walsh     https://www.pexels.com/photo/9167549/
+ *    Megan Walsh     Unsplash image photo-1589729132389-8f0e0b55b91e (Unsplash licence; the photo Emily had on the live site, chosen by Irtiza)
  *    Grace Kim       https://www.pexels.com/photo/6311049/
  *    Richard Hayes   https://www.pexels.com/photo/40409558/
  *    Emily Carter    https://www.pexels.com/photo/36763539/
@@ -53,14 +53,14 @@ const pexels = (id: number) =>
  *    Chris Walker    https://www.pexels.com/photo/7477748/
  *    Ryan Cooper     https://www.pexels.com/photo/8727491/
  *    Nick Alvarez    https://www.pexels.com/photo/5931195/
- *    Raj Patel       https://www.pexels.com/photo/6102858/
+ *    Raj Patel       https://www.pexels.com/photo/31964260/
  *
  *  Keep at least seven or so: the row has to be wider than the screen for the
  *  sideways travel to have anywhere to go. */
 const TEAM: Member[] = [
   { name: "Ethan Brooks", role: "Creative Director", photo: pexels(6942776), focus: "50% 35%" },
   { name: "Sofia Martinez", role: "Project Lead", photo: pexels(4584056), focus: "50% 20%" },
-  { name: "Megan Walsh", role: "Lead Developer", photo: pexels(9167549), focus: "55% 15%" },
+  { name: "Megan Walsh", role: "Lead Developer", photo: unsplash("1589729132389-8f0e0b55b91e") },
   { name: "Grace Kim", role: "UX/UI Designer", photo: pexels(6311049), focus: "50% 20%" },
   { name: "Richard Hayes", role: "Operations Director", photo: pexels(40409558), focus: "40% 48%", zoom: 1.35 },
   { name: "Emily Carter", role: "Brand Strategist", photo: pexels(36763539), focus: "48% 40%" },
@@ -69,7 +69,7 @@ const TEAM: Member[] = [
   { name: "Chris Walker", role: "Account Director", photo: pexels(7477748), focus: "50% 35%" },
   { name: "Ryan Cooper", role: "SEO Specialist", photo: pexels(8727491), focus: "45% 20%", zoom: 1.7 },
   { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: pexels(5931195), focus: "50% 32%" },
-  { name: "Raj Patel", role: "Technical Lead", photo: pexels(6102858), focus: "50% 25%" },
+  { name: "Raj Patel", role: "Technical Lead", photo: pexels(31964260), focus: "50% 30%", zoom: 1.2 },
 ];
 
 /** Card backgrounds, cycled. All drawn from the site palette — Signal Blue,
