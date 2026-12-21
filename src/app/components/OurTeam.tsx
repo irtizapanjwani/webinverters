@@ -40,34 +40,34 @@ const pexels = (id: number) =>
  *  read these as the people they would be working with.
  *
  *  The portraits are picked to match Natalie Rivera's: real,
- *  everyday people photographed candidly in natural light,
- *  not posed studio or corporate shots. Source page for each:
- *    Ethan Brooks    https://www.pexels.com/photo/10931025/
+ *  everyday people, straight-on team-photo headshots in natural light,
+ *  not glossy studio or corporate shots. Source page for each:
+ *    Ethan Brooks    https://www.pexels.com/photo/6942776/
  *    Sofia Martinez  https://www.pexels.com/photo/4584056/
- *    Megan Walsh     https://www.pexels.com/photo/8067873/
+ *    Megan Walsh     https://www.pexels.com/photo/9167549/
  *    Grace Kim       https://www.pexels.com/photo/6311049/
  *    Richard Hayes   https://www.pexels.com/photo/40409558/
  *    Emily Carter    https://www.pexels.com/photo/36763539/
- *    Jordan Ellis    https://www.pexels.com/photo/17065344/
+ *    Jordan Ellis    https://www.pexels.com/photo/19140089/
  *    Natalie Rivera  Unsplash image photo-1609436132311-e4b0c9370469 (Unsplash licence, kept as before)
  *    Chris Walker    https://www.pexels.com/photo/7477748/
- *    Ryan Cooper     https://www.pexels.com/photo/14100537/
+ *    Ryan Cooper     https://www.pexels.com/photo/8727491/
  *    Nick Alvarez    https://www.pexels.com/photo/5931195/
  *    Raj Patel       https://www.pexels.com/photo/6102858/
  *
  *  Keep at least seven or so: the row has to be wider than the screen for the
  *  sideways travel to have anywhere to go. */
 const TEAM: Member[] = [
-  { name: "Ethan Brooks", role: "Creative Director", photo: pexels(10931025), focus: "55% 30%", zoom: 1.3 },
+  { name: "Ethan Brooks", role: "Creative Director", photo: pexels(6942776), focus: "50% 35%" },
   { name: "Sofia Martinez", role: "Project Lead", photo: pexels(4584056), focus: "50% 20%" },
-  { name: "Megan Walsh", role: "Lead Developer", photo: pexels(8067873), focus: "55% 35%", zoom: 1.3 },
+  { name: "Megan Walsh", role: "Lead Developer", photo: pexels(9167549), focus: "55% 15%" },
   { name: "Grace Kim", role: "UX/UI Designer", photo: pexels(6311049), focus: "50% 20%" },
   { name: "Richard Hayes", role: "Operations Director", photo: pexels(40409558), focus: "40% 48%", zoom: 1.35 },
   { name: "Emily Carter", role: "Brand Strategist", photo: pexels(36763539), focus: "48% 40%" },
-  { name: "Jordan Ellis", role: "Full-Stack Developer", photo: pexels(17065344), focus: "50% 33%", zoom: 1.2 },
+  { name: "Jordan Ellis", role: "Full-Stack Developer", photo: pexels(19140089), focus: "48% 22%", zoom: 1.1 },
   { name: "Natalie Rivera", role: "Motion Designer", photo: unsplash("1609436132311-e4b0c9370469") },
   { name: "Chris Walker", role: "Account Director", photo: pexels(7477748), focus: "50% 35%" },
-  { name: "Ryan Cooper", role: "SEO Specialist", photo: pexels(14100537), focus: "47% 25%", zoom: 1.35 },
+  { name: "Ryan Cooper", role: "SEO Specialist", photo: pexels(8727491), focus: "45% 20%", zoom: 1.7 },
   { name: "Nick Alvarez", role: "Digital Marketing Specialist", photo: pexels(5931195), focus: "50% 32%" },
   { name: "Raj Patel", role: "Technical Lead", photo: pexels(6102858), focus: "50% 25%" },
 ];
