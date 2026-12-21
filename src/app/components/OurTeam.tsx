@@ -47,7 +47,7 @@ const pexels = (id: number) =>
  *    Megan Walsh     Unsplash image photo-1589729132389-8f0e0b55b91e (Unsplash licence; the photo Emily had on the live site, chosen by Irtiza)
  *    Grace Kim       https://www.pexels.com/photo/6311049/
  *    Richard Hayes   https://www.pexels.com/photo/40409558/
- *    Emily Carter    https://www.pexels.com/photo/36763539/
+ *    Emily Carter    Unsplash image photo-1758600434473-b8694347de49 (same woman as Pexels 36763539, face-cropped square so she fills the card)
  *    Jordan Ellis    https://www.pexels.com/photo/19140089/
  *    Natalie Rivera  Unsplash image photo-1609436132311-e4b0c9370469 (Unsplash licence, kept as before)
  *    Chris Walker    https://www.pexels.com/photo/7477748/
@@ -63,7 +63,7 @@ const TEAM: Member[] = [
   { name: "Megan Walsh", role: "Lead Developer", photo: unsplash("1589729132389-8f0e0b55b91e") },
   { name: "Grace Kim", role: "UX/UI Designer", photo: pexels(6311049), focus: "50% 20%" },
   { name: "Richard Hayes", role: "Operations Director", photo: pexels(40409558), focus: "40% 48%", zoom: 1.35 },
-  { name: "Emily Carter", role: "Brand Strategist", photo: pexels(36763539), focus: "48% 40%" },
+  { name: "Emily Carter", role: "Brand Strategist", photo: unsplash("1758600434473-b8694347de49") },
   { name: "Jordan Ellis", role: "Full-Stack Developer", photo: pexels(19140089), focus: "48% 22%", zoom: 1.1 },
   { name: "Natalie Rivera", role: "Motion Designer", photo: unsplash("1609436132311-e4b0c9370469") },
   { name: "Chris Walker", role: "Account Director", photo: pexels(7477748), focus: "50% 35%" },
