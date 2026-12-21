@@ -64,6 +64,7 @@
   --animate-pulse-orb: pulse-orb 6s ease-in-out infinite;
   --animate-float-node: float-node 7s ease-in-out infinite;
   --animate-marquee: marquee 14s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 14s linear infinite;
   --animate-marquee-vertical: marquee-vertical 40s linear infinite;
 }
 
@@ -140,6 +141,23 @@
     transform: translateX(-50%);
   }
 }
+/* The same loop, travelling left to right — for a second row that runs
+   against the first. */
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* A section can stop all its rows at once — its pause button, or the section
+   leaving the viewport, sets this attribute. */
+[data-marquee-paused] .marquee-track {
+  animation-play-state: paused;
+}
+
 @keyframes star-fall {
   0% {
     opacity: 1;
@@ -301,6 +319,7 @@
   .animate-pulse-orb,
   .animate-float-node,
   .animate-marquee,
+  .animate-marquee-reverse,
   .animate-marquee-vertical {
     animation-play-state: paused;
   }
