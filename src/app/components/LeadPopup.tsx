@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { PRIMARY_SURFACE, TRANSITION } from "./Button";
@@ -232,7 +233,21 @@ export default function LeadPopup() {
               <p className="relative mt-5 max-w-[320px] text-[17px] leading-[1.55] text-white/90">
                 We&apos;ll reach out shortly to arrange a conversation about your goals and how we can support them.
               </p>
-              <BrandMark3D reduce={!!reduce} />
+              {/* Laptop and phone showing the Web Inventers site itself */}
+              <motion.div
+                className="relative mt-auto -mr-5 pt-8"
+                animate={reduce ? undefined : { y: [0, -6, 0] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <Image
+                  src="/lead-popup/devices.webp"
+                  alt="The Web Inventers website on a laptop and a phone"
+                  width={840}
+                  height={523}
+                  sizes="(min-width: 768px) 440px, 1px"
+                  className="h-auto w-full"
+                />
+              </motion.div>
             </div>
 
             {/* ---- Right: form ---- */}
