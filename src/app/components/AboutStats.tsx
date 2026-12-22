@@ -112,12 +112,12 @@ function tr(phase: Phase, props: string, ms: number, delay = 0): CSSProperties {
 function Timeline({ phase }: { phase: Phase }) {
   const on = phase !== "rewound";
   const stops = [
-    { year: "2023", note: "Team forms", at: 0, align: "left" },
-    { year: "2024", note: "Brand launches", at: 40, align: "center" },
-    { year: "Today", note: "Still building", at: 100, align: "right" },
+    { year: "2023", note: "Team", at: 0, align: "left" },
+    { year: "2024", note: "Brand launch", at: 45, align: "center" },
+    { year: "Today", note: "Growing", at: 100, align: "right" },
   ] as const;
   return (
-    <div className="relative h-[64px]" aria-hidden="true">
+    <div className="relative h-[52px]" aria-hidden="true">
       <div className="absolute top-[4px] right-0 left-0 h-[3px] rounded-full bg-surface-2" />
       <div
         className="absolute top-[4px] right-0 left-0 h-[3px] origin-left rounded-full bg-accent"
@@ -141,7 +141,7 @@ function Timeline({ phase }: { phase: Phase }) {
               style={{ opacity: on ? 1 : 0, ...tr(phase, "opacity", 500, delay + 100) }}
             >
               <span className="block font-mono text-[12px] font-medium text-ink">{s.year}</span>
-              <span className="block text-[11.5px] text-ink-faint">{s.note}</span>
+              <span className="block text-[11px] text-ink-faint">{s.note}</span>
             </span>
           </div>
         );
@@ -154,7 +154,7 @@ function Timeline({ phase }: { phase: Phase }) {
 function CrewGrid({ phase }: { phase: Phase }) {
   const on = phase !== "rewound";
   return (
-    <div className="grid w-full max-w-[290px] grid-cols-[repeat(20,minmax(0,1fr))] gap-[4px] sm:gap-[5px]" aria-hidden="true">
+    <div className="grid w-full max-w-[260px] grid-cols-[repeat(20,minmax(0,1fr))] gap-[3px]" aria-hidden="true">
       {Array.from({ length: 100 }, (_, i) => {
         const row = Math.floor(i / 20);
         const col = i % 20;
@@ -178,7 +178,7 @@ function CrewGrid({ phase }: { phase: Phase }) {
 function ProjectDial({ phase, value }: { phase: Phase; value: number }) {
   const on = phase !== "rewound";
   return (
-    <div className="relative size-[124px] shrink-0 sm:size-[136px]" aria-hidden="true">
+    <div className="relative size-[72px] shrink-0" aria-hidden="true">
       <svg viewBox="0 0 120 120" className="size-full">
         {Array.from({ length: 100 }, (_, i) => {
           const a = (i / 100) * Math.PI * 2 - Math.PI / 2;
@@ -192,7 +192,7 @@ function ProjectDial({ phase, value }: { phase: Phase; value: number }) {
               y1={(60 + r1 * Math.sin(a)).toFixed(2)}
               x2={(60 + r2 * Math.cos(a)).toFixed(2)}
               y2={(60 + r2 * Math.sin(a)).toFixed(2)}
-              strokeWidth={long ? 2 : 1.4}
+              strokeWidth={long ? 2.6 : 1.8}
               strokeLinecap="round"
               className="stroke-accent"
               style={{ opacity: on ? 1 : 0.14, ...tr(phase, "opacity", 220, 100 + i * 14) }}
@@ -208,11 +208,11 @@ function ProjectDial({ phase, value }: { phase: Phase; value: number }) {
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="size-6 text-accent-2"
+          className="size-4 text-accent-2"
         >
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
-        <span className="mt-1 font-mono text-[11px] tracking-[0.06em] text-ink-faint tabular-nums">
+        <span className="mt-0.5 font-mono text-[9px] tracking-[0.04em] text-ink-faint tabular-nums">
           {String(value).padStart(3, "0")}
         </span>
       </span>
@@ -225,27 +225,27 @@ function RevenueBar({ phase }: { phase: Phase }) {
   const on = phase !== "rewound";
   return (
     <div aria-hidden="true">
-      <div className="relative h-11 overflow-hidden rounded-[12px] border border-border bg-surface-2">
+      <div className="relative h-8 overflow-hidden rounded-[10px] border border-border bg-surface-2">
         <div
-          className="absolute inset-y-0 left-0 w-[85%] origin-left rounded-[11px] bg-accent"
+          className="absolute inset-y-0 left-0 w-[85%] origin-left rounded-[9px] bg-accent"
           style={{ transform: `scaleX(${on ? 1 : 0})`, ...tr(phase, "transform", 1500) }}
         />
         <span
-          className="absolute inset-y-0 left-[85%] flex -translate-x-full items-center pr-3 font-mono text-[12px] font-medium text-white"
+          className="absolute inset-y-0 left-[85%] flex -translate-x-full items-center pr-2.5 font-mono text-[11px] font-medium text-white"
           style={{ opacity: on ? 1 : 0, ...tr(phase, "opacity", 400, 1300) }}
         >
           85%
         </span>
-        <span className="absolute inset-y-0 right-0 flex w-[15%] items-center justify-center font-mono text-[12px] text-ink-faint">
+        <span className="absolute inset-y-0 right-0 flex w-[15%] items-center justify-center font-mono text-[11px] text-ink-faint">
           15%
         </span>
       </div>
-      <div className="mt-2.5 flex justify-between text-[11.5px] text-ink-faint">
+      <div className="mt-2 flex justify-between text-[11px] text-ink-faint">
         <span className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-accent" /> Long-term clients
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full border border-border-strong bg-surface-2" /> Everyone else
+          <span className="size-2 rounded-full border border-border-strong bg-surface-2" /> Other
         </span>
       </div>
     </div>
@@ -256,49 +256,40 @@ function RevenueBar({ phase }: { phase: Phase }) {
 
 function Figure({ value, suffix }: { value: number; suffix: string }) {
   return (
-    <p className="font-display text-[clamp(52px,6.2vw,88px)] leading-[0.9] font-extrabold tracking-[-0.04em] text-ink tabular-nums">
+    <p className="font-display text-[clamp(38px,3.6vw,52px)] leading-[0.95] font-extrabold tracking-[-0.04em] text-ink tabular-nums">
       {value}
       <span className="text-accent-2">{suffix}</span>
     </p>
   );
 }
 
-function Card({
-  index,
-  label,
-  body,
-  className = "",
-  children,
-}: {
-  index: number;
-  label: string;
-  body: string;
-  className?: string;
-  children: ReactNode;
-}) {
+function Card({ index, body, children }: { index: number; body: string; children: ReactNode }) {
   return (
-    <article
-      className={`group relative flex flex-col rounded-[18px] border border-border bg-bg p-6 transition-[transform,border-color] duration-300 ease-[cubic-bezier(.2,.7,.3,1)] hover:-translate-y-1 hover:border-border-strong sm:p-8 ${className}`}
-    >
-      <div className="mb-6 flex items-center gap-3">
-        <span className="font-mono text-[12px] tracking-[0.06em] text-accent-2">{String(index + 1).padStart(2, "0")}</span>
-        <span className="h-px w-6 bg-border-strong transition-[width,background-color] duration-300 group-hover:w-10 group-hover:bg-accent" />
-        <h3 className="text-[13px] font-semibold tracking-[0.08em] text-ink uppercase">{label}</h3>
+    <article className="group relative flex flex-col rounded-[18px] border border-border bg-bg p-5 transition-[transform,border-color] duration-300 ease-[cubic-bezier(.2,.7,.3,1)] hover:-translate-y-1 hover:border-border-strong">
+      <div className="mb-4 flex items-center gap-2.5">
+        <span className="font-mono text-[11px] tracking-[0.06em] text-accent-2">{String(index + 1).padStart(2, "0")}</span>
+        <span className="h-px w-5 bg-border-strong transition-[width,background-color] duration-300 group-hover:w-8 group-hover:bg-accent" />
       </div>
       {children}
-      <p className="mt-6 max-w-[580px] text-[14px] leading-[1.65] text-ink-dim">{body}</p>
+      <p className="mt-2 text-[13px] leading-[1.6] text-ink-dim">{body}</p>
     </article>
   );
 }
 
 export default function AboutStats() {
   const { ref, phase, values } = useReveal();
-  const [years, people, projects, revenue] = STATS;
+
+  const instruments = [
+    <Timeline key="t" phase={phase} />,
+    <CrewGrid key="c" phase={phase} />,
+    <ProjectDial key="d" phase={phase} value={values[2]} />,
+    <RevenueBar key="r" phase={phase} />,
+  ];
 
   return (
-    <section className="bg-bg-alt py-16 lg:py-24" aria-labelledby="about-stats-heading">
+    <section className="bg-bg-alt py-14 lg:py-20" aria-labelledby="about-stats-heading">
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
-        <div className="mx-auto mb-10 max-w-[760px] text-center lg:mb-14">
+        <div className="mx-auto mb-8 max-w-[760px] text-center lg:mb-10">
           <span className="mb-2.5 block text-xs font-bold tracking-[0.18em] text-accent-2 uppercase">Our Track Record</span>
           <h2
             id="about-stats-heading"
@@ -308,36 +299,16 @@ export default function AboutStats() {
           </h2>
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
-          <Card index={0} label={years.label} body={years.body} className="lg:col-span-7">
-            <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:gap-10">
-              <Figure value={values[0]} suffix={years.suffix} />
-              <div className="min-w-0 flex-1 sm:pb-1">
-                <Timeline phase={phase} />
+        <div ref={ref} className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {STATS.map((s, i) => (
+            <Card key={s.label} index={i} body={s.body}>
+              <Figure value={values[i]} suffix={s.suffix} />
+              <h3 className="mt-1.5 text-[14px] leading-snug font-semibold text-ink">{s.label}</h3>
+              <div className="mt-4 flex h-[72px] items-center">
+                <div className="w-full">{instruments[i]}</div>
               </div>
-            </div>
-          </Card>
-
-          <Card index={1} label={people.label} body={people.body} className="lg:col-span-5">
-            <div className="flex flex-col gap-6">
-              <Figure value={values[1]} suffix={people.suffix} />
-              <CrewGrid phase={phase} />
-            </div>
-          </Card>
-
-          <Card index={2} label={projects.label} body={projects.body} className="lg:col-span-5">
-            <div className="flex items-center justify-between gap-6">
-              <Figure value={values[2]} suffix={projects.suffix} />
-              <ProjectDial phase={phase} value={values[2]} />
-            </div>
-          </Card>
-
-          <Card index={3} label={revenue.label} body={revenue.body} className="lg:col-span-7">
-            <div className="flex flex-col gap-7">
-              <Figure value={values[3]} suffix={revenue.suffix} />
-              <RevenueBar phase={phase} />
-            </div>
-          </Card>
+            </Card>
+          ))}
         </div>
       </div>
     </section>
