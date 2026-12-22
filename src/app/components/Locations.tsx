@@ -3,10 +3,13 @@
 import Image from "next/image";
 
 /** Each card names a country and the city it operates from. Street-level
- *  detail is still outstanding: add it to `line`. */
+ *  detail is still outstanding: add it to `line`. Flags are the 3:2 SVGs
+ *  from country-flag-icons (MIT), copied into /public/flags. */
 const LOCATIONS = [
   {
     country: "USA",
+    flag: "/flags/us.svg",
+    flagAlt: "Flag of United States",
     badge: "Head Office",
     line: "New York",
     image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=900&q=80",
@@ -14,6 +17,8 @@ const LOCATIONS = [
   },
   {
     country: "UK",
+    flag: "/flags/gb.svg",
+    flagAlt: "Flag of United Kingdom",
     badge: null,
     line: "London",
     image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=900&q=80",
@@ -21,6 +26,8 @@ const LOCATIONS = [
   },
   {
     country: "Canada",
+    flag: "/flags/ca.svg",
+    flagAlt: "Flag of Canada",
     badge: null,
     line: "Toronto",
     image: "https://images.unsplash.com/photo-1517935706615-2717063c2225?w=900&q=80",
@@ -28,6 +35,8 @@ const LOCATIONS = [
   },
   {
     country: "UAE",
+    flag: "/flags/ae.svg",
+    flagAlt: "Flag of United Arab Emirates",
     badge: null,
     line: "Dubai",
     image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=900&q=80",
@@ -88,7 +97,15 @@ export default function Locations() {
                     {location.badge}
                   </span>
                 )}
-                <h3 className="mb-2.5 font-display text-[clamp(22px,2vw,28px)] leading-[1.1] font-bold text-white">
+                <h3 className="mb-2.5 flex items-center gap-3 font-display text-[clamp(22px,2vw,28px)] leading-[1.1] font-bold text-white">
+                  <Image
+                    src={location.flag}
+                    alt={location.flagAlt}
+                    width={30}
+                    height={20}
+                    unoptimized
+                    className="h-[20px] w-[30px] shrink-0 rounded-[4px] object-cover ring-1 ring-white/30"
+                  />
                   {location.country}
                 </h3>
                 <address className="text-[14px] leading-[1.5] text-white/75 not-italic">
