@@ -11,34 +11,33 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
  * instruments draw in once, as the section scrolls into view, alongside the
  * count-up.
  *
- * Figures are Web Inventers' own. The body copy is a placeholder until the
- * client sends final text (Dec 2026) — swap it in STATS without touching
- * the figures.
+ * Figures and copy are Web Inventers' own (final copy from the client,
+ * Dec 2026).
  */
 const STATS = [
   {
     value: 4,
     suffix: "+",
     label: "Years in IT",
-    body: "Our journey began in 2023, when our team started working in the industry and building valuable experience. After years of dedication and growth, we launched our brand in 2024 to deliver our services with a clear vision and professional identity.",
+    body: "Our story began in 2023, when we started building industry experience and developing our expertise. In 2024, we established our brand, bringing that experience together under a clear vision and a commitment to delivering professional services.",
   },
   {
     value: 100,
     suffix: "+",
     label: "Professionals",
-    body: "All successful deliveries depend on dedicated teams that work together to achieve their goals. Our 100+ professionals bring deep expertise and relentless dedication to every project, no matter the scale, complexity, or deadline.",
+    body: "Our team brings together diverse expertise, practical industry knowledge, and a shared commitment to delivering results. With over 100 skilled professionals, we provide the capabilities, collaboration, and reliability needed to take on complex projects, meet demanding deadlines, and deliver consistent quality.",
   },
   {
     value: 100,
     suffix: "+",
     label: "Success Stories",
-    body: "We have delivered 100+ projects across multiple industries, consistently exceeding client expectations. Every success story in our portfolio is a testament to the trust our clients place in us.",
+    body: "100+ projects successfully delivered across multiple industries, built on a commitment to understanding our clients' needs and delivering solutions that create lasting value. Every project reflects the trust we have earned, our focus on quality, and our dedication to building long-term client relationships.",
   },
   {
     value: 85,
     suffix: "%",
     label: "Revenue from Long-Term Clients",
-    body: "Our clients establish ongoing relationships with us because they contract our services multiple times. The work we produce generates positive results while our long-term partnerships account for 85% of our revenue.",
+    body: "85% of our revenue comes from long-term client partnerships, reflecting the trust and confidence clients place in our services. Through consistent delivery, measurable results, and a clear understanding of their evolving needs, we build relationships that extend well beyond individual projects.",
   },
 ] as const;
 
