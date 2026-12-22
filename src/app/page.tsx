@@ -6,6 +6,7 @@ import Stats from "./components/Stats";
 import Services from "./components/Services";
 import WhyUs from "./components/WhyUs";
 import FeaturedWork from "./components/FeaturedWork";
+import Industries from "./components/Industries";
 import Process from "./components/Process";
 import Testimonials from "./components/Testimonials";
 import PricingPlans from "./components/PricingPlans";
@@ -38,6 +39,10 @@ export default function Home() {
         <Services />
         <WhyUs />
         <FeaturedWork />
+        {/* Industries and technologies as compact scrolling rows (moved here
+            from the About page). No top padding: featured work already ends
+            in a tall white gap, and the black Process band follows. */}
+        <Industries className="pt-0 pb-14 lg:pb-20" />
         <Process />
         {/* The Pricing page's plans (a three-card preview per category; the
             full list is on /pricing), then testimonials, then the About

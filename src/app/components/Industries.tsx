@@ -108,7 +108,13 @@ function PauseIcon({ paused }: { paused: boolean }) {
  * ambient, and stops when the reader asks it to, when the section is
  * offscreen, or under reduced motion.
  */
-export default function AboutIndustries() {
+export default function Industries({
+  className = "py-14 lg:py-20",
+}: {
+  /** Vertical padding; the home page drops the top padding because the
+   *  featured work section above already ends in a tall white gap. */
+  className?: string;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
   const [offscreen, setOffscreen] = useState(false);
@@ -127,8 +133,8 @@ export default function AboutIndustries() {
     <section
       ref={sectionRef}
       data-marquee-paused={stopped || undefined}
-      aria-labelledby="about-industries-heading"
-      className="bg-bg py-14 lg:py-20"
+      aria-labelledby="industries-heading"
+      className={`bg-bg ${className}`}
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
@@ -137,7 +143,7 @@ export default function AboutIndustries() {
               Industries &amp; Technologies
             </span>
             <h2
-              id="about-industries-heading"
+              id="industries-heading"
               className="font-display text-[clamp(23px,3.2vw,38px)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink"
             >
               Industries we <span className="text-accent">build for</span>
