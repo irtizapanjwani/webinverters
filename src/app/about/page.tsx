@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 import PageHero from "../components/PageHero";
 import AboutStory from "../components/AboutStory";
 import AboutStats from "../components/AboutStats";
-import Industries from "../components/Industries";
+import AboutCapabilities from "../components/AboutCapabilities";
 import OurTeam from "../components/OurTeam";
 import WhyUs from "../components/WhyUs";
 import FAQ from "../components/FAQ";
@@ -39,9 +39,10 @@ export default function AboutPage() {
         {/* "Digits Don't Lie" — the four track-record figures (grey band) */}
         <AboutStats />
 
-        {/* Industries and technologies as compact scrolling rows (white band),
-            so the grey "Why Web Inventers" band still alternates after it */}
-        <Industries />
+        {/* Industries and technologies as one panel (white band), so the grey
+            "Why Web Inventers" band still alternates after it. The home page
+            keeps its own Technologies row (Industries.tsx). */}
+        <AboutCapabilities />
 
         {/* The landing page's "Why Web Inventers" section, with a clip in each
             testimonial card (the landing page keeps the plain cards).
