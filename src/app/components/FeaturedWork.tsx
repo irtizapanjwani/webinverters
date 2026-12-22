@@ -18,7 +18,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 /** `compact` trims the section's own vertical padding for pages where it sits
  *  between other padded sections (the Pricing page), so the gaps above and
  *  below don't stack up. The landing page keeps the full spacing. */
-export default function FeaturedWork({ compact = false }: { compact?: boolean } = {}) {
+export default function FeaturedWork({
+  compact = false,
+  flushBottom = false,
+}: {
+  compact?: boolean;
+  /** Drops the bottom padding when a strip that belongs with the cards sits
+   *  right under them (the landing page's technologies row). */
+  flushBottom?: boolean;
+} = {}) {
   const [hovered, setHovered] = useState<number | null>(null);
   const [activeCategory, setActiveCategory] = useState<Category>("ALL");
   const [hoveredCategory, setHoveredCategory] = useState<Category | null>(null);
@@ -31,7 +39,16 @@ export default function FeaturedWork({ compact = false }: { compact?: boolean } 
       : PROJECTS.filter((p) => p.category === activeCategory).slice(0, ROW);
 
   return (
-    <section className={compact ? "py-12 lg:py-14" : "py-18 lg:py-[140px]"} id="work">
+    <section
+      className={
+        compact
+          ? "py-12 lg:py-14"
+          : flushBottom
+            ? "pt-18 lg:pt-[140px]"
+            : "py-18 lg:py-[140px]"
+      }
+      id="work"
+    >
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="mb-10 sm:mb-16">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

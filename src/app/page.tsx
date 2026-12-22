@@ -38,11 +38,11 @@ export default function Home() {
         </div>
         <Services />
         <WhyUs />
-        <FeaturedWork />
+        <FeaturedWork flushBottom />
         {/* The About page's Technologies logo row on its own (the industry
-            chips stay on About). No top padding: featured work already ends
-            in a tall white gap, and the black Process band follows. */}
-        <Industries techOnly className="pt-0 pb-14 lg:pb-20" />
+            chips stay on About), sitting close under the featured work cards,
+            then the black Process band. */}
+        <Industries techOnly className="pt-10 pb-14 lg:pt-12 lg:pb-20" />
         <Process />
         {/* The Pricing page's plans (a three-card preview per category; the
             full list is on /pricing), then testimonials, then the About
