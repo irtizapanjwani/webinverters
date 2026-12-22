@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import PageHero from "../components/PageHero";
 import AboutStory from "../components/AboutStory";
 import AboutStats from "../components/AboutStats";
+import Industries from "../components/Industries";
 import OurTeam from "../components/OurTeam";
 import WhyUs from "../components/WhyUs";
 import FAQ from "../components/FAQ";
@@ -38,13 +39,9 @@ export default function AboutPage() {
         {/* "Digits Don't Lie" — the four track-record figures (grey band) */}
         <AboutStats />
 
-        {/* Hairline between the two grey bands now that the industries strip
-            has moved to the home page */}
-        <div aria-hidden="true" className="bg-bg-alt">
-          <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
-            <div className="border-t border-border" />
-          </div>
-        </div>
+        {/* Industries and technologies as compact scrolling rows (white band),
+            so the grey "Why Web Inventers" band still alternates after it */}
+        <Industries />
 
         {/* The landing page's "Why Web Inventers" section, with a clip in each
             testimonial card (the landing page keeps the plain cards).
