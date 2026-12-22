@@ -110,10 +110,14 @@ function PauseIcon({ paused }: { paused: boolean }) {
  */
 export default function Industries({
   className = "py-14 lg:py-20",
+  techOnly = false,
 }: {
   /** Vertical padding; the home page drops the top padding because the
    *  featured work section above already ends in a tall white gap. */
   className?: string;
+  /** Show only the Technologies logo row (the home page); the About page
+   *  keeps the full section with the industry chips. */
+  techOnly?: boolean;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [paused, setPaused] = useState(false);
@@ -133,58 +137,64 @@ export default function Industries({
     <section
       ref={sectionRef}
       data-marquee-paused={stopped || undefined}
-      aria-labelledby="industries-heading"
+      aria-labelledby={techOnly ? "technologies-heading" : "industries-heading"}
       className={`bg-bg ${className}`}
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
-        <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-[620px]">
-            <span className="mb-2.5 block text-xs font-bold tracking-[0.18em] text-accent-2 uppercase">
-              Industries &amp; Technologies
-            </span>
-            <h2
-              id="industries-heading"
-              className="font-display text-[clamp(23px,3.2vw,38px)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink"
-            >
-              Industries we <span className="text-accent">build for</span>
-            </h2>
-          </div>
+        {!techOnly && (
+          <>
+            <div className="mb-8 flex flex-col gap-5 sm:mb-10 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-[620px]">
+                <span className="mb-2.5 block text-xs font-bold tracking-[0.18em] text-accent-2 uppercase">
+                  Industries &amp; Technologies
+                </span>
+                <h2
+                  id="industries-heading"
+                  className="font-display text-[clamp(23px,3.2vw,38px)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink"
+                >
+                  Industries we <span className="text-accent">build for</span>
+                </h2>
+              </div>
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={paused}
-              aria-label={paused ? "Play scrolling rows" : "Pause scrolling rows"}
-              className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-border-strong text-ink-dim transition-[border-color,color] duration-300 hover:border-accent/40 hover:text-accent motion-reduce:hidden"
-            >
-              <PauseIcon paused={paused} />
-            </button>
-            <Button href="#start-project" variant="ghost" size="sm">
-              Tell us what you want to build
-              <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-[3px]" />
-            </Button>
-          </div>
-        </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-pressed={paused}
+                  aria-label={paused ? "Play scrolling rows" : "Pause scrolling rows"}
+                  className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-border-strong text-ink-dim transition-[border-color,color] duration-300 hover:border-accent/40 hover:text-accent motion-reduce:hidden"
+                >
+                  <PauseIcon paused={paused} />
+                </button>
+                <Button href="#start-project" variant="ghost" size="sm">
+                  Tell us what you want to build
+                  <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-[3px]" />
+                </Button>
+              </div>
+            </div>
 
-        <div className="flex flex-col gap-3">
-          {INDUSTRY_ROWS.map((row, r) => (
-            <MarqueeRow key={r} label="Industries" reverse={r === 1} duration={r === 0 ? 46 : 42}>
-              {row.map((name) => (
-                  <li
-                    key={name}
-                    className="flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-bg py-2.5 pr-5 pl-4 text-[15px] font-medium whitespace-nowrap text-ink-dim"
-                  >
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-                    {name}
-                  </li>
+            <div className="flex flex-col gap-3">
+              {INDUSTRY_ROWS.map((row, r) => (
+                <MarqueeRow key={r} label="Industries" reverse={r === 1} duration={r === 0 ? 46 : 42}>
+                  {row.map((name) => (
+                      <li
+                        key={name}
+                        className="flex shrink-0 items-center gap-2.5 rounded-full border border-border bg-bg py-2.5 pr-5 pl-4 text-[15px] font-medium whitespace-nowrap text-ink-dim"
+                      >
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                        {name}
+                      </li>
+                  ))}
+                </MarqueeRow>
               ))}
-            </MarqueeRow>
-          ))}
-        </div>
+            </div>
+          </>
+        )}
 
-        <div className="mt-10 flex flex-col gap-5 border-t border-border pt-8 lg:mt-12 lg:flex-row lg:items-center lg:gap-10 lg:pt-10">
-          <h3 className="flex shrink-0 items-center gap-2 font-display text-[19px] font-bold tracking-[-0.01em] text-ink">
+        <div
+          className={`flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-10 ${techOnly ? "" : "mt-10 border-t border-border pt-8 lg:mt-12 lg:pt-10"}`}
+        >
+          <h3 id="technologies-heading" className="flex shrink-0 items-center gap-2 font-display text-[19px] font-bold tracking-[-0.01em] text-ink">
             Technologies
             <ArrowRightIcon className="size-[18px] text-accent" />
           </h3>
