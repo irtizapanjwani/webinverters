@@ -52,19 +52,19 @@ const PANELS: Panel[] = [
   {
     kind: "numbered",
     title: "Who We Are",
-    body: "Web Inventers is a full-service digital agency. We design and engineer websites, apps, and brands for ambitious businesses — with strategy, design, and development working together, so the thinking behind every decision carries through to how it is built.",
+    body: "Web Inventers is a full-service digital agency. We design and build websites, apps and brands for growing businesses. Strategy, design and development work as one team, so the thinking behind each decision carries through to the finished build.",
     photo: 0,
   },
   {
     kind: "numbered",
     title: "Our Vision",
-    body: "A web where every business, whatever its size, stands on a digital presence that is fast, accessible, and built to last — technology that works for the people who use it, not the other way round.",
+    body: "A web where every business, whatever its size, has a site that is fast, accessible and built to last, and where technology works for the people who use it.",
     photo: 1,
   },
   {
     kind: "numbered",
     title: "Our Mission",
-    body: "To help ambitious brands build, grow, and stand out in the digital world. We do it as a technology partner, not a template shop: understanding the goal first, then engineering the most direct way there.",
+    body: "To help brands build, grow and stand out online. We work as a technology partner: we learn the goal first, then build the most direct way there.",
     photo: 2,
   },
 ];

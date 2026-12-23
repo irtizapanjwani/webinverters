@@ -29,7 +29,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Web Design & Development",
     menuTitle: "Web Design",
     description:
-      "Fast, scalable, beautifully engineered websites built to convert and built to last.",
+      "Fast, well-built websites that turn visitors into customers and last for years.",
     tags: ["Next.js & React", "Headless CMS", "Enterprise Performance", "Tailored Architecture"],
     image: "/services-landing-page/web-design.jpg",
     imageAlt: "Modern website design on a laptop screen",
@@ -43,7 +43,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Mobile App Development",
     menuTitle: "Mobile Apps",
     description:
-      "Native and cross-platform apps engineered for performance and a delightful experience.",
+      "Native and cross-platform apps that are fast and easy to use.",
     tags: ["iOS & Android Native", "React Native & Flutter", "Offline Architecture", "Biometric Security"],
     image: "/services-landing-page/mobile-dev.jpg",
     imageAlt: "Mobile app development on smartphone screens",
@@ -71,7 +71,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Branding",
     menuTitle: "Branding",
     description:
-      "Identity systems, logos, and visual languages that make businesses instantly recognizable.",
+      "Identity systems, logos and visual languages that make businesses easy to recognize.",
     tags: ["Visual Identity Systems", "Logo & Wordmark Design", "Brand Guidelines", "Motion Branding"],
     image: "/services-landing-page/branding-service.png",
     imageAlt: "Brand identity design materials and logo",
@@ -85,7 +85,7 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "SEO, AEO & GEO",
     menuTitle: "SEO, AEO & GEO",
     description:
-      "SEO, AEO and GEO strategies that get you found in search and in AI answers — and keep you found.",
+      "SEO, AEO and GEO strategies that get you found in search and in AI answers, and keep you there.",
     tags: ["Technical SEO Audits", "Answer Engine Optimization", "Generative Engine Optimization", "Content Strategy"],
     image: "/services-landing-page/seo-aeo-geo.png",
     imageAlt: "Wooden blocks spelling SEO under a magnifying glass, with blocks for AEO, GEO, ranking, traffic, content and analysis",

@@ -92,7 +92,7 @@ export default function ContactForm() {
       next.email =
         email === ""
           ? "Enter your email address so we can reply."
-          : "That doesn't look like an email address — check for a typo.";
+          : "That doesn't look like an email address. Check for a typo.";
     }
     if (!selectedCountry) {
       next.phone = "Select your country code.";
@@ -105,7 +105,7 @@ export default function ContactForm() {
     if (message === "") {
       next.message = "Tell us a bit about your project.";
     } else if (message.length < 10) {
-      next.message = "A few more details will help us prepare — 10 characters minimum.";
+      next.message = "A few more details will help us prepare. Write at least 10 characters.";
     }
 
     setErrors(next);
@@ -349,7 +349,7 @@ export default function ContactForm() {
           ) : status === "error" ? (
             <span className="font-semibold text-[#dc2626]">{sendError}</span>
           ) : (
-            <>We&apos;ll only use your details to reply — nothing else.</>
+            <>We&apos;ll only use your details to reply to you.</>
           )}
         </p>
       </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions — Web Inventers",
+  title: "Terms & Conditions | Web Inventers",
   description:
     "The Terms & Conditions governing the use of Web Inventers' website and the purchase or use of its services.",
 };

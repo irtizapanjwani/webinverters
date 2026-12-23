@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     tag: "Cooperative · Fintech",
     tagline: "Helping the diaspora and people at home save, invest and build together.",
     summary:
-      "A member platform for a diaspora–local development cooperative, making membership, cohorts and contributions simple to follow from anywhere in the world.",
+      "A member platform for a development cooperative of Nigerians abroad and at home, making membership, cohorts and contributions simple to follow from anywhere in the world.",
     screenshot: { src: "/portfolio/homebridge-full-v2.webp", w: 1385, h: 8128 },
     cover: { src: "/portfolio/homebridge-cover.webp", w: 1385, h: 1075 },
     theme: { from: "#2a2410", to: "#7a6a2e", accent: "#f3e3b0", glow: "#c9a94a" },

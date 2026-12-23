@@ -54,8 +54,8 @@ export default function Footer() {
               className="mb-5 h-8 w-auto"
             />
             <p className="mb-6 max-w-[300px] text-sm leading-[1.65] text-ink-dim">
-              Web Inventers is a full-service digital agency engineering
-              websites, apps, and brands that move businesses forward.
+              Web Inventers is a full-service digital agency that designs and
+              builds websites, apps and brands for growing businesses.
             </p>
             <div className="flex gap-2.5">
               {SOCIALS.map((social) => (
@@ -137,7 +137,7 @@ export default function Footer() {
                 Newsletter
               </h3>
               <p className="text-[13px] text-ink-dim">
-                Occasional updates on our work — no spam.
+                Occasional updates on our work. No spam.
               </p>
               <NewsletterForm />
             </div>

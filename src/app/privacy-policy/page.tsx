@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Web Inventers",
+  title: "Privacy Policy | Web Inventers",
   description:
     "How Web Inventers collects, uses and protects the information of its customers and website visitors.",
 };

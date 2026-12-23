@@ -22,8 +22,8 @@ export default function Services() {
             Our <span className="text-accent">Services</span>
           </h2>
           <p className="text-[17px] leading-[1.6] text-ink-dim">
-            From first sketch to shipped product — every service is built to
-            compound into business growth.
+            From first sketch to finished product, every service is meant to
+            help your business grow.
           </p>
         </div>
 

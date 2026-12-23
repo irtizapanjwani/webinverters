@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../components/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Refund Policy — Web Inventers",
+  title: "Refund Policy | Web Inventers",
   description:
     "The circumstances under which a Client may request and receive a refund from Web Inventers.",
 };

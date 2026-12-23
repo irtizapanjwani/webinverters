@@ -156,7 +156,7 @@ function TeamHeading() {
         behind <span className="text-accent">every launch</span>
       </h2>
       <p className="mx-auto max-w-[560px] text-[16px] leading-[1.7] text-ink-dim">
-        Strategists, designers, and engineers working as one team — from the
+        Strategists, designers and engineers working as one team, from the
         first conversation to the final detail before launch.
       </p>
     </>

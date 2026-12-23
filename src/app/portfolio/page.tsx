@@ -39,7 +39,7 @@ export default function PortfolioPage() {
       <main id="top" className="relative z-10">
         <PageHero
           eyebrow="Selected Work"
-          title="Crafted with passion"
+          title="Recent client work"
           description="Websites and web apps we have designed and built for clients in the US, UK, Canada, UAE and across the world, in education, healthcare, retail, real estate, finance and more."
         />
 

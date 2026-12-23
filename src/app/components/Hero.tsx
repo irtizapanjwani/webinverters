@@ -16,8 +16,8 @@ export default function Hero() {
           </h1>
 
           <p className="mb-6 max-w-[520px] text-[clamp(16px,1.6vw,19px)] leading-[1.65] text-white/85">
-            USA best digital design agency helping ambitious brands build, grow
-            and stand out in the digital world.
+            The USA&apos;s best digital design agency, helping brands build, grow
+            and stand out online.
           </p>
 
           {/* Lifted above the logo strip's dark fade, which climbs this far up the

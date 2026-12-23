@@ -25,7 +25,7 @@ const STEPS = [
   {
     num: "03",
     title: "Design",
-    desc: "We craft interfaces as functional as they are beautiful.",
+    desc: "We design interfaces that look good and are easy to use.",
   },
   {
     num: "04",
@@ -35,7 +35,7 @@ const STEPS = [
   {
     num: "05",
     title: "Launch",
-    desc: "We ship with confidence — tested, optimized, and ready.",
+    desc: "We launch once everything is tested and optimized.",
   },
   {
     num: "06",

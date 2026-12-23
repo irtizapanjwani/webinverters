@@ -154,7 +154,7 @@ export default function TrustedStrip() {
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 pb-10 sm:px-8 sm:pb-12 lg:pb-14">
         <span className="mb-6 block text-xs font-bold tracking-[0.16em] text-white/65 uppercase">
-          Trusted by forward-thinking teams
+          Trusted by teams like these
         </span>
 
         <div

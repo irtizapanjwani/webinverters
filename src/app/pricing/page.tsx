@@ -9,7 +9,7 @@ import ContactSection from "../components/ContactSection";
 import Locations from "../components/Locations";
 
 export const metadata: Metadata = {
-  title: "Pricing — Web Inventers",
+  title: "Pricing | Web Inventers",
   description:
     "Every Web Inventers project is quoted on its scope, with a clear, upfront price before work begins.",
 };

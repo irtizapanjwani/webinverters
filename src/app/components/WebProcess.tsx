@@ -59,8 +59,8 @@ export default function WebProcess({ name = "Web Design", steps = WEB_STEPS }: W
           Our <span className="text-[#8FB2FF]">{name}</span> Process
         </h2>
         <p className="mx-auto max-w-[600px] text-[17px] leading-[1.65] text-white/75">
-          A structured process shaped by insights, analytics and research —
-          measured against clear success metrics.
+          Every step is based on research and analytics, and we measure the
+          results against goals set at the start.
         </p>
       </div>
 

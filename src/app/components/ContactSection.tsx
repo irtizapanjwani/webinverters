@@ -76,8 +76,8 @@ export default function ContactSection({ as: Heading = "h1", className = "" }: C
 
             <p className="max-w-[480px] text-[16.5px] leading-[1.65] text-white/70">
               Tell us about your project. We&apos;ll review the details and
-              come back with an informed perspective and a clear path
-              forward.
+              come back with our view and clear next
+              steps.
             </p>
 
             {/* Contact row — the real email, as a live link. */}

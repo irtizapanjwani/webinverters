@@ -12,9 +12,9 @@ import ContactSection from "../components/ContactSection";
 import Locations from "../components/Locations";
 
 export const metadata: Metadata = {
-  title: "About — Web Inventers",
+  title: "About | Web Inventers",
   description:
-    "Web Inventers is a full-service digital agency engineering websites, apps, and brands that move businesses forward.",
+    "Web Inventers is a full-service digital agency that designs and builds websites, apps and brands for growing businesses.",
 };
 
 export default function AboutPage() {
@@ -30,7 +30,7 @@ export default function AboutPage() {
         <PageHero
           eyebrow="About Us"
           title="About Web Inventers"
-          description="Web Inventers is a full-service digital agency engineering websites, apps, and brands that move businesses forward."
+          description="Web Inventers is a full-service digital agency that designs and builds websites, apps and brands for growing businesses."
         />
 
         {/* Who We Are / Our Vision / Our Mission — pinned scroll story */}

@@ -90,7 +90,7 @@ function StatsContent({ values, white }: { values: number[]; white?: boolean }) 
           A snapshot of the impact we&apos;ve delivered for clients across
           industries.{" "}
           <em className="not-italic text-ink-faint">
-            (Illustrative figures — final numbers supplied by Web Inventers.)
+            (Illustrative figures. Final numbers supplied by Web Inventers.)
           </em>
         </p>
       </div>

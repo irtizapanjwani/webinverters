@@ -18,7 +18,7 @@ export default function FinalCTA() {
             Have a Project in <span className="text-[#8FB2FF]">Mind?</span>
           </h2>
           <p className="relative mx-auto mb-9 max-w-[520px] text-[17px] text-white/70">
-            Tell us where you want to go — we&apos;ll help engineer the way
+            Tell us where you want to go and we&apos;ll work out how to get
             there. No pressure, just a straight conversation about your goals.
           </p>
           <div className="relative flex flex-wrap justify-center gap-4">

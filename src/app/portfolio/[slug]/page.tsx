@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
   const project = getProject(slug);
   if (!project) return {};
   return {
-    title: `${project.title} — Case Study | Web Inventers`,
+    title: `${project.title} Case Study | Web Inventers`,
     description: project.summary,
   };
 }

@@ -8,9 +8,9 @@ import ContactSection from "../components/ContactSection";
 import Locations from "../components/Locations";
 
 export const metadata: Metadata = {
-  title: "Services — Web Inventers",
+  title: "Services | Web Inventers",
   description:
-    "Web design and development, mobile apps, e-commerce, branding, SEO, AEO & GEO and social media — every Web Inventers service is built to compound into business growth.",
+    "Web design and development, mobile apps, e-commerce, branding, SEO, AEO & GEO and social media. Every Web Inventers service is meant to help your business grow.",
 };
 
 export default function ServicesPage() {
@@ -25,8 +25,8 @@ export default function ServicesPage() {
       <main id="top" className="relative z-10">
         <PageHero
           eyebrow="Services"
-          title="Services built to move your business forward"
-          description="From first sketch to shipped product — every service is built to compound into business growth."
+          title="What we can do for your business"
+          description="From first sketch to finished product, every service is meant to help your business grow."
         />
 
         {/* Our Capabilities — the service list beside a card per service */}

@@ -161,7 +161,7 @@ export default function PackageCard({
             className={buttonClass}
           >
             Start Project
-            <span className="sr-only"> — {pkg.name}</span>
+            <span className="sr-only">: {pkg.name}</span>
           </button>
         ) : (
           <Link href="/contact" className={buttonClass}>

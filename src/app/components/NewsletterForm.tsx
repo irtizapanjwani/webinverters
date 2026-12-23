@@ -36,7 +36,7 @@ export default function NewsletterForm() {
     // Deliberately permissive: one @, something either side, a dot in the
     // domain. Anything stricter starts rejecting valid real-world addresses.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("That doesn't look like an email address — check for a typo.");
+      setError("That doesn't look like an email address. Check for a typo.");
       return;
     }
 

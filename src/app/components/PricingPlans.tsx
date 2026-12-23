@@ -47,14 +47,14 @@ export default function PricingPlans({ limit, viewAllHref }: PricingPlansProps =
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="mx-auto mb-12 max-w-[760px] text-center lg:mb-14">
           <span className="mb-4 block text-xs font-bold tracking-[0.18em] text-accent-2 uppercase">
-            Check out our pocket-friendly packages
+            Packages for every budget
           </span>
           <h2 className="mb-5 font-display text-[clamp(24px,4vw,46px)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink">
             Our Pricing <span className="text-accent">Plans</span>
           </h2>
           <p className="text-[16.5px] leading-[1.7] text-ink-dim">
-            Get quality work that exceeds your expectations at reasonable prices
-            from our industry experts. Chat now for special discounts.
+            Good work at fair prices from people who know the industry. Chat
+            with us to ask about special discounts.
           </p>
         </div>
 
