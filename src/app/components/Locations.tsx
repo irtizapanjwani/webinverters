@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 
-/** Each card names a country and the city it operates from. Street-level
- *  detail is still outstanding: add it to `line`. Flags are the 3:2 SVGs
+/** Each card names a country and the city it operates from. The USA head
+ *  office has its street-level address; the others still show the city only,
+ *  so add theirs to `line` when Web Inventers sends them. Flags are the 3:2 SVGs
  *  from country-flag-icons (MIT), copied into /public/flags. */
 const LOCATIONS = [
   {
@@ -11,7 +12,7 @@ const LOCATIONS = [
     flag: "/flags/us.svg",
     flagAlt: "Flag of United States",
     badge: "Head Office",
-    line: "New York",
+    line: "Office no 106, Manhattan, New York, NY, USA",
     image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=900&q=80",
     alt: "Manhattan high-rise architecture in New York",
   },

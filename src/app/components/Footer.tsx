@@ -115,13 +115,14 @@ export default function Footer() {
             <h3 className="mb-5 text-[13px] font-bold tracking-[0.08em] text-ink-faint uppercase">
               Get in Touch
             </h3>
-            {/* Office address still pending from Web Inventers — kept as a
-                plain-text placeholder, since a mailto: link to a placeholder
-                is a broken action, not a pending one. The email is real, so
-                it is a live link. No phone number is listed. */}
+            {/* The USA head office address, kept in step with the USA card in
+                Locations.tsx. The email is a live link. No phone number is
+                listed. */}
             <ul>
-              <li className="mb-3.25 text-[14.5px] text-ink-faint italic">
-                [Office Address]
+              <li className="mb-3.25 text-[14.5px] text-ink-dim">
+                <address className="not-italic">
+                  Office no 106, Manhattan, New York, NY, USA
+                </address>
               </li>
               <li className="mb-3.25 text-[14.5px]">
                 <a
